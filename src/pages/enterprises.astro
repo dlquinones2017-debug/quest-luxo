@@ -6,25 +6,25 @@ const businesses = [
     number: "01",
     name: "Luxury Advisory",
     focus: "Luxury timepieces",
-    description: "Private luxury watch advisory and sourcing for collectors. Explore our watch collections or begin a personal sourcing inquiry.",
-    href: "https://questluxo.com",
-    link: "Explore Luxury Advisory",
+    description: "Looking for a particular watch? Share the reference, your budget and when you want it.",
+    href: "https://questluxo.com/begin-your-quest/",
+    link: "Begin Your Quest",
   },
   {
     number: "02",
     name: "Capital Advisory",
     focus: "Business funding & factoring",
-    description: "Explore business funding and factoring opportunities with Quest Luxo Capital Advisory. Start with your business needs and capital objectives.",
-    href: "https://capital.questluxo.com",
-    link: "Explore Capital Advisory",
+    description: "Tell us how much capital you need, what it will fund and when you need it. If customers pay you on invoice, we can also review factoring.",
+    href: "https://capital.questluxo.com/#contact",
+    link: "Discuss your funding needs",
   },
   {
     number: "03",
     name: "Property Acquisitions",
     focus: "Direct property & land buying",
-    description: "Connect with Quest Luxo about selling property or land directly, including mobile homes and mobile home parks.",
-    href: "https://realty.questluxo.com",
-    link: "Explore Property Acquisitions",
+    description: "Considering selling a house, land or a mobile home park? Share the property location and when you would like to sell.",
+    href: "https://realty.questluxo.com/#property-form",
+    link: "Tell us about your property",
   },
 ];
 ---
@@ -51,7 +51,7 @@ const businesses = [
           <p class="business-description">{business.description}</p>
           <div class="business-links">
             <a class="business-link" href={business.href}>{business.link}<span aria-hidden="true"> &rarr;</span></a>
-            {business.number === "01" && <a class="quest-link" href="https://questluxo.com/begin-your-quest">Begin Your Quest</a>}
+            {business.number === "01" && <a class="quest-link" href="https://questluxo.com">Explore Luxury Advisory</a>}
           </div>
         </article>
       ))}
