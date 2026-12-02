@@ -15,9 +15,35 @@ import FAQ from "../components/FAQ.astro";
   <main id="main-content">
     <Hero />
   <CollectionsDirectory />
+  <section id="watch-gifts" class="gift-guide" aria-labelledby="gift-heading">
+    <div>
+      <h2 id="gift-heading">Choosing a watch as a gift?</h2>
+      <p>Start with the watch they wear most. Is it steel or gold? On a bracelet or a strap? A photo or reference gives us a better starting point than a guess at their favorite brand.</p>
+      <p>For a holiday or milestone gift, share your budget, delivery region and the date you need it in hand. Your broker will confirm availability and timing before you commit.</p>
+      <a class="gift-inquiry" href="/begin-your-quest/">Ask about sourcing a watch gift</a>
+      <p class="gift-updates">Still exploring? <a href="/updates.html">Get collecting and sourcing notes by email.</a></p>
+    </div>
+  </section>
   <WhyQuestLuxo />
   <HowItWorks />
   <ServicesPreview />
   <FAQ />
   </main>
 </BaseLayout>
+
+<style>
+  .gift-guide {
+    background: #f8f6f1;
+    color: #173a5e;
+    padding: clamp(2rem, 5vw, 4.5rem) max(1.5rem, calc((100% - 72rem) / 2));
+    scroll-margin-top: 6rem;
+  }
+
+  .gift-guide > div { max-width: 44rem; }
+  .gift-guide h2 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; }
+  .gift-guide p { margin: 0 0 1rem; line-height: 1.65; }
+  .gift-guide a { color: inherit; text-underline-offset: 0.2em; }
+  .gift-guide .gift-inquiry { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .gift-guide .gift-updates { margin: 0.65rem 0 0; }
+  .gift-guide a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
