@@ -36,6 +36,7 @@ const brandSlugs = [
   "breguet",
   "girard-perregaux",
   "zenith",
+  "tag-heuer",
 ];
 
 const getAvailablePort = () =>
@@ -175,6 +176,20 @@ test("production navigation resolves every collection, reference, brand, and lea
     discoveredRoutes.add(brandRoute);
     assert.equal(brandResponse.status, 200, brandRoute);
     assertMetadata(brandHtml, brandRoute);
+    const schemas = Array.from(
+      brandHtml.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+      match => JSON.parse(match[1])
+    );
+    const crumbs = schemas.find(schema => schema["@type"] === "BreadcrumbList");
+    assert.ok(crumbs, brandRoute);
+    assert.deepEqual(crumbs.itemListElement.map(item => new URL(item.item).pathname), ["/", "/collections", brandRoute]);
+    assert.deepEqual(crumbs.itemListElement.map(item => item.position), [1, 2, 3]);
+    assert.match(brandHtml, /<nav[^>]*aria-label="Breadcrumb"/);
+    const expectedBrand = crumbs.itemListElement[2].name;
+    const sourcingLink = Array.from(brandHtml.matchAll(/href="([^"]+)"/g))
+      .map(match => new URL(match[1].replaceAll("&amp;", "&"), origin))
+      .find(link => link.pathname === "/begin-your-quest/" && link.searchParams.get("brand") === expectedBrand);
+    assert.equal(sourcingLink?.searchParams.get("intent"), "request-this-watch", brandRoute);
 
     const collectionLinks = [
       ...brandHtml.matchAll(

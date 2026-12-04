@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PrivateSourcingCTA from "../../components/PrivateSourcingCTA.astro";
 import { brands } from "../../data/brands";
 import { getCollectionsForBrand } from "../../data/collectionRegistry";
-import { collectionPath } from "../../lib/routes/collectionRoutes";
+import { brandPath, collectionPath } from "../../lib/routes/collectionRoutes";
 
 export function getStaticPaths() {
   return brands
@@ -16,15 +16,41 @@ export function getStaticPaths() {
 }
 
 const { brand, collections } = Astro.props;
+const canonicalPath = brandPath(brand.slug);
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Watch collections", path: "/collections" },
+  { name: brand.name, path: canonicalPath },
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name,
+    item: new URL(path, Astro.site ?? Astro.url.origin).href,
+  })),
+};
 ---
 
 <BaseLayout
   title={`${brand.name} Watch Collections | Quest Luxo`}
   description={`Explore Quest Luxo reference intelligence and private sourcing coverage for ${brand.name}.`}
-  canonicalPath={`/collections/${brand.slug}`}
+  canonicalPath={canonicalPath}
+  structuredData={structuredData}
 >
   <main class="brand-page" id="main-content">
     <section class="hero">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          {breadcrumbs.map(({ name, path }) => (
+            <li>{path === canonicalPath
+              ? <span aria-current="page">{name}</span>
+              : <a href={path}>{name}</a>}</li>
+          ))}
+        </ol>
+      </nav>
       <p class="eyebrow">QUEST LUXO WATCH HOUSE</p>
       <h1>{brand.name}</h1>
       <p>{brand.description}</p>
@@ -61,7 +87,7 @@ const { brand, collections } = Astro.props;
       title={`Request Private ${brand.name} Sourcing`}
       text={`Tell Quest Luxo the exact ${brand.name} reference or configuration you want. We will qualify the mandate before sourcing.`}
       button="Begin Your Quest"
-      href={`/contact?brand=${encodeURIComponent(brand.name)}`}
+      brand={brand.name}
     />
   </main>
 </BaseLayout>
@@ -70,6 +96,9 @@ const { brand, collections } = Astro.props;
   .brand-page{background:#07111f;color:#fff;min-height:100vh}
   .hero,.collections{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
   .hero{padding-top:96px;padding-bottom:64px}
+  .breadcrumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0 0 20px;padding:0;font-size:14px}
+  .breadcrumbs li+li{border-inline-start:1px solid #81909e;padding-inline-start:16px}
+  .breadcrumbs a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
   .eyebrow{color:#f0d7a0;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
   h1{font-size:clamp(54px,9vw,112px);line-height:.92;margin:0 0 28px}
   h2{font-size:clamp(34px,5vw,56px);line-height:1;margin:0 0 18px}
