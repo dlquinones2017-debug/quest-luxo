@@ -1,0 +1,12 @@
+{
+  "mode": "SYNTHETIC_PREVIEW",
+  "terms": "STANDARD_SOURCING_DEPOSIT",
+  "scenario": "DEMO-001",
+  "currency": "USD",
+  "quoteCents": 1000000,
+  "finalTotalCents": 1025000,
+  "receipts": [
+    { "scenario": "DEMO-001", "id": "DEMO-A", "purpose": "DEPOSIT", "state": "PENDING", "amountCents": 100000 },
+    { "scenario": "DEMO-001", "id": "DEMO-A", "purpose": "DEPOSIT", "state": "CLEARED", "amountCents": 100000 }
+  ]
+}
