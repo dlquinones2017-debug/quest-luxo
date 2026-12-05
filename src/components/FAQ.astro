@@ -1,4 +1,13 @@
 ---
+import { buildBeginYourQuestUrl } from "../lib/leads/leadIntakeContext";
+
+interface Props {
+  standalone?: boolean;
+}
+
+const { standalone = false } = Astro.props;
+const Heading = standalone ? "h1" : "h2";
+
 const items = [
   {
     question: "How does direct sourcing work?",
@@ -92,10 +101,11 @@ const items = [
 <section class="faq-section" id="faq" aria-labelledby="faq-title">
   <div class="faq-intro">
     <p class="eyebrow">Client Guide</p>
-    <h2 id="faq-title">Frequently Asked Questions</h2>
+    <Heading id="faq-title">Frequently Asked Questions</Heading>
     <p>
       Practical answers about private sourcing, payment, shipping, trade-ins,
       consignment, taxes, and receiving your watch.
+      {standalone && <a href={buildBeginYourQuestUrl({ intent: "request" })}>Request a watch by reference.</a>}
     </p>
   </div>
 
@@ -134,7 +144,7 @@ const items = [
     text-transform: uppercase;
   }
 
-  h2 {
+  #faq-title {
     margin: 0 0 16px;
     color: #173a5e;
     font-size: clamp(38px, 6vw, 58px);
