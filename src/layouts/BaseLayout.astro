@@ -20,19 +20,23 @@ const {
   canonicalPath,
   structuredData,
   robots = "index,follow",
-  socialImagePath = "/images/quest-luxo-logo.webp",
+  // 1200×630 fit of the cleared Rolex manufacturer photo at
+  // public/images/watches/rolex/124060.webp. No type was added.
+  socialImagePath = "/images/quest-luxo-share.webp",
 } = Astro.props as Props;
 
 const siteUrl = Astro.site ?? Astro.url.origin;
 const resolvedCanonicalUrl = canonicalUrl ?? new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
 const socialImageUrl = new URL(socialImagePath, siteUrl).href;
+// The Organization logo is the real mark. It is not the share image.
+const organizationLogoUrl = new URL("/images/quest-luxo-logo.webp", siteUrl).href;
 const institutionalStructuredData = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Quest Luxo",
     url: new URL("/", siteUrl).href,
-    logo: socialImageUrl,
+    logo: organizationLogoUrl,
   },
   {
     "@context": "https://schema.org",
@@ -70,7 +74,13 @@ const pageStructuredData = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={resolvedCanonicalUrl} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {socialImagePath === "/images/quest-luxo-share.webp" && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />

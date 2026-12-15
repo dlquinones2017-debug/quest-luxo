@@ -1,0 +1,154 @@
+---
+import { buildBeginYourQuestUrl } from "../lib/leads/leadIntakeContext";
+
+interface Props {
+  embedded?: boolean;
+}
+
+const { embedded = false } = Astro.props as Props;
+const requestHref = buildBeginYourQuestUrl({ intent: "request" });
+
+// TODO: Denzel to supply an optional headshot.
+// When the photo is ready, set this to a file under public/, for example
+// "/images/founder-denzel-quinones.webp". Leave it null until then.
+const headshotSrc: string | null = null;
+---
+
+<section class:list={["founder", { embedded }]} aria-labelledby="founder-heading">
+  <div class="inner">
+    <div class="identity">
+      {headshotSrc ? (
+        <img src={headshotSrc} alt="Denzel Quinones, founder of Quest Luxo" width="112" height="112" />
+      ) : (
+        <p class="headshot-slot">TODO: Denzel to supply a headshot (optional).</p>
+      )}
+      <div>
+        <h2 id="founder-heading">Denzel Quinones</h2>
+        <p class="role">Founder</p>
+      </div>
+    </div>
+
+    <p class="words">TODO: Denzel to supply — a short note in his own words.</p>
+
+    <h3>How a request works</h3>
+    <ol>
+      <li>Tell us the watch.</li>
+      <li>We check the watch, the seller, and the paperwork before you see it.</li>
+      <li>You approve that exact watch, and the terms, before you commit.</li>
+    </ol>
+    <p class="entity">Quest Luxo is operated by Quelux Enterprises LLC.</p>
+    <a href={requestHref}>Begin your quest</a>
+  </div>
+</section>
+
+<style>
+  .founder {
+    background: #faf9f7;
+    color: #243342;
+    padding: clamp(48px, 6vw, 72px) clamp(22px, 5vw, 72px);
+  }
+
+  .founder.embedded {
+    background: transparent;
+    padding: 8px 0 12px;
+  }
+
+  .inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .identity {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  img,
+  .headshot-slot {
+    width: 112px;
+    height: 112px;
+    flex: 0 0 112px;
+    object-fit: cover;
+    background: #ffffff;
+  }
+
+  .headshot-slot {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 10px;
+    border: 1px dashed #8a682b;
+    color: #173a5e;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0;
+    color: #173a5e;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.05;
+  }
+
+  .role,
+  .words,
+  .entity,
+  li {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .role {
+    margin-top: 6px;
+    color: #8a682b;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .words {
+    margin-top: 18px;
+    padding-left: 14px;
+    border-left: 2px solid #d4b06a;
+    color: #243342;
+  }
+
+  h3 {
+    margin: 22px 0 10px;
+    color: #173a5e;
+    font-size: 22px;
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  .entity {
+    margin-top: 18px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    color: #173a5e;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 520px) {
+    .identity {
+      align-items: flex-start;
+    }
+  }
+</style>

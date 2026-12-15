@@ -1,0 +1,116 @@
+---
+import { featuredWatches } from "../data/featuredWatches";
+---
+
+<section class="featured" aria-labelledby="featured-watches-heading">
+  <div class="featured-copy">
+    <h2 id="featured-watches-heading">Watches we source</h2>
+    <p>Examples of references. Not a stock list.</p>
+  </div>
+  <ul>
+    {featuredWatches.map((watch) => (
+      <li>
+        <a href={watch.href}>
+          <img src={watch.src} alt={watch.alt} width="1200" height="1200" decoding="async" />
+          <span class="caption">
+            <span class="brand">{watch.brand}</span>
+            <span class="name">{watch.name}</span>
+            <span class="ref">Ref. {watch.reference}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .featured {
+    background: #ffffff;
+    color: #173a5e;
+    padding: 18px 16px 8px;
+    border: 1px solid #e8e3d8;
+  }
+
+  .featured-copy h2 {
+    margin: 0;
+    color: #173a5e;
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .featured-copy p {
+    margin: 8px 0 0;
+    color: #243342;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .featured {
+    min-width: 0;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  a {
+    min-width: 0;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #ffffff;
+  }
+
+  .caption {
+    display: grid;
+    gap: 2px;
+    padding: 8px 0 4px;
+  }
+
+  .brand {
+    color: #8a682b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .name,
+  .ref {
+    color: #173a5e;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .ref {
+    color: #243342;
+  }
+
+  @media (max-width: 900px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
