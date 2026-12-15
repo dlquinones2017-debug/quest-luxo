@@ -2,15 +2,19 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FAQ from "../components/FAQ.astro";
 import LuxuryEmailUpdatesInvitation from "../components/LuxuryEmailUpdatesInvitation.astro";
+import { clientFaqStructuredData } from "../data/clientFaq";
+
+const faqStructuredData = clientFaqStructuredData(new URL("/faq", Astro.site ?? Astro.url).href);
 ---
 
 <BaseLayout
   title="Frequently Asked Questions | Quest Luxo"
   description="Answers about Quest Luxo private watch sourcing, pricing, insured shipping, payment, Georgia sales tax, trade-ups, buybacks, consignment, receiving a watch, and transaction expectations."
   canonicalPath="/faq"
+  structuredData={faqStructuredData}
 >
   <main id="main-content">
-    <FAQ />
+    <FAQ titleLevel="h1" />
     <LuxuryEmailUpdatesInvitation />
   </main>
 </BaseLayout>

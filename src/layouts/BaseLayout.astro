@@ -2,6 +2,7 @@
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
+import { institutionalStructuredData as buildInstitutionalStructuredData } from "../data/organizationProfile";
 
 interface Props {
   title?: string;
@@ -26,21 +27,8 @@ const {
 const siteUrl = Astro.site ?? Astro.url.origin;
 const resolvedCanonicalUrl = canonicalUrl ?? new URL(canonicalPath ?? Astro.url.pathname, siteUrl).href;
 const socialImageUrl = new URL(socialImagePath, siteUrl).href;
-const institutionalStructuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Quest Luxo",
-    url: new URL("/", siteUrl).href,
-    logo: socialImageUrl,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Quest Luxo",
-    url: new URL("/", siteUrl).href,
-  },
-];
+const { organization, website } = buildInstitutionalStructuredData(siteUrl);
+const institutionalStructuredData = [organization, website];
 
 const pageStructuredData = [
   ...institutionalStructuredData,

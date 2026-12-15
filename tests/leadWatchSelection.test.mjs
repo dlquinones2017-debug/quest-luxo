@@ -86,7 +86,7 @@ function assertNoCatalogIdentity(payload) {
   for (const key of ["brand", "collection", "reference"]) assert.ok(!payload[key], `${key} must not identify a different watch`);
 }
 
-for (const route of ["begin-your-quest", "contact"]) {
+for (const route of ["begin-your-quest"]) {
   test(`${route}: only known campaign codes enter the existing source field`, async () => {
     const h = await formHarness(route, { ...patek, utm_source: "chatgpt", utm_medium: "paid", utm_campaign: "quest_luxo_collector_sourcing_pilot", utm_term: "private@example.invalid", click_id: "private-id" });
     await h.submit();

@@ -251,21 +251,22 @@ test("production navigation resolves every collection, reference, brand, and lea
   );
 
   const contactResponse = await fetch(
-    `${origin}/contact?collection=Rolex%20Daytona`
+    `${origin}/contact?collection=Rolex%20Daytona`,
+    { redirect: "manual" }
   );
-  const contactHtml = await contactResponse.text();
-  renderedPages.set("/contact?collection=Rolex%20Daytona", contactHtml);
-  discoveredRoutes.add("/contact");
-  assert.equal(contactResponse.status, 200);
-  assert.match(contactHtml, /<title>Begin Your Quest \| Quest Luxo<\/title>/);
-  assert.match(contactHtml, /data-contact-intro/);
-  assert.match(contactHtml, /data-contact-link/);
+  assert.equal(contactResponse.status, 301);
+  const contactLocation = new URL(contactResponse.headers.get("location") ?? "", origin);
+  assert.equal(contactLocation.pathname.replace(/\/$/, ""), "/begin-your-quest");
+  assert.equal(contactLocation.searchParams.get("collection"), "Rolex Daytona");
 
   const privateSourcingResponse = await fetch(`${origin}/private-sourcing`, {
     redirect: "manual",
   });
   assert.ok([301, 302, 307, 308].includes(privateSourcingResponse.status));
-  assert.equal(privateSourcingResponse.headers.get("location"), "/contact");
+  assert.equal(
+    new URL(privateSourcingResponse.headers.get("location") ?? "", origin).pathname.replace(/\/$/, ""),
+    "/begin-your-quest"
+  );
 
   for (const [legacyRoute, target] of [
     ["/complications/tourbillon", "/#collections"],
@@ -309,6 +310,54 @@ test("production navigation resolves every collection, reference, brand, and lea
     sitemapResponse.headers.get("content-type") ?? "",
     /application\/xml/
   );
+  assert.match(sitemap, /<lastmod>2026-12-15<\/lastmod>/);
+  assert.doesNotMatch(sitemap, /photography-credits/);
+  assert.doesNotMatch(sitemap, /\/contact</);
+
+  const jsonLd = (html) => Array.from(
+    html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+    (match) => JSON.parse(match[1])
+  );
+  const homeSchemas = jsonLd(homeHtml);
+  const homeFaq = homeSchemas.find((schema) => schema["@type"] === "FAQPage");
+  const homeOrg = homeSchemas.find((schema) => schema["@type"] === "Organization");
+  assert.ok(homeFaq?.mainEntity?.length >= 17);
+  assert.equal(homeFaq.mainEntity[0]["@type"], "Question");
+  assert.equal(homeFaq.mainEntity[0].acceptedAnswer["@type"], "Answer");
+  assert.ok(homeHtml.includes(homeFaq.mainEntity[0].name));
+  assert.ok(homeHtml.includes(homeFaq.mainEntity[0].acceptedAnswer.text));
+  assert.equal(homeOrg.legalName, "Quelux Enterprises LLC");
+  assert.equal(homeOrg.founder.name, "Denzel Quinones");
+  assert.equal(homeOrg.address.streetAddress, "8735 Dunwoody Place #13735");
+  assert.equal(homeOrg.address.addressLocality, "Atlanta");
+  assert.equal(homeOrg.address.addressRegion, "GA");
+  assert.equal(homeOrg.address.postalCode, "30350");
+  assert.equal(homeOrg.address.addressCountry, "USA");
+  assert.equal(homeOrg.email, "info@questluxo.com");
+  assert.equal(homeOrg.contactPoint.url.endsWith("/begin-your-quest/"), true);
+  assert.ok(homeOrg.sameAs.includes("https://x.com/QuestLuxo"));
+  assert.equal(homeOrg.telephone, undefined);
+
+  const faqResponse = await fetch(`${origin}/faq`);
+  const faqHtml = await faqResponse.text();
+  assert.equal(faqResponse.status, 200);
+  assert.match(faqHtml, /<h1\b[^>]*\bid="faq-title"[^>]*>Frequently Asked Questions<\/h1>/);
+  const faqSchema = jsonLd(faqHtml).find((schema) => schema["@type"] === "FAQPage");
+  assert.deepEqual(faqSchema.mainEntity, homeFaq.mainEntity);
+
+  const aboutResponse = await fetch(`${origin}/about`);
+  const aboutHtml = await aboutResponse.text();
+  const aboutBody = aboutHtml.split("<body")[1] ?? "";
+  const homeBody = homeHtml.split("<body")[1] ?? "";
+  assert.match(aboutBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(homeBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.doesNotMatch(aboutBody, /8735 Dunwoody Place/);
+  assert.doesNotMatch(homeBody, /8735 Dunwoody Place/);
+
+  const creditsResponse = await fetch(`${origin}/photography-credits/`);
+  const creditsHtml = await creditsResponse.text();
+  assert.equal(creditsResponse.status, 200);
+  assert.match(creditsHtml, /name="robots" content="noindex,follow"/);
 
   const internalLinks = new Set();
   for (const html of renderedPages.values()) {
