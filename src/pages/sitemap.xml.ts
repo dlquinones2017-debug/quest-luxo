@@ -7,6 +7,7 @@ import {
   collectionPath,
   referencePath,
 } from "../lib/routes/collectionRoutes";
+import { SITEMAP_LASTMOD } from "../data/organizationProfile";
 
 export const prerender = true;
 
@@ -15,11 +16,9 @@ const staticPaths = [
   "/about",
   "/begin-your-quest/",
   "/collections",
-  "/contact",
   "/enterprises",
   "/faq",
   "/intelligence",
-  "/photography-credits/",
   "/privacy",
   "/terms",
   "/transaction-standards",
@@ -57,7 +56,7 @@ export const GET: APIRoute = ({ site }) => {
     .sort()
     .map(
       (path) =>
-        `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`
+        `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc><lastmod>${SITEMAP_LASTMOD}</lastmod></url>`
     )
     .join("\n");
 

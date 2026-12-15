@@ -29,11 +29,13 @@ const publicSourceFiles = async () => {
 };
 
 test("every public page inherits canonical social and institutional metadata", async () => {
-  const [layout, sitemap, robots] = await Promise.all([
+  const [layout, organization, sitemap, robots] = await Promise.all([
     source("src", "layouts", "BaseLayout.astro"),
+    source("src", "data", "organizationProfile.ts"),
     source("src", "pages", "sitemap.xml.ts"),
     source("src", "pages", "robots.txt.ts"),
   ]);
+  const institutional = `${layout}\n${organization}`;
 
   for (const contract of [
     'rel="canonical"',
@@ -46,7 +48,7 @@ test("every public page inherits canonical social and institutional metadata", a
     '"@type": "WebSite"',
     'type="application/ld+json"',
   ]) {
-    assert.match(layout, new RegExp(contract.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(institutional, new RegExp(contract.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
   assert.match(sitemap, /collectionRegistry/);
   assert.match(sitemap, /referencePath/);

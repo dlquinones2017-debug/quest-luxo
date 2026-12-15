@@ -6,11 +6,15 @@ import WhyQuestLuxo from "../components/WhyQuestLuxo.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import ServicesPreview from "../components/ServicesPreview.astro";
 import FAQ from "../components/FAQ.astro";
+import { clientFaqStructuredData } from "../data/clientFaq";
+
+const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Astro.url).href);
 ---
 
 <BaseLayout
   title="Quest Luxo | Private Luxury Timepiece Advisory"
   description="Discreet watch sourcing, selling, trade coordination, and acquisition advisory supported by reference-level Quest Luxo intelligence."
+  structuredData={faqStructuredData}
 >
   <main id="main-content">
     <Hero />

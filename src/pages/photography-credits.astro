@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { watchPhotographs } from "../data/watch-photography";
 const photographs = watchPhotographs.filter(photo => photo.websiteApproved);
 ---
-<BaseLayout title="Photography Credits | Quest Luxo" description="Sources, photographers, licenses and derivative details for authentic Quest Luxo watch photography.">
+<BaseLayout title="Photography Credits | Quest Luxo" description="Sources, photographers, licenses and derivative details for authentic Quest Luxo watch photography." robots="noindex,follow" canonicalPath="/photography-credits/">
   <main id="main-content">
     <h1>Photography Credits</h1>
     <p>Authentic watch photography is displayed without captions on the watch canvas. Source and license details are recorded here. Missing or uncleared photographs remain queued.</p>

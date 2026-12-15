@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InstitutionalPage from "../components/InstitutionalPage.astro";
+import { SERVICE_AREA_LINE } from "../data/organizationProfile";
 ---
 
 <BaseLayout
@@ -13,6 +14,7 @@ import InstitutionalPage from "../components/InstitutionalPage.astro";
     title="About Quest Luxo"
     intro="Quest Luxo is an independent luxury asset advisory focused on informed decisions, discreet sourcing, and long-term client relationships."
   >
+    <p>{SERVICE_AREA_LINE}</p>
     <h2>Our role</h2>
     <p>
       We help private clients navigate luxury timepiece acquisition with
