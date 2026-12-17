@@ -31,8 +31,9 @@ ORGANIZATION = {
         "email": EMAIL, "url": HOME + "#contact",
     },
     "sameAs": [
-        "https://www.linkedin.com/company/quest-luxo-luxury-advisory",
-        "https://www.linkedin.com/company/quest-luxo-capital-advisory",
+        "https://www.facebook.com/questluxocapital/",
+        "https://www.instagram.com/questluxo_capital/",
+        "https://www.linkedin.com/company/quest-luxo-enterprises/",
         "https://x.com/QuestLuxo",
     ],
 }
