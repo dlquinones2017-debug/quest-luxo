@@ -18,10 +18,20 @@ const staticPaths = [
   "/collections",
   "/enterprises",
   "/faq",
+  "/guides",
+  "/guides/authenticate-pre-owned-watch",
+  "/guides/bracelet-and-condition-checklist",
+  "/guides/buy-pre-owned-watch-safely",
+  "/guides/full-set-box-and-papers",
   "/intelligence",
   "/privacy",
+  "/sell-your-watch",
   "/terms",
+  "/trade-up-and-buyback",
   "/transaction-standards",
+  "/watch-broker-atlanta",
+  "/watch-consignment",
+  "/watch-sourcing",
 ];
 
 const escapeXml = (value: string) =>

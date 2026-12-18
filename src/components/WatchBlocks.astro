@@ -1,0 +1,124 @@
+---
+import WatchInlines from "./WatchInlines.astro";
+import {
+  inlineText,
+  questCtaHref,
+  type InlineNode,
+  type WatchBlock,
+} from "../lib/watchPages/markdown.ts";
+import { approvedWatchImageSrcs } from "../lib/watchPages/images.ts";
+
+interface Props {
+  blocks: readonly WatchBlock[];
+  headingTargets: ReadonlyMap<string, string>;
+}
+
+const { blocks, headingTargets } = Astro.props;
+
+function containsLink(nodes: readonly InlineNode[]): boolean {
+  return nodes.some(
+    (node) =>
+      node.type === "link" || (node.type === "bold" && containsLink(node.children))
+  );
+}
+---
+
+{
+  blocks.map((block) => {
+    if (block.type === "heading" && block.level === 1) {
+      return <h1 id={block.id}>{block.text}</h1>;
+    }
+    if (block.type === "heading" && block.level === 2) {
+      return <h2 id={block.id}>{block.text}</h2>;
+    }
+    if (block.type === "heading") {
+      return <h3 id={block.id}>{block.text}</h3>;
+    }
+
+    if (block.type === "image") {
+      if (!approvedWatchImageSrcs.has(block.src)) return null;
+      return (
+        <img
+          class="watch-photo"
+          src={block.src}
+          alt={block.alt}
+          loading={block.priority ? "eager" : "lazy"}
+          decoding="async"
+          fetchpriority={block.priority ? "high" : "auto"}
+        />
+      );
+    }
+
+    if (block.type === "paragraph") {
+      const cta = questCtaHref(block);
+      if (cta) {
+        return (
+          <p class="cta">
+            <a class="cta-link" href={cta}>Begin Your Quest</a>
+          </p>
+        );
+      }
+      const text = inlineText(block.inlines).trim();
+      const className = text.startsWith("Quest Luxo Luxury Advisory")
+        ? "byline"
+        : text.startsWith("Educational discussion")
+          ? "disclaimer"
+          : undefined;
+      return (
+        <p class={className}>
+          <WatchInlines nodes={block.inlines} />
+        </p>
+      );
+    }
+
+    if (block.type === "list") {
+      const List = block.ordered ? "ol" : "ul";
+      return (
+        <List>
+          {block.items.map((item) => {
+            const text = inlineText(item).trim();
+            const target = block.toc ? headingTargets.get(text) : undefined;
+            return (
+              <li>
+                {target && !containsLink(item) ? (
+                  <a href={`#${target}`}>
+                    <WatchInlines nodes={item} />
+                  </a>
+                ) : (
+                  <WatchInlines nodes={item} />
+                )}
+              </li>
+            );
+          })}
+        </List>
+      );
+    }
+
+    return (
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              {block.headers.map((cell) => (
+                <th scope="col">
+                  <WatchInlines nodes={cell} />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr>
+                {row.map((cell) => (
+                  <td>
+                    <WatchInlines nodes={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  })
+}

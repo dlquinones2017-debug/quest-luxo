@@ -37,6 +37,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <p class="required-note">Full name and email are required. All other fields are optional.</p>
         </div>
 
+        <label>
+          Request type
+          <select name="requestType" data-request-type aria-describedby="request-type-help">
+            <option value="">Select a request type</option>
+            <option value="source">Source a Watch</option>
+            <option value="sell">Sell a Watch</option>
+            <option value="trade">Trade Up</option>
+            <option value="consign">Consign a Watch</option>
+          </select>
+          <small id="request-type-help">Optional. Choose whether this inquiry is to source, sell, trade or consign a watch.</small>
+        </label>
+
         <div class="form-grid">
           <label>
             Full Name <span>*</span>
@@ -374,6 +386,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   } from "../lib/leads/leadCapture.ts";
   import { bindLeadWatchSelection } from "../lib/leads/leadWatchSelection.ts";
   import { createCampaignLeadSource } from "../lib/leads/campaignAttribution.ts";
+  import { normalizeWatchRequestType } from "../lib/leads/watchRequestType.ts";
 
   const contextPanel = document.querySelector<HTMLElement>(
     "[data-brokerage-context]"
@@ -401,6 +414,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       collection: params.get("collection"), reference: params.get("reference"),
     });
   };
+  const requestTypeSelect = form?.querySelector<HTMLSelectElement>(
+    'select[name="requestType"]'
+  );
+  const syncRequestType = (): void => {
+    if (!requestTypeSelect) return;
+    const selected = normalizeWatchRequestType(
+      new URLSearchParams(window.location.search).get("type")
+    );
+    requestTypeSelect.value = selected ?? "";
+  };
+  syncRequestType();
+  window.addEventListener("pageshow", syncRequestType);
+  window.addEventListener("popstate", syncRequestType);
+
   const watchInput = form?.querySelector<HTMLInputElement>('input[name="desiredWatch"]');
   const watchSelection = watchInput && bindLeadWatchSelection(watchInput, readLeadContext, (context) => {
     if (!contextPanel || !messageTarget) return;
@@ -521,6 +548,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         budget: getFormValue(formData, "budget"),
         timeline: getFormValue(formData, "timeline"),
         message: getFormValue(formData, "message"),
+        requestType: getFormValue(formData, "requestType"),
         source: createCampaignLeadSource("begin-your-quest", window.location.search),
       });
 
@@ -549,8 +577,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           throw new Error(getResponseError(responseBody));
         }
 
+        const submittedType = normalizeWatchRequestType(payload.requestType);
         showSuccess(
-          "Your request has been received. A Quest Luxo broker will review it and confirm next steps. Your sourcing request becomes active only after we receive your signed sourcing agreement and a deposit of 10% of the quoted watch price."
+          submittedType === "sell" || submittedType === "trade" || submittedType === "consign"
+            ? "Your request has been received. A Quest Luxo broker will review it and confirm next steps."
+            : "Your request has been received. A Quest Luxo broker will review it and confirm next steps. Your sourcing request becomes active only after we receive your signed sourcing agreement and a deposit of 10% of the quoted watch price."
         );
         window.dispatchEvent(new Event("questluxo:lead-submitted"));
       } catch (error) {
