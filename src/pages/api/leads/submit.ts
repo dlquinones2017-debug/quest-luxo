@@ -33,7 +33,7 @@ const getPayloadField = (
   return typeof value === "string" ? value : null;
 };
 
-const createPayloadInput = (body: unknown): LeadCapturePayloadInput => {
+export const createPayloadInput = (body: unknown): LeadCapturePayloadInput => {
   if (!isRecord(body)) return {};
 
   return {
@@ -41,6 +41,7 @@ const createPayloadInput = (body: unknown): LeadCapturePayloadInput => {
     email: getPayloadField(body, "email"),
     phone: getPayloadField(body, "phone"),
     intent: getPayloadField(body, "intent"),
+    requestType: getPayloadField(body, "requestType"),
     brand: getPayloadField(body, "brand"),
     collection: getPayloadField(body, "collection"),
     reference: getPayloadField(body, "reference"),

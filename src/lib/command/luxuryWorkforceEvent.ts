@@ -17,6 +17,7 @@ export const APPROVED_VALIDATION_FIXTURE = Object.freeze({
   taskId: "412987647734",
 });
 const fields = ["name", "email", "phone", "intent", "brand", "collection", "reference", "desiredWatch", "budget", "timeline", "message", "source", "createdAt"] as const;
+const requestTypes = new Set(["source", "sell", "trade", "consign"]);
 export interface LuxuryWorkforceEvent {
   readonly eventKey: string;
   readonly leadId: string;
@@ -47,7 +48,10 @@ export function createLuxuryWorkforceEvent(record: Pick<LeadSubmissionRecord, "i
   if (key.length !== 32) throw Error("Managed journal key required.");
   const context = createLeadNotificationContext(record);
   const payload = record.payload;
-  if (!payload || Object.keys(payload).sort().join() !== [...fields].sort().join() || fields.some(field => {
+  const keys = payload ? Object.keys(payload) : [];
+  const extras = keys.filter((key) => !fields.includes(key as (typeof fields)[number]));
+  if (!payload || !fields.every((field) => field in payload) || extras.some((key) => key !== "requestType") ||
+    ("requestType" in payload && !requestTypes.has(String(payload.requestType))) || fields.some(field => {
     const value = payload[field];
     return value !== null && (typeof value !== "string" || value.length > 20000);
   }) || !payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) throw Error("Invalid canonical inquiry payload.");

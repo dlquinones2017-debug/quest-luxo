@@ -1,0 +1,8 @@
+---
+import WatchEditorial from "../components/WatchEditorial.astro";
+import { getWatchPage } from "../data/watchPages/pages.ts";
+
+const page = getWatchPage("trade-up-and-buyback");
+---
+
+<WatchEditorial page={page} />
