@@ -43,7 +43,7 @@
    status.textContent = 'Request received. Check your inbox for a confirmation email from Quest Luxo. You will join the selected email list only after confirming. If you are already subscribed, you may not receive another confirmation.';
    form.reset();
   } catch (_) {
-   status.textContent = 'We could not confirm whether your request was received. Check your inbox before trying again. You can contact denzel@questluxo.com for help.';
+   status.textContent = 'We could not confirm whether your request was received. Check your inbox before trying again. You can contact info@questluxo.com for help.';
   } finally {clearTimeout(timer);busy=false;button.disabled=false;}
  });
 })();

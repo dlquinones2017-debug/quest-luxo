@@ -7,6 +7,7 @@ import HowItWorks from "../components/HowItWorks.astro";
 import ServicesPreview from "../components/ServicesPreview.astro";
 import FAQ from "../components/FAQ.astro";
 import { clientFaqStructuredData } from "../data/clientFaq";
+import { LEGAL_NAME } from "../data/organizationProfile";
 
 const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Astro.url).href);
 ---
@@ -29,7 +30,7 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
     </div>
   </section>
   <WhyQuestLuxo />
-  <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of Quelux Enterprises LLC, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
+  <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of {LEGAL_NAME}, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
   <HowItWorks />
   <ServicesPreview />
   <FAQ />
