@@ -11,13 +11,16 @@ from pathlib import Path
 
 HOME = "https://capital.questluxo.com/"
 NAME_LABEL = 'Quest Luxo Capital Advisory'
-DESCRIPTION = f"{NAME_LABEL} is the capital advisory initiative of Quelux Enterprises LLC, founded by Denzel Quinones in Atlanta."
-EMAIL = "denzel@questluxo.com"
+LEGAL_NAME = "QueLux Enterprises LLC"
+# Spelling used by Sites releases before Brand Kit v1.1. Rewritten in place.
+PRIOR_LEGAL_NAME = "Quelux Enterprises LLC"
+DESCRIPTION = f"{NAME_LABEL} is the capital advisory initiative of {LEGAL_NAME}, founded by Denzel Quinones in Atlanta."
+EMAIL = "info@questluxo.com"
 CONTEXT = "https://schema.org"
 ORG_ID = HOME + "#organization"
 ORGANIZATION = {
     "@context": CONTEXT, "@type": "Organization", "@id": ORG_ID,
-    "name": NAME_LABEL, "legalName": "Quelux Enterprises LLC",
+    "name": NAME_LABEL, "legalName": LEGAL_NAME,
     "description": DESCRIPTION, "url": HOME, "email": EMAIL,
     "logo": "https://questluxo.com/images/quest-luxo-logo.webp",
     "founder": {"@type": "Person", "name": "Denzel Quinones"},
@@ -48,7 +51,20 @@ FAQ_COUNTS = {"index.html": 5, "start/index.html": 5, "invoice-factoring/index.h
 REQUIRED = tuple(FAQ_COUNTS)
 
 
+def align_visible_entity(html):
+    """Rewrite the retired legal-name spelling inside the visible entity sentence.
+
+    A clean v27 checkout still contains PRIOR_LEGAL_NAME in that sentence.
+    DESCRIPTION is the current spelling, so a membership test would raise
+    before --write could update the sentence. Replacing the whole prior
+    sentence leaves an already-current checkout unchanged.
+    """
+    prior = DESCRIPTION.replace(LEGAL_NAME, PRIOR_LEGAL_NAME)
+    return html.replace(prior, DESCRIPTION)
+
+
 def prepare(page, html):
+    html = align_visible_entity(html)
     if page not in FAQ_COUNTS:
         return html, []
     if page == "index.html" and DESCRIPTION not in html:
@@ -72,7 +88,12 @@ def update_checks(checkout, changes):
     path = checkout / "agent" / "check.mjs"
     source = path.read_text(encoding="utf-8")
     marker = "const executableScripts = "
+    stale = "assert.equal(org.legalName, 'Quelux Enterprises LLC');"
+    current_assert = "assert.equal(org.legalName, 'QueLux Enterprises LLC');"
     if marker in source:
+        # v27 already has the executable-script check. Refresh only the legal name.
+        if stale in source:
+            changes[path] = source.replace(stale, current_assert)
         return
     targets = [line for line in source.splitlines()
                if line.startswith("assert.deepEqual(current.match(/<script")
@@ -86,7 +107,7 @@ const schema = [...current.matchAll(/<script type="application\/ld\+json">([\s\S
   .map(match => JSON.parse(match[1]));
 assert.deepEqual(schema.map(node => node['@type']), ['Organization', 'WebSite', 'FAQPage']);
 const [org, site, faq] = schema;
-assert.equal(org.legalName, 'Quelux Enterprises LLC');
+assert.equal(org.legalName, 'QueLux Enterprises LLC');
 assert.equal(org.founder.name, 'Denzel Quinones');
 assert.equal(org.address.addressLocality, 'Atlanta');
 assert.equal(site.publisher['@id'], org['@id']);

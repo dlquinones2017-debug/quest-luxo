@@ -11,13 +11,16 @@ from pathlib import Path
 
 HOME = "https://realty.questluxo.com/"
 NAME_LABEL = 'Quest Luxo Property Acquisitions'
-DESCRIPTION = f"{NAME_LABEL} is the property acquisitions initiative of Quelux Enterprises LLC, founded by Denzel Quinones in Atlanta."
-EMAIL = "denzel@questluxo.com"
+LEGAL_NAME = "QueLux Enterprises LLC"
+# Spelling used by Sites releases before Brand Kit v1.1. Rewritten in place.
+PRIOR_LEGAL_NAME = "Quelux Enterprises LLC"
+DESCRIPTION = f"{NAME_LABEL} is the property acquisitions initiative of {LEGAL_NAME}, founded by Denzel Quinones in Atlanta."
+EMAIL = "info@questluxo.com"
 CONTEXT = "https://schema.org"
 ORG_ID = HOME + "#organization"
 ORGANIZATION = {
     "@context": CONTEXT, "@type": "Organization", "@id": ORG_ID,
-    "name": NAME_LABEL, "legalName": "Quelux Enterprises LLC",
+    "name": NAME_LABEL, "legalName": LEGAL_NAME,
     "description": DESCRIPTION, "url": HOME, "email": EMAIL,
     "logo": "https://questluxo.com/images/quest-luxo-logo.webp",
     "founder": {"@type": "Person", "name": "Denzel Quinones"},
@@ -58,8 +61,21 @@ FAQ = [
 ]
 
 
+def align_visible_entity(html):
+    """Rewrite the retired legal-name spelling inside the visible entity sentence.
+
+    A clean v19 checkout already contains that sentence with PRIOR_LEGAL_NAME.
+    DESCRIPTION is the current spelling, so the membership test would insert a
+    second paragraph. Replacing the whole prior sentence updates it once, and
+    a later run finds DESCRIPTION and leaves the paragraph in place.
+    """
+    prior = DESCRIPTION.replace(LEGAL_NAME, PRIOR_LEGAL_NAME)
+    return html.replace(prior, DESCRIPTION)
+
+
 def prepare(page, html):
     html = html.replace("Quest Luxo Realty", NAME_LABEL)
+    html = align_visible_entity(html)
     if page != "index.html":
         return html, []
     heading = "Sound fundamentals. Thoughtful acquisitions.</h2>"
