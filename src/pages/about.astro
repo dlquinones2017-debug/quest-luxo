@@ -1,19 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InstitutionalPage from "../components/InstitutionalPage.astro";
-import { SERVICE_AREA_LINE } from "../data/organizationProfile";
+import {
+  PUBLIC_ENTITY_SUMMARY,
+  SERVICE_AREA_LINE,
+  aboutPageStructuredData,
+} from "../data/organizationProfile";
+
+const aboutStructuredData = aboutPageStructuredData(Astro.site ?? Astro.url);
 ---
 
 <BaseLayout
   title="About Quest Luxo | Private Timepiece Advisory"
   description="Learn how Quest Luxo approaches private luxury timepiece advisory, sourcing, and client stewardship."
   canonicalPath="/about"
+  structuredData={aboutStructuredData}
 >
   <InstitutionalPage
     eyebrow="Company"
     title="About Quest Luxo"
     intro="Quest Luxo is an independent luxury asset advisory focused on informed decisions, discreet sourcing, and long-term client relationships."
   >
+    <p>{PUBLIC_ENTITY_SUMMARY}</p>
     <p>{SERVICE_AREA_LINE}</p>
     <h2>Our role</h2>
     <p>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InstitutionalPage from "../components/InstitutionalPage.astro";
+import { PUBLIC_EMAIL } from "../data/organizationProfile";
 ---
 
 <BaseLayout
@@ -46,7 +47,7 @@ import InstitutionalPage from "../components/InstitutionalPage.astro";
     <h2>Concerns</h2>
     <p>
       Transaction questions or concerns may be directed to{" "}
-      <a href="mailto:denzel@questluxo.com">denzel@questluxo.com</a>.
+      <a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>.
     </p>
   </InstitutionalPage>
 </BaseLayout>

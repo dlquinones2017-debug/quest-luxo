@@ -1,10 +1,17 @@
+import { PUBLIC_ENTITY_SUMMARY } from "./organizationProfile";
+
 /** Visible client FAQ. The home page, /faq, and FAQPage JSON-LD all read this list. */
+
 export interface ClientFaqItem {
   readonly question: string;
   readonly answer: string;
 }
 
 export const clientFaqItems: readonly ClientFaqItem[] = [
+  {
+    question: "What is Quest Luxo?",
+    answer: PUBLIC_ENTITY_SUMMARY,
+  },
   {
     question: "How does direct sourcing work?",
     answer:

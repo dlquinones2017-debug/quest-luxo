@@ -310,7 +310,7 @@ test("production navigation resolves every collection, reference, brand, and lea
     sitemapResponse.headers.get("content-type") ?? "",
     /application\/xml/
   );
-  assert.match(sitemap, /<lastmod>2026-12-15<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2026-12-18<\/lastmod>/);
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /\/contact</);
 
@@ -326,7 +326,12 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.equal(homeFaq.mainEntity[0].acceptedAnswer["@type"], "Answer");
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].name));
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].acceptedAnswer.text));
-  assert.equal(homeOrg.legalName, "Quelux Enterprises LLC");
+  assert.equal(homeOrg.legalName, "QueLux Enterprises LLC");
+  assert.equal(homeOrg.alternateName, "Quest Luxo Luxury Advisory");
+  assert.equal(
+    homeOrg.description,
+    "Quest Luxo (Quest Luxo Luxury Advisory) is a private luxury watch advisory and brokerage operated by QueLux Enterprises LLC, founded by Denzel Quinones in Atlanta, Georgia."
+  );
   assert.equal(homeOrg.founder.name, "Denzel Quinones");
   assert.equal(homeOrg.address.streetAddress, "8735 Dunwoody Place #13735");
   assert.equal(homeOrg.address.addressLocality, "Atlanta");
@@ -335,8 +340,29 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.equal(homeOrg.address.addressCountry, "USA");
   assert.equal(homeOrg.email, "info@questluxo.com");
   assert.equal(homeOrg.contactPoint.url.endsWith("/begin-your-quest/"), true);
-  assert.ok(homeOrg.sameAs.includes("https://x.com/QuestLuxo"));
+  for (const profile of [
+    "https://www.facebook.com/questluxoluxury/",
+    "https://www.instagram.com/quest_luxo/",
+    "https://www.linkedin.com/showcase/quest-luxo-luxury-advisory/",
+    "https://x.com/QuestLuxo",
+    "https://www.threads.com/@quest_luxo",
+    "https://www.linkedin.com/company/quest-luxo-enterprises/",
+  ]) {
+    assert.ok(homeOrg.sameAs.includes(profile), profile);
+  }
   assert.equal(homeOrg.telephone, undefined);
+
+  const questResponse = await fetch(`${origin}/begin-your-quest/`);
+  const questHtml = await questResponse.text();
+  assert.equal(questResponse.status, 200);
+  const questCanonical = questHtml.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const questOgUrl = questHtml.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+  const questOrg = jsonLd(questHtml).find((schema) => schema["@type"] === "Organization");
+  const sitemapQuest = [...sitemap.matchAll(/<loc>([^<]*\/begin-your-quest\/?)<\/loc>/g)].map((match) => match[1]);
+  assert.ok(questCanonical?.endsWith("/begin-your-quest/"));
+  assert.equal(questOgUrl, questCanonical);
+  assert.equal(questOrg.contactPoint.url, questCanonical);
+  assert.deepEqual(sitemapQuest, [questCanonical]);
 
   const faqResponse = await fetch(`${origin}/faq`);
   const faqHtml = await faqResponse.text();
@@ -344,13 +370,45 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.match(faqHtml, /<h1\b[^>]*\bid="faq-title"[^>]*>Frequently Asked Questions<\/h1>/);
   const faqSchema = jsonLd(faqHtml).find((schema) => schema["@type"] === "FAQPage");
   assert.deepEqual(faqSchema.mainEntity, homeFaq.mainEntity);
+  const entityQuestion = faqSchema.mainEntity.find((entry) => entry.name === "What is Quest Luxo?");
+  assert.ok(entityQuestion);
+  assert.match(faqHtml, /What is Quest Luxo\?/);
+  assert.ok(faqHtml.includes(entityQuestion.acceptedAnswer.text));
+  assert.match(entityQuestion.acceptedAnswer.text, /QueLux Enterprises LLC/);
+  assert.match(entityQuestion.acceptedAnswer.text, /Denzel Quinones/);
+  assert.match(entityQuestion.acceptedAnswer.text, /Atlanta, Georgia/);
+  assert.match(entityQuestion.acceptedAnswer.text, /nationwide/);
 
   const aboutResponse = await fetch(`${origin}/about`);
   const aboutHtml = await aboutResponse.text();
   const aboutBody = aboutHtml.split("<body")[1] ?? "";
   const homeBody = homeHtml.split("<body")[1] ?? "";
   assert.match(aboutBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(aboutBody, /Quest Luxo \(Quest Luxo Luxury Advisory\)/);
+  assert.match(aboutBody, /QueLux Enterprises LLC/);
+  assert.match(aboutBody, /Founded by Denzel Quinones in Atlanta, Georgia/);
+  assert.match(aboutBody, /luxury watch advisory, sourcing, and brokerage/);
+  assert.match(aboutBody, /serves clients nationwide/);
+  const aboutPage = jsonLd(aboutHtml).find((schema) => schema["@type"] === "AboutPage");
+  assert.equal(aboutPage.mainEntity["@id"], homeOrg["@id"]);
+  assert.equal(aboutPage.about["@id"], homeOrg["@id"]);
+  assert.ok(aboutPage.url.endsWith("/about"));
+
+  const standardsResponse = await fetch(`${origin}/transaction-standards`);
+  const standardsHtml = await standardsResponse.text();
+  const standardsBody = standardsHtml.split("<body")[1] ?? "";
+  assert.equal(standardsResponse.status, 200);
+  assert.match(standardsBody, /mailto:info@questluxo.com/);
+  assert.doesNotMatch(standardsBody, /denzel@questluxo\.com/);
+  assert.doesNotMatch(standardsBody, /8735 Dunwoody Place/);
   assert.match(homeBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(
+    homeBody,
+    /Quest Luxo Luxury Advisory is the luxury advisory initiative of QueLux Enterprises LLC, founded by Denzel Quinones\. From our base in Atlanta, Georgia, we serve clients nationwide\./
+  );
+  assert.match(homeHtml, /mailto:info@questluxo.com/);
+  assert.doesNotMatch(homeBody, /denzel@questluxo\.com/);
+  assert.doesNotMatch(homeBody, /Quelux Enterprises LLC/);
   assert.doesNotMatch(aboutBody, /8735 Dunwoody Place/);
   assert.doesNotMatch(homeBody, /8735 Dunwoody Place/);
 

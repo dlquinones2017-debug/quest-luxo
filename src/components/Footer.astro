@@ -1,5 +1,5 @@
 ---
-import { SERVICE_AREA_LINE } from "../data/organizationProfile";
+import { PUBLIC_EMAIL, SERVICE_AREA_LINE } from "../data/organizationProfile";
 
 const currentYear = new Date().getUTCFullYear();
 ---
@@ -26,7 +26,7 @@ const currentYear = new Date().getUTCFullYear();
 
     <div class="footer-contact">
       <p>Private client inquiries</p>
-      <a href="mailto:denzel@questluxo.com">denzel@questluxo.com</a>
+      <a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>
     </div>
   </div>
 
