@@ -29,6 +29,7 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
     </div>
   </section>
   <WhyQuestLuxo />
+  <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of Quelux Enterprises LLC, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
   <HowItWorks />
   <ServicesPreview />
   <FAQ />
@@ -36,6 +37,15 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
 </BaseLayout>
 
 <style>
+  .founder-line {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: #173a5e;
+    font: 1.125rem/1.65 Georgia, serif;
+    text-align: center;
+  }
+
   .gift-guide {
     background: #f8f6f1;
     color: #173a5e;

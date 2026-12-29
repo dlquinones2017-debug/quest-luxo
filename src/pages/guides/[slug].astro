@@ -1,0 +1,19 @@
+---
+import WatchEditorial from "../../components/WatchEditorial.astro";
+import { watchGuidePages, type WatchPage } from "../../data/watchPages/pages.ts";
+
+export function getStaticPaths() {
+  return watchGuidePages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: WatchPage;
+}
+
+const { page } = Astro.props;
+---
+
+<WatchEditorial page={page} />

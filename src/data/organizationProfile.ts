@@ -26,14 +26,11 @@ export const SERVICE_AREA_LINE =
  */
 export const SITEMAP_LASTMOD = "2026-12-15";
 
-/**
- * Company pages identified from Quest Luxo's own LinkedIn posts
- * (quest-luxo-luxury-advisory and quest-luxo-capital-advisory) plus the
- * public X account. The marketing sites do not currently hyperlink these.
- */
+/** Organization profiles only. The founder's personal link belongs in the footer. */
 export const ORGANIZATION_SAME_AS = [
-  "https://www.linkedin.com/company/quest-luxo-luxury-advisory",
-  "https://www.linkedin.com/company/quest-luxo-capital-advisory",
+  "https://www.facebook.com/questluxoluxury/",
+  "https://www.instagram.com/quest_luxo/",
+  "https://www.linkedin.com/showcase/quest-luxo-luxury-advisory/",
   "https://x.com/QuestLuxo",
 ] as const;
 
