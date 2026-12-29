@@ -1,4 +1,5 @@
 ---
+import FeaturedWatches from "./FeaturedWatches.astro";
 import { buildBeginYourQuestUrl } from "../lib/leads/leadIntakeContext";
 
 const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
@@ -20,25 +21,15 @@ const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
         <a href={privateSourcingHref} class="primary">Begin Your Quest</a>
         <a href="/collections" class="secondary">Explore Collections</a>
       </div>
-
-      <ul class="signals" aria-label="Quest Luxo service principles">
-        <li>Private</li>
-        <li>Reference-led</li>
-        <li>Globally connected</li>
-      </ul>
     </div>
 
-    <div class="timepiece-art" aria-hidden="true">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="dial">
-        <span class="crown">QL</span>
-        <span class="hand hand-hour"></span>
-        <span class="hand hand-minute"></span>
-        <span class="pivot"></span>
-      </div>
-      <p>Intelligence in every detail</p>
-    </div>
+    <FeaturedWatches />
+
+    <ul class="signals" aria-label="Quest Luxo service principles">
+      <li>Private</li>
+      <li>Reference-led</li>
+      <li>Globally connected</li>
+    </ul>
   </div>
 </section>
 
@@ -46,8 +37,7 @@ const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
   .hero {
     position: relative;
     overflow: hidden;
-    min-height: 760px;
-    padding: clamp(80px, 10vw, 148px) clamp(24px, 6vw, 84px);
+    padding: clamp(48px, 6vw, 84px) clamp(24px, 5vw, 72px);
     background:
       radial-gradient(circle at 78% 45%, rgba(212, 176, 106, 0.14), transparent 28%),
       linear-gradient(135deg, #07111f 0%, #0b1c2f 55%, #102f4d 100%);
@@ -71,9 +61,26 @@ const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
     max-width: 1240px;
     margin: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
-    gap: clamp(54px, 8vw, 120px);
-    align-items: center;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .content :global(.featured) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 0;
+  }
+
+  .signals {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
   }
 
   .copy {
@@ -90,8 +97,8 @@ const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
 
   h1 {
     margin: 0;
-    font-size: clamp(58px, 7.2vw, 104px);
-    line-height: 0.92;
+    font-size: clamp(48px, 4.8vw, 76px);
+    line-height: 0.95;
     letter-spacing: -0.045em;
   }
 
@@ -172,120 +179,47 @@ const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
     font-size: 7px;
   }
 
-  .timepiece-art {
-    position: relative;
-    min-height: 430px;
-    display: grid;
-    place-items: center;
-  }
-
-  .dial,
-  .orbit {
-    position: absolute;
-    border-radius: 50%;
-  }
-
-  .dial {
-    width: min(30vw, 390px);
-    aspect-ratio: 1;
-    border: 1px solid rgba(212, 176, 106, 0.5);
-    background:
-      repeating-conic-gradient(from -1deg, rgba(212, 176, 106, 0.65) 0deg 0.75deg, transparent 0.75deg 30deg),
-      radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01) 68%);
-    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.025), 0 38px 90px rgba(0, 0, 0, 0.36);
-  }
-
-  .orbit {
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .orbit-one {
-    width: min(36vw, 470px);
-    aspect-ratio: 1;
-  }
-
-  .orbit-two {
-    width: min(41vw, 540px);
-    aspect-ratio: 1;
-    border-style: dashed;
-    opacity: 0.55;
-  }
-
-  .crown {
-    position: absolute;
-    top: 28%;
-    width: 100%;
-    color: rgba(212, 176, 106, 0.9);
-    font-family: Georgia, serif;
-    font-size: 18px;
-    letter-spacing: 0.22em;
-    text-align: center;
-  }
-
-  .hand {
-    position: absolute;
-    left: 50%;
-    bottom: 50%;
-    width: 2px;
-    background: #d4b06a;
-    transform-origin: 50% 100%;
-  }
-
-  .hand-hour {
-    height: 25%;
-    transform: rotate(42deg);
-  }
-
-  .hand-minute {
-    height: 35%;
-    background: rgba(255, 255, 255, 0.82);
-    transform: rotate(132deg);
-  }
-
-  .pivot {
-    position: absolute;
-    top: calc(50% - 5px);
-    left: calc(50% - 5px);
-    width: 10px;
-    height: 10px;
-    border: 2px solid #d4b06a;
-    border-radius: 50%;
-    background: #07111f;
-  }
-
-  .timepiece-art p {
-    align-self: end;
-    margin: 0 0 8px;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-
   @media (max-width: 900px) {
     .hero {
-      min-height: auto;
-      padding-top: 88px;
+      padding: 28px 22px 24px;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
     }
 
     .content {
       grid-template-columns: 1fr;
     }
 
-    .timepiece-art {
-      min-height: 390px;
+    .copy,
+    .content :global(.featured),
+    .signals {
+      grid-column: 1;
+      grid-row: auto;
     }
 
-    .dial {
-      width: min(72vw, 340px);
+    h1 {
+      font-size: 40px;
     }
 
-    .orbit-one {
-      width: min(82vw, 410px);
+    .description {
+      margin-top: 14px;
+      font-size: 16px;
+      line-height: 1.5;
     }
 
-    .orbit-two {
-      width: min(92vw, 460px);
+    .buttons {
+      margin-top: 16px;
+    }
+
+    .primary,
+    .secondary {
+      min-height: 48px;
+    }
+
+    .signals {
+      margin-top: 24px;
     }
   }
 
@@ -294,18 +228,10 @@ const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
       padding-inline: 22px;
     }
 
-    h1 {
-      font-size: clamp(48px, 15vw, 70px);
-    }
-
     .buttons,
     .primary,
     .secondary {
       width: 100%;
-    }
-
-    .timepiece-art {
-      min-height: 320px;
     }
   }
 </style>

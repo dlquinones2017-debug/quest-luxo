@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FounderNote from "../components/FounderNote.astro";
 import InstitutionalPage from "../components/InstitutionalPage.astro";
 import { SERVICE_AREA_LINE } from "../data/organizationProfile";
 ---
 
 <BaseLayout
   title="About Quest Luxo | Private Timepiece Advisory"
-  description="Learn how Quest Luxo approaches private luxury timepiece advisory, sourcing, and client stewardship."
+  description="Quest Luxo is a private timepiece advisory operated by QueLux Enterprises LLC. Denzel Quinones is the founder."
   canonicalPath="/about"
 >
   <InstitutionalPage
@@ -14,6 +15,7 @@ import { SERVICE_AREA_LINE } from "../data/organizationProfile";
     title="About Quest Luxo"
     intro="Quest Luxo is an independent luxury asset advisory focused on informed decisions, discreet sourcing, and long-term client relationships."
   >
+    <FounderNote embedded />
     <p>{SERVICE_AREA_LINE}</p>
     <h2>Our role</h2>
     <p>
