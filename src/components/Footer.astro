@@ -24,6 +24,15 @@ const currentYear = new Date().getUTCFullYear();
       <a href="/terms">Terms</a>
     </nav>
 
+    <nav class="footer-links" aria-label="Watch services and guides">
+      <a href="/guides">Guides</a>
+      <a href="/sell-your-watch">Sell Your Watch</a>
+      <a href="/watch-sourcing">Watch Sourcing</a>
+      <a href="/trade-up-and-buyback">Trade Up</a>
+      <a href="/watch-consignment">Consignment</a>
+      <a href="/watch-broker-atlanta">Atlanta Watch Broker</a>
+    </nav>
+
     <div class="footer-contact">
       <p>Private client inquiries</p>
       <a href="mailto:denzel@questluxo.com">denzel@questluxo.com</a>
@@ -58,7 +67,7 @@ const currentYear = new Date().getUTCFullYear();
 
   .footer-inner {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
     gap: 42px;
     max-width: 1180px;
     margin: 0 auto 42px;
@@ -110,6 +119,12 @@ const currentYear = new Date().getUTCFullYear();
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     color: #a8b3c0;
     font-size: 13px;
+  }
+
+  @media (max-width: 1100px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   @media (max-width: 800px) {

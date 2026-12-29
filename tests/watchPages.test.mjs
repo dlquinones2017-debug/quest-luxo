@@ -203,6 +203,41 @@ test("sitemap lists the guides hub, nine guides and eight landing pages", async 
   }
 });
 
+test("header, footer and guides hub link the sell pages and all nine guides", async () => {
+  const [navbar, footer, guidesHub] = await Promise.all([
+    readFile(new URL("../src/components/Navbar.astro", import.meta.url), "utf8"),
+    readFile(new URL("../src/components/Footer.astro", import.meta.url), "utf8"),
+    readFile(new URL("../src/pages/guides/index.astro", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(navbar, /href="\/sell-your-watch">Sell</);
+  assert.match(navbar, /href="\/guides">Guides</);
+  assert.match(navbar, /href="\/collections"/);
+  assert.match(navbar, /href="\/intelligence"/);
+  assert.match(navbar, /href="\/transaction-standards"/);
+  assert.match(navbar, /href="\/faq"/);
+
+  for (const [href, label] of [
+    ["/guides", "Guides"],
+    ["/sell-your-watch", "Sell Your Watch"],
+    ["/watch-sourcing", "Watch Sourcing"],
+    ["/trade-up-and-buyback", "Trade Up"],
+    ["/watch-consignment", "Consignment"],
+    ["/watch-broker-atlanta", "Atlanta Watch Broker"],
+  ]) {
+    assert.match(footer, new RegExp(`href="${href}">${label}<`));
+  }
+  assert.match(footer, /SERVICE_AREA_LINE/);
+  assert.match(footer, /Private luxury timepiece advisory and discreet global sourcing/);
+  assert.match(footer, /mailto:denzel@questluxo.com/);
+
+  assert.equal(watchGuidePages.length, 9);
+  assert.match(guidesHub, /watchGuidePages\.map/);
+  for (const page of watchGuidePages) {
+    assert.equal(page.path.startsWith("/guides/"), true, page.path);
+  }
+});
+
 test("shared FAQ names FedEx and no other carrier", () => {
   const shipping = clientFaqItems.find((item) => item.question === "How does shipping work?");
   assert.match(shipping.answer, /FedEx/);
