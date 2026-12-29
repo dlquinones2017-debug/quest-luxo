@@ -1,20 +1,42 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { watchPhotographs } from "../data/watch-photography";
-const photographs = watchPhotographs.filter(photo => photo.websiteApproved);
+import { publicPhotographyCredits } from "../lib/media/publicPhotographyCredits";
+
+const credits = publicPhotographyCredits(
+  watchPhotographs.filter((photo) => photo.websiteApproved)
+);
 ---
-<BaseLayout title="Photography Credits | Quest Luxo" description="Sources, photographers, licenses and derivative details for authentic Quest Luxo watch photography." robots="noindex,follow" canonicalPath="/photography-credits/">
+<BaseLayout
+  title="Photography Credits | Quest Luxo"
+  description="Brand, reference, image provider, licence, and public source for Quest Luxo watch photography."
+  robots="noindex,follow"
+  canonicalPath="/photography-credits/"
+>
   <main id="main-content">
     <h1>Photography Credits</h1>
-    <p>Authentic watch photography is displayed without captions on the watch canvas. Source and license details are recorded here. Missing or uncleared photographs remain queued.</p>
-    {photographs.map(photo => <article id={photo.assetId}>
-      <h2>{photo.brand} {photo.reference}</h2>
-      <p>{photo.attribution}</p>
-      <p>Photographer / provider: {photo.photographer}</p>
-      <p><a href={photo.sourceUrl} rel="external noopener">Original source</a>{photo.licenseUrl && <> · <a href={photo.licenseUrl} rel="license external noopener">{photo.licenseLabel ?? "License"}</a></>}</p>
-      <p>{photo.licenseRecord}</p>
-      {photo.licenseUrl && <p><a href={photo.src}>Website derivative</a></p>}
-    </article>)}
+    <p>
+      Each published photograph is credited with its brand, reference, image provider, licence, and public source.
+    </p>
+    {credits.map((credit) => (
+      <article id={credit.anchorId}>
+        <h2>{credit.brand} {credit.collection}</h2>
+        <p>Reference: {credit.reference}</p>
+        {credit.model && <p>Model: {credit.model}</p>}
+        <p>Image provider: {credit.provider}</p>
+        <p>
+          Licence:{" "}
+          {credit.licenceUrl ? (
+            <a href={credit.licenceUrl} rel="license external noopener">{credit.licenceType}</a>
+          ) : (
+            credit.licenceType
+          )}
+        </p>
+        {credit.sourceUrl && (
+          <p><a href={credit.sourceUrl} rel="external noopener">Public source</a></p>
+        )}
+      </article>
+    ))}
   </main>
 </BaseLayout>
 <style>

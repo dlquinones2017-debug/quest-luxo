@@ -12,6 +12,8 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   robots?: string;
   socialImagePath?: string;
+  /** Public header, footer, consent banner, and organization schema. */
+  siteChrome?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   structuredData,
   robots = "index,follow",
   socialImagePath = "/images/quest-luxo-logo.webp",
+  siteChrome = true,
 } = Astro.props as Props;
 
 const siteUrl = Astro.site ?? Astro.url.origin;
@@ -31,7 +34,7 @@ const { organization, website } = buildInstitutionalStructuredData(siteUrl);
 const institutionalStructuredData = [organization, website];
 
 const pageStructuredData = [
-  ...institutionalStructuredData,
+  ...(siteChrome ? institutionalStructuredData : []),
   ...(structuredData
     ? Array.isArray(structuredData)
       ? structuredData
@@ -69,10 +72,10 @@ const pageStructuredData = [
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <Navbar />
+    {siteChrome && <Navbar />}
     <slot />
-    <Footer />
-    <AnalyticsConsent />
+    {siteChrome && <Footer />}
+    {siteChrome && <AnalyticsConsent />}
   </body>
 </html>
 

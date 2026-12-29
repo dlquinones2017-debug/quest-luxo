@@ -358,6 +358,11 @@ test("production navigation resolves every collection, reference, brand, and lea
   const creditsHtml = await creditsResponse.text();
   assert.equal(creditsResponse.status, 200);
   assert.match(creditsHtml, /name="robots" content="noindex,follow"/);
+  assert.doesNotMatch(creditsHtml, /drive\.google\.com|Preserved RAW|docs\/|Command Center/i);
+  assert.doesNotMatch(sitemap, /drive\.google\.com|Preserved RAW|docs\/|Command Center/i);
+  const creditIds = [...creditsHtml.matchAll(/<article id="([^"]*)"/g)].map((match) => match[1]);
+  assert.ok(creditIds.length > 20, `expected published credits, found ${creditIds.length}`);
+  for (const id of creditIds) assert.match(id, /^credit-[a-z0-9-]+-\d+$/);
 
   const internalLinks = new Set();
   for (const html of renderedPages.values()) {
