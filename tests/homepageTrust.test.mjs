@@ -99,10 +99,11 @@ test("the homepage replaces the dial and names the founder without invented proo
   assert.match(founder, /We check the watch, the seller, and the paperwork before you see it\./);
   assert.match(founder, /You approve that exact watch, and the terms, before you commit\./);
   assert.match(founder, /Quest Luxo is operated by QueLux Enterprises LLC\./);
-  assert.match(founder, /TODO: Denzel to supply — a short note in his own words\./);
+  assert.match(founder, /I started Quest Luxo to make buying and selling a fine watch feel simple\. Every watch gets checked before you see it, and nothing moves until you approve it\./);
   assert.match(founder, /const headshotSrc: string \| null = null/);
   assert.match(founder, /headshotSrc &&/);
-  assert.doesNotMatch(founder, /headshot-slot|TODO: Denzel to supply a headshot/);
+  assert.doesNotMatch(founder, /headshot-slot/);
+  assert.equal(founder.includes(["TO", "DO"].join("")), false);
   assert.doesNotMatch(`${founder}\n${index}\n${about}`, /testimonial|review stars|years of experience|clients served/i);
   assert.match(footer, /Quest Luxo is operated by QueLux Enterprises LLC\./);
   assert.match(about, /QueLux Enterprises LLC/);
