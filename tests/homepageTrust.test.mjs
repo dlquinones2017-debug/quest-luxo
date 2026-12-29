@@ -98,19 +98,25 @@ test("the homepage replaces the dial and names the founder without invented proo
   assert.match(founder, /Tell us the watch\./);
   assert.match(founder, /We check the watch, the seller, and the paperwork before you see it\./);
   assert.match(founder, /You approve that exact watch, and the terms, before you commit\./);
-  assert.match(founder, /Quest Luxo is operated by Quelux Enterprises LLC\./);
+  assert.match(founder, /Quest Luxo is operated by QueLux Enterprises LLC\./);
   assert.match(founder, /TODO: Denzel to supply — a short note in his own words\./);
-  assert.match(founder, /TODO: Denzel to supply a headshot \(optional\)\./);
   assert.match(founder, /const headshotSrc: string \| null = null/);
+  assert.match(founder, /headshotSrc &&/);
+  assert.doesNotMatch(founder, /headshot-slot|TODO: Denzel to supply a headshot/);
   assert.doesNotMatch(`${founder}\n${index}\n${about}`, /testimonial|review stars|years of experience|clients served/i);
-  assert.match(footer, /Quest Luxo is operated by Quelux Enterprises LLC\./);
+  assert.match(footer, /Quest Luxo is operated by QueLux Enterprises LLC\./);
+  assert.match(about, /QueLux Enterprises LLC/);
+  assert.doesNotMatch(`${founder}\n${footer}\n${about}`, /Quelux Enterprises LLC/);
 });
 
 test("the organization logo and the default share image are different files", async () => {
-  const layout = await read("src/layouts/BaseLayout.astro");
-  assert.match(layout, /organizationLogoUrl = new URL\("\/images\/quest-luxo-logo\.webp"/);
-  assert.match(layout, /logo: organizationLogoUrl/);
+  const [layout, profile] = await Promise.all([
+    read("src/layouts/BaseLayout.astro"),
+    read("src/data/organizationProfile.ts"),
+  ]);
+  assert.match(profile, /logo = new URL\("\/images\/quest-luxo-logo\.webp"/);
   assert.match(layout, /socialImagePath = "\/images\/quest-luxo-share\.webp"/);
+  assert.doesNotMatch(layout, /socialImagePath = "\/images\/quest-luxo-logo\.webp"/);
   assert.doesNotMatch(layout, /logo: socialImageUrl/);
 
   const bytes = await readFile(new URL("../public/images/quest-luxo-share.webp", import.meta.url));
