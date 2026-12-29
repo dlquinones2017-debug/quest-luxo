@@ -3,12 +3,18 @@ import {
   type LeadIntakeContext,
   type LeadIntent,
 } from "./leadIntakeContext.ts";
+import {
+  normalizeWatchRequestType,
+  type WatchRequestType,
+} from "./watchRequestType.ts";
 
 export interface LeadCapturePayload {
   readonly name: string | null;
   readonly email: string | null;
   readonly phone: string | null;
   readonly intent: LeadIntent | null;
+  /** Present only when the inquiry chose source, sell, trade or consign. */
+  readonly requestType?: WatchRequestType;
   readonly brand: string | null;
   readonly collection: string | null;
   readonly reference: string | null;
@@ -25,6 +31,7 @@ export interface LeadCapturePayloadInput {
   readonly email?: string | null;
   readonly phone?: string | null;
   readonly intent?: LeadIntent | string | null;
+  readonly requestType?: WatchRequestType | string | null;
   readonly brand?: string | null;
   readonly collection?: string | null;
   readonly reference?: string | null;
@@ -51,12 +58,14 @@ export function createLeadCapturePayload(
     collection: input.collection,
     reference: input.reference,
   });
+  const requestType = normalizeWatchRequestType(input.requestType);
 
   return Object.freeze({
     name: normalizeText(input.name),
     email: normalizeText(input.email),
     phone: normalizeText(input.phone),
     intent: leadContext.intent ?? null,
+    ...(requestType ? { requestType } : {}),
     brand: leadContext.brand ?? null,
     collection: leadContext.collection ?? null,
     reference: leadContext.reference ?? null,

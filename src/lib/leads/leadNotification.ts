@@ -1,6 +1,12 @@
 import type { LeadCapturePayload } from "./leadCapture.ts";
 import { getLeadNotificationContextFields, type LeadNotificationContext } from "./leadNotificationContext.ts";
 import { luxurySignatureText, luxurySignatureHtml } from "../config/luxuryEmailSignature.ts";
+import { watchRequestTypeLabel } from "./watchRequestType.ts";
+
+const requestTypeNotice = (payload: LeadCapturePayload): string | null => {
+  const label = watchRequestTypeLabel(payload.requestType);
+  return label ? `Request Type: ${label}` : null;
+};
 
 const FALLBACK_VALUE = "Not provided";
 
@@ -109,6 +115,7 @@ export function createLeadNotificationText(
   context?: LeadNotificationContext
 ): string {
   const eventFields = getLeadNotificationContextFields(context);
+  const notice = requestTypeNotice(payload);
   return [
     ...(eventFields.length ? ["Quest Luxo canonical inquiry event", ...eventFields.map(([label, value]) => `${label}: ${value}`), "End-Canonical-Event", ""] : []),
     createLeadNotificationSubject(payload),
@@ -116,6 +123,7 @@ export function createLeadNotificationText(
     ...leadNotificationFields.map(
       ([label, key]) => `${label}: ${getFieldValue(payload, key)}`
     ),
+    ...(notice ? [notice] : []),
     "", luxurySignatureText,
   ].join("\n");
 }
@@ -125,7 +133,8 @@ export function createLeadNotificationHtml(
   context?: LeadNotificationContext
 ): string {
   const subject = escapeHtml(createLeadNotificationSubject(payload));
-  const rows = [...getLeadNotificationContextFields(context), ...leadNotificationFields.map(([label, key]) => [label, getFieldValue(payload, key)] as const)]
+  const notice = requestTypeNotice(payload);
+  const rows = [...getLeadNotificationContextFields(context), ...leadNotificationFields.map(([label, key]) => [label, getFieldValue(payload, key)] as const), ...(notice ? [["Request Type", notice.slice("Request Type: ".length)]] as const : [])]
     .map(([label, value]) => {
       const safeLabel = escapeHtml(label);
       const safeValue = escapeHtmlWithLineBreaks(value);

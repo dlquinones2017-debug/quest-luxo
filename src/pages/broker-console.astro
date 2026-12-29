@@ -418,6 +418,7 @@ Astro.response.headers.set("X-Robots-Tag", "noindex, noarchive");
     readonly email?: string | null;
     readonly phone?: string | null;
     readonly intent?: string | null;
+    readonly requestType?: string | null;
     readonly brand?: string | null;
     readonly collection?: string | null;
     readonly reference?: string | null;
@@ -612,6 +613,21 @@ Astro.response.headers.set("X-Robots-Tag", "noindex, noarchive");
     const normalized = String(value).trim();
 
     return normalized ? normalized : "Not provided";
+  };
+
+  const formatRequestType = (requestType?: string | null): string => {
+    switch (requestType) {
+      case "source":
+        return "Source a Watch";
+      case "sell":
+        return "Sell a Watch";
+      case "trade":
+        return "Trade Up";
+      case "consign":
+        return "Consign a Watch";
+      default:
+        return cleanValue(requestType);
+    }
   };
 
   const formatLeadIntent = (intent?: string | null): string => {
@@ -2626,6 +2642,7 @@ Astro.response.headers.set("X-Robots-Tag", "noindex, noarchive");
       createField("Email", payload.email),
       createField("Phone", payload.phone),
       createField("Intent", formatLeadIntent(payload.intent)),
+      createField("Request Type", formatRequestType(payload.requestType)),
       createField("Brand", payload.brand),
       createField("Collection", payload.collection),
       createField("Reference", payload.reference),
