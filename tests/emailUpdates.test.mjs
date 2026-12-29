@@ -36,7 +36,11 @@ function setup({ topic = 'luxury', consent = true, valid = true, website = '', f
 test('signup offers only Luxury and Property while keeping consent and confirmation disclosures', () => {
   assert.deepEqual([...html.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]), ['luxury', 'property']);
   assert.match(html, /value="luxury" selected/);
-  assert.doesNotMatch(html, /Capital Advisory|business-purpose financing|financing readiness/);
+  // Capital is a footer destination only. The signup still offers exactly two topics.
+  const capitalLink = '<a href="https://capital.questluxo.com/">Quest Luxo Capital Advisory</a>';
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
+  assert.ok(footer.includes(capitalLink));
+  assert.doesNotMatch(html.replace(footer, () => footer.replace(capitalLink, '')), /Capital Advisory|business-purpose financing|financing readiness/);
   assert.doesNotMatch(script, /VyesVT|capital/i);
   assert.match(html, /type="checkbox" name="consent" required/);
   assert.match(html, /confirm by email/);

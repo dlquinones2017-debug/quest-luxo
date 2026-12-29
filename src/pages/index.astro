@@ -7,11 +7,15 @@ import WhyQuestLuxo from "../components/WhyQuestLuxo.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import ServicesPreview from "../components/ServicesPreview.astro";
 import FAQ from "../components/FAQ.astro";
+import { clientFaqStructuredData } from "../data/clientFaq";
+
+const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Astro.url).href);
 ---
 
 <BaseLayout
   title="Quest Luxo | Private Luxury Timepiece Advisory"
   description="Discreet watch sourcing, selling, trade coordination, and acquisition advisory supported by reference-level Quest Luxo intelligence."
+  structuredData={faqStructuredData}
 >
   <main id="main-content">
     <Hero />
@@ -27,6 +31,7 @@ import FAQ from "../components/FAQ.astro";
     </div>
   </section>
   <WhyQuestLuxo />
+  <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of Quelux Enterprises LLC, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
   <HowItWorks />
   <ServicesPreview />
   <FAQ />
@@ -34,6 +39,15 @@ import FAQ from "../components/FAQ.astro";
 </BaseLayout>
 
 <style>
+  .founder-line {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: #173a5e;
+    font: 1.125rem/1.65 Georgia, serif;
+    text-align: center;
+  }
+
   .gift-guide {
     background: #f8f6f1;
     color: #173a5e;

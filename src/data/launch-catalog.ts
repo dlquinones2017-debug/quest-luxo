@@ -194,12 +194,55 @@ const launchCollectionSeeds = Array.from(
   ).values()
 );
 
+/** Family-level descriptions. Distinct from each reference profile's questLuxoView. */
+const hubDescriptions: Readonly<Record<string, string>> = {
+  "patek-philippe/aquanaut":
+    "The Patek Philippe Aquanaut family, with separate reference profiles for each configuration Quest Luxo can help you source.",
+  "tudor/pelagos":
+    "A family guide to the Tudor Pelagos. Open a reference profile for the exact model, then ask Quest Luxo to source that watch.",
+  "breitling/superocean":
+    "The Breitling Superocean family, including bracelet and rubber-strap references. Each profile covers one configuration.",
+  "hublot/classic-fusion":
+    "Hublot Classic Fusion as a family. Reference pages describe one watch each, rather than the whole collection.",
+  "hublot/aerofusion":
+    "Hublot Aerofusion sourcing notes. This family is the skeleton chronograph line, kept separate from Classic Fusion time-only watches.",
+  "hublot/big-bang-unico":
+    "The Hublot Big Bang Unico family. Use a reference profile for the exact case and movement before you start a sourcing request.",
+  "hublot/spirit-of-big-bang":
+    "A guide to Hublot Spirit of Big Bang. The tonneau case is a different platform from Big Bang Unico, and each reference is listed on its own.",
+  "vacheron-constantin/historiques":
+    "The Vacheron Constantin Historiques family. Start here, then open a reference for the exact case, dial, and configuration.",
+  "vacheron-constantin/traditionnelle":
+    "Vacheron Constantin Traditionnelle, as a family. Each reference page is one configuration, with its own sourcing review.",
+  "vacheron-constantin/american-1921":
+    "How Quest Luxo covers the Vacheron Constantin American 1921 family, and what to confirm before sourcing a specific watch.",
+  "tudor/black-bay-chrono":
+    "The Tudor Black Bay Chrono family. Dial variants are separate references, so you can ask for the exact watch you want.",
+  "franck-muller/rabbit":
+    "The Franck Muller Rabbit collection. This family page introduces the line; the reference profile covers the limited edition itself.",
+  "franck-muller/crazy-hours":
+    "The Franck Muller Crazy Hours family. Open a reference profile for the exact case size, dial, and strap.",
+  "franck-muller/yachting":
+    "Franck Muller Yachting as a family, with steel and ceramic editions kept as separate references rather than one listing.",
+  "jaeger-lecoultre/master-control":
+    "Jaeger-LeCoultre Master Control, introduced as a family. Reference pages hold the exact model Quest Luxo reviews.",
+  "jaeger-lecoultre/master-grande-tradition":
+    "The Jaeger-LeCoultre Master Grande Tradition family. Complicated references are reviewed one watch at a time.",
+};
+
+const hubDescriptionFor = (seed: { brandSlug: string; collectionSlug: string }) => {
+  const key = `${seed.brandSlug}/${seed.collectionSlug}`;
+  const description = hubDescriptions[key];
+  if (!description) throw new Error(`Missing hub description for ${key}`);
+  return description;
+};
+
 export const launchCatalogCollections = launchCollectionSeeds.map((seed): CollectionDefinition => ({
   brand: seed.brand,
   brandSlug: seed.brandSlug,
   name: seed.collection,
   slug: seed.collectionSlug,
-  description: seed.overview,
+  description: hubDescriptionFor(seed),
   intelligenceTitle: `${seed.collection} Reference Guidance`,
   intelligenceParagraphs: [seed.overview, "Listed references are catalog profiles, not stock offers. Availability and transaction pricing require an individual market check."],
   signalsDescription: "Market scores remain unpublished until supporting transaction evidence has been reviewed.",

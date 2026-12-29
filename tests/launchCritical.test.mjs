@@ -179,6 +179,8 @@ test("launch surfaces, legal notice, assets, deployment, and dev exclusion are g
   const [
     baseLayout,
     contact,
+    quest,
+    footer,
     privacy,
     terms,
     transactionStandards,
@@ -188,7 +190,9 @@ test("launch surfaces, legal notice, assets, deployment, and dev exclusion are g
     placeholder,
   ] = await Promise.all([
     readFile(join(root, "src/layouts/BaseLayout.astro"), "utf8"),
-    readFile(join(root, "src/pages/contact.astro"), "utf8"),
+    readFile(join(root, "src/pages/contact.ts"), "utf8"),
+    readFile(join(root, "src/pages/begin-your-quest.astro"), "utf8"),
+    readFile(join(root, "src/components/Footer.astro"), "utf8"),
     readFile(join(root, "src/pages/privacy.astro"), "utf8"),
     readFile(join(root, "src/pages/terms.astro"), "utf8"),
     readFile(join(root, "src/pages/transaction-standards.astro"), "utf8"),
@@ -202,9 +206,14 @@ test("launch surfaces, legal notice, assets, deployment, and dev exclusion are g
   ]);
 
   assert.match(baseLayout, /<Footer \/>/);
-  assert.match(contact, /href="\/privacy"/);
-  assert.match(contact, /href="\/terms"/);
-  assert.match(contact, /data-lead-form/);
+  assert.match(contact, /redirect\(/);
+  assert.match(contact, /\/begin-your-quest\//);
+  assert.match(contact, /301/);
+  assert.match(quest, /href="\/privacy"/);
+  assert.match(quest, /href="\/terms"/);
+  assert.match(quest, /data-lead-capture-form/);
+  assert.match(footer, /href="\/privacy"/);
+  assert.match(footer, /href="\/terms"/);
   assert.match(privacy, /up to 24 months/);
   assert.match(terms, /A website inquiry does not create/);
   assert.match(transactionStandards, /Client decision authority/);

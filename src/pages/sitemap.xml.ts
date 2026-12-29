@@ -7,6 +7,7 @@ import {
   collectionPath,
   referencePath,
 } from "../lib/routes/collectionRoutes";
+import { SITEMAP_LASTMOD } from "../data/organizationProfile";
 
 export const prerender = true;
 
@@ -15,14 +16,22 @@ const staticPaths = [
   "/about",
   "/begin-your-quest/",
   "/collections",
-  "/contact",
   "/enterprises",
   "/faq",
+  "/guides",
+  "/guides/authenticate-pre-owned-watch",
+  "/guides/bracelet-and-condition-checklist",
+  "/guides/buy-pre-owned-watch-safely",
+  "/guides/full-set-box-and-papers",
   "/intelligence",
-  "/photography-credits/",
   "/privacy",
+  "/sell-your-watch",
   "/terms",
+  "/trade-up-and-buyback",
   "/transaction-standards",
+  "/watch-broker-atlanta",
+  "/watch-consignment",
+  "/watch-sourcing",
 ];
 
 const escapeXml = (value: string) =>
@@ -57,7 +66,7 @@ export const GET: APIRoute = ({ site }) => {
     .sort()
     .map(
       (path) =>
-        `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`
+        `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc><lastmod>${SITEMAP_LASTMOD}</lastmod></url>`
     )
     .join("\n");
 

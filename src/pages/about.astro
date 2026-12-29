@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FounderNote from "../components/FounderNote.astro";
 import InstitutionalPage from "../components/InstitutionalPage.astro";
+import { SERVICE_AREA_LINE } from "../data/organizationProfile";
 ---
 
 <BaseLayout
@@ -15,7 +16,7 @@ import InstitutionalPage from "../components/InstitutionalPage.astro";
     intro="Quest Luxo is an independent luxury asset advisory focused on informed decisions, discreet sourcing, and long-term client relationships."
   >
     <FounderNote embedded />
-
+    <p>{SERVICE_AREA_LINE}</p>
     <h2>Our role</h2>
     <p>
       We help private clients navigate luxury timepiece acquisition with
