@@ -10,6 +10,7 @@ export interface WatchPageService {
   readonly name: string;
   readonly serviceType: string;
   readonly catalog?: boolean;
+  readonly areaServed?: readonly string[];
 }
 
 export interface WatchPage {
@@ -34,6 +35,7 @@ interface WatchPageSpec {
   readonly description: string;
   readonly summary?: string;
   readonly breadcrumbLabel: string;
+  readonly breadcrumbParent?: { readonly name: string; readonly path: string };
   readonly headingIds?: Readonly<Record<string, string>>;
   readonly service?: WatchPageService;
 }
@@ -153,6 +155,113 @@ const specs: readonly WatchPageSpec[] = [
       catalog: true,
     },
   },
+  {
+    slug: "sell-rolex",
+    path: "/sell-rolex",
+    kind: "landing",
+    title: "Sell My Rolex in Atlanta, Georgia and Nationwide | Quest Luxo",
+    description:
+      "Want to sell your Rolex in Atlanta or anywhere in the US? See what to send, how your Rolex is reviewed, and your options to sell, trade or consign.",
+    breadcrumbLabel: "Sell Your Rolex",
+    breadcrumbParent: { name: "Sell Your Watch", path: "/sell-your-watch" },
+    service: {
+      name: "Sell or Trade Your Rolex",
+      serviceType: "Luxury watch sale and trade coordination",
+      areaServed: ["Atlanta", "Georgia", "United States"],
+    },
+  },
+  {
+    slug: "sell-patek-philippe",
+    path: "/sell-patek-philippe",
+    kind: "landing",
+    title: "Sell My Patek Philippe in Atlanta, Georgia | Quest Luxo",
+    description:
+      "Learn what documents to gather before selling a Patek Philippe in Atlanta or remotely in the US, and how to sell, trade or consign your watch.",
+    breadcrumbLabel: "Sell Your Patek Philippe",
+    breadcrumbParent: { name: "Sell Your Watch", path: "/sell-your-watch" },
+    service: {
+      name: "Sell or Trade Your Patek Philippe",
+      serviceType: "Luxury watch sale and trade coordination",
+      areaServed: ["Atlanta", "Georgia", "United States"],
+    },
+  },
+  {
+    slug: "sell-audemars-piguet",
+    path: "/sell-audemars-piguet",
+    kind: "landing",
+    title: "Sell My Audemars Piguet in Atlanta, Georgia | Quest Luxo",
+    description:
+      "Thinking of selling your Audemars Piguet? See what to gather for a Royal Oak, Offshore or Code 11.59 and compare sale, trade and consignment options.",
+    breadcrumbLabel: "Sell Your Audemars Piguet",
+    breadcrumbParent: { name: "Sell Your Watch", path: "/sell-your-watch" },
+    service: {
+      name: "Sell or Trade Your Audemars Piguet",
+      serviceType: "Luxury watch sale and trade coordination",
+      areaServed: ["Atlanta", "Georgia", "United States"],
+    },
+  },
+  {
+    slug: "how-much-is-my-watch-worth",
+    path: "/guides/how-much-is-my-watch-worth",
+    kind: "guide",
+    title: "How Much Is My Luxury Watch Worth? A Guide | Quest Luxo",
+    description:
+      "Learn how to find out what your luxury watch is worth, which details affect value, and how resale value differs from a formal written appraisal.",
+    summary:
+      "What a luxury watch is worth depends on the exact reference, its condition, what comes with it, its service history and current demand.",
+    breadcrumbLabel: "How Much Is My Watch Worth",
+  },
+  {
+    slug: "consign-vs-sell-watch",
+    path: "/guides/consign-vs-sell-watch",
+    kind: "guide",
+    title: "Should I Consign My Watch or Sell It Outright? | Quest Luxo",
+    description:
+      "Should you consign your luxury watch or sell it outright? Compare control, costs, risk and timing across direct sales, consignment and trade-ups.",
+    summary:
+      "Selling a luxury watch outright means agreeing on a price with a buyer and completing one transaction. Consigning means keeping ownership while someone markets the watch, and getting paid after it sells, less agreed costs.",
+    breadcrumbLabel: "Consign vs Sell a Watch Outright",
+  },
+  {
+    slug: "grey-market-vs-authorized-dealer",
+    path: "/guides/grey-market-vs-authorized-dealer",
+    kind: "guide",
+    title: "Grey Market vs Authorized Dealer Watches | Quest Luxo",
+    description:
+      "What's the difference between a grey market watch and one from an authorized dealer? Compare warranties, availability, pricing and what to check.",
+    summary:
+      "An authorized dealer sells new watches with the manufacturer's authorization. A grey market watch is a genuine watch sold by a seller outside that authorized network, and \"grey market\" doesn't mean counterfeit.",
+    breadcrumbLabel: "Grey Market vs Authorized Dealer",
+  },
+  {
+    slug: "sell-inherited-watch",
+    path: "/guides/sell-inherited-watch",
+    kind: "guide",
+    title: "How to Sell an Inherited Watch: Where to Start | Quest Luxo",
+    description:
+      "Inherited a luxury watch? Learn what to do first, how to identify it, and your options to keep it, sell it, consign it or trade it.",
+    summary:
+      "If you inherited a watch, leave it as it is for now. Find any box, papers and service records, take clear photos, and confirm who has the authority to sell it.",
+    breadcrumbLabel: "Selling an Inherited Watch",
+    headingIds: {
+      "Find out what it's worth": "find-out-what-its-worth",
+    },
+  },
+  {
+    slug: "how-to-ship-luxury-watch",
+    path: "/guides/how-to-ship-luxury-watch",
+    kind: "guide",
+    title: "How to Ship a Luxury Watch Safely | Quest Luxo Guide",
+    description:
+      "Learn how to pack and ship a luxury watch safely, what to document before you send it, and what to check when a watch arrives.",
+    summary:
+      "To ship a luxury watch safely, record its condition, pack it so nothing moves, use a plain outer box, and hand it to staff at a FedEx location with the agreed insured service.",
+    breadcrumbLabel: "How to Ship a Luxury Watch Safely",
+    headingIds: {
+      "When you're receiving a watch from Quest Luxo":
+        "when-youre-receiving-a-watch-from-quest-luxo",
+    },
+  },
 ];
 
 function breadcrumbs(spec: WatchPageSpec): WatchPage["breadcrumbs"] {
@@ -163,6 +272,9 @@ function breadcrumbs(spec: WatchPageSpec): WatchPage["breadcrumbs"] {
       { name: "Watch Guides", path: "/guides" },
       current,
     ];
+  }
+  if (spec.breadcrumbParent) {
+    return [{ name: "Home", path: "/" }, spec.breadcrumbParent, current];
   }
   return [{ name: "Home", path: "/" }, current];
 }

@@ -13,6 +13,7 @@ export interface WatchSchemaPage {
     readonly name: string;
     readonly serviceType: string;
     readonly catalog?: boolean;
+    readonly areaServed?: readonly string[];
   };
 }
 
@@ -82,6 +83,9 @@ export function watchPageStructuredData(
         serviceType: page.service.serviceType,
         url: pageUrl,
         provider: { "@id": organizationId },
+        ...(page.service.areaServed
+          ? { areaServed: [...page.service.areaServed] }
+          : {}),
         ...(page.service.catalog
           ? {
               email: "info@questluxo.com",
