@@ -26,6 +26,14 @@ const faqCounts = {
   "trade-up-and-buyback": 9,
   "watch-consignment": 9,
   "watch-broker-atlanta": 8,
+  "sell-rolex": 7,
+  "sell-patek-philippe": 7,
+  "sell-audemars-piguet": 7,
+  "how-much-is-my-watch-worth": 7,
+  "consign-vs-sell-watch": 6,
+  "grey-market-vs-authorized-dealer": 7,
+  "sell-inherited-watch": 7,
+  "how-to-ship-luxury-watch": 7,
 };
 const typedCtas = {
   "buy-pre-owned-watch-safely": "/begin-your-quest/?type=source",
@@ -33,6 +41,14 @@ const typedCtas = {
   "sell-your-watch": "/begin-your-quest/?type=sell",
   "trade-up-and-buyback": "/begin-your-quest/?type=trade",
   "watch-consignment": "/begin-your-quest/?type=consign",
+  "sell-rolex": "/begin-your-quest/?type=sell",
+  "sell-patek-philippe": "/begin-your-quest/?type=sell",
+  "sell-audemars-piguet": "/begin-your-quest/?type=sell",
+  "how-much-is-my-watch-worth": "/begin-your-quest/?type=sell",
+  "consign-vs-sell-watch": "/begin-your-quest/?type=sell",
+  "grey-market-vs-authorized-dealer": "/begin-your-quest/?type=source",
+  "sell-inherited-watch": "/begin-your-quest/?type=sell",
+  "how-to-ship-luxury-watch": "/begin-your-quest/?type=sell",
 };
 
 function ctaHrefs(blocks) {
@@ -49,10 +65,10 @@ function ctaHrefs(blocks) {
 }
 
 test("watch pages keep approved copy, FedEx wording, images and FAQ schema", async () => {
-  assert.equal(watchPages.length, 9);
-  assert.equal(watchGuidePages.length, 4);
+  assert.equal(watchPages.length, 17);
+  assert.equal(watchGuidePages.length, 9);
   const paths = new Set(watchPages.map((page) => page.path));
-  assert.equal(paths.size, 9);
+  assert.equal(paths.size, 17);
 
   for (const page of watchPages) {
     const visible = watchBlocksText(page.blocks);
@@ -128,9 +144,59 @@ test("watch pages keep approved copy, FedEx wording, images and FAQ schema", asy
   assert.equal(service.email, "info@questluxo.com");
   assert.equal(service.hasOfferCatalog.itemListElement.length, 4);
   assert.equal(JSON.stringify(service).includes("price"), false);
+
+  const sellText = watchBlocksText(sell.blocks);
+  assert.equal(
+    sellText.includes(
+      "Looking to sell a specific brand? See how to sell your Rolex, sell your Patek Philippe or sell your Audemars Piguet."
+    ),
+    true
+  );
+  assert.equal(
+    sellText.includes(
+      "For a comparison of your options, read consigning vs selling a watch outright."
+    ),
+    true
+  );
+
+  const consign = watchPages.find((page) => page.slug === "watch-consignment");
+  const consignText = watchBlocksText(consign.blocks);
+  assert.equal(consignText.includes("Consignment, selling, or trade-up?"), false);
+  assert.equal(consignText.includes("Other ways Quest Luxo can handle your watch"), true);
+  const consignFaq = consign.faqs.find((item) => item.question === "What if I want to sell or trade instead?");
+  assert.equal(
+    consignFaq.answer,
+    "Quest Luxo buys watches outright, brokers sales, and evaluates eligible watches for a trade-up or buyback. See our sell your watch and trade-up and buyback pages. Our guide on consigning vs selling a watch outright compares the options."
+  );
+
+  for (const slug of ["sell-rolex", "sell-patek-philippe", "sell-audemars-piguet"]) {
+    const page = watchPages.find((candidate) => candidate.slug === slug);
+    assert.deepEqual(
+      page.breadcrumbs.map((crumb) => crumb.name),
+      ["Home", "Sell Your Watch", page.breadcrumbs.at(-1).name]
+    );
+    const brandService = watchPageStructuredData(page, "https://questluxo.com").find(
+      (entry) => entry["@type"] === "Service"
+    );
+    assert.deepEqual(brandService.areaServed, ["Atlanta", "Georgia", "United States"]);
+    assert.equal(brandService.provider["@id"], "https://questluxo.com/#organization");
+  }
+
+  const inherited = watchPages.find((page) => page.slug === "sell-inherited-watch");
+  assert.equal(
+    inherited.blocks.find((block) => block.type === "heading" && block.text === "Find out what it's worth").id,
+    "find-out-what-its-worth"
+  );
+  const ship = watchPages.find((page) => page.slug === "how-to-ship-luxury-watch");
+  assert.equal(
+    ship.blocks.find(
+      (block) => block.type === "heading" && block.text === "When you're receiving a watch from Quest Luxo"
+    ).id,
+    "when-youre-receiving-a-watch-from-quest-luxo"
+  );
 });
 
-test("sitemap lists the guides hub, four guides and five landing pages", async () => {
+test("sitemap lists the guides hub, nine guides and eight landing pages", async () => {
   const sitemap = await readFile(new URL("../src/pages/sitemap.xml.ts", import.meta.url), "utf8");
   for (const path of ["/guides", ...watchPages.map((page) => page.path)]) {
     assert.equal(sitemap.includes(`"${path}"`), true, path);
