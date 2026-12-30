@@ -51,7 +51,7 @@ const { titleLevel = "h2" } = Astro.props;
 
   .eyebrow {
     margin: 0 0 10px;
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.16em;
@@ -60,32 +60,32 @@ const { titleLevel = "h2" } = Astro.props;
 
   #faq-title {
     margin: 0 0 16px;
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(38px, 6vw, 58px);
     line-height: 1.02;
   }
 
   .faq-intro > p:last-child {
     margin: 0;
-    color: #52606f;
+    color: var(--ql-slate);
     font-size: 17px;
     line-height: 1.7;
   }
 
   .faq-list {
-    border-top: 1px solid #ded7ca;
+    border-top: 1px solid var(--ql-line);
   }
 
   .faq-item {
-    border-bottom: 1px solid #ded7ca;
+    border-bottom: 1px solid var(--ql-line);
   }
 
   summary {
     cursor: pointer;
     list-style: none;
     padding: 22px 44px 22px 0;
-    color: #173a5e;
-    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ql-navy);
+    font-family: var(--ql-font-display);
     font-size: 22px;
     line-height: 1.35;
     position: relative;
@@ -100,8 +100,8 @@ const { titleLevel = "h2" } = Astro.props;
     position: absolute;
     right: 8px;
     top: 18px;
-    color: #8a682b;
-    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ql-bronze);
+    font-family: var(--ql-font-sans);
     font-size: 28px;
     font-weight: 500;
   }
@@ -113,7 +113,7 @@ const { titleLevel = "h2" } = Astro.props;
   .answer {
     max-width: 900px;
     padding: 0 44px 24px 0;
-    color: #43515f;
+    color: var(--ql-slate);
   }
 
   .answer p {

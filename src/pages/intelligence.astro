@@ -289,13 +289,13 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 </script>
 
 <style>
-  .benchmark-note{font-size:14px;line-height:1.6;color:#596471;max-width:800px}
-  .browse-controls{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:20px 0}.browse-controls label{display:grid;gap:8px;font-size:14px}.browse-controls select,.browse-controls button,#show-more{padding:12px;border:1px solid #c8c2b8;background:#fff;color:#173a5e;font:inherit;min-height:44px;max-width:100%}
-  :global(.recommendation-photo){display:block;width:180px;height:180px;object-fit:contain;background:#fff;margin-bottom:18px}
+  .benchmark-note{font-size:14px;line-height:1.6;color:var(--ql-slate);max-width:800px}
+  .browse-controls{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:20px 0}.browse-controls label{display:grid;gap:8px;font-size:14px}.browse-controls select,.browse-controls button,#show-more{padding:12px;border:1px solid var(--ql-line);background:var(--ql-white);color:var(--ql-navy);font:inherit;min-height:44px;max-width:100%}
+  :global(.recommendation-photo){display:block;width:180px;height:180px;object-fit:contain;background:var(--ql-white);margin-bottom:18px}
   :global(.sourcing-link){margin-left:16px}
   .intelligence-page {
-    background: #faf9f7;
-    color: #07111f;
+    background: var(--ql-paper);
+    color: var(--ql-ink);
   }
 
   .hero {
@@ -306,7 +306,7 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .eyebrow {
     margin: 0 0 10px;
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -330,7 +330,7 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
   .lede {
     max-width: 780px;
     margin-bottom: 30px;
-    color: #52606f;
+    color: var(--ql-slate);
     font-size: 18px;
     line-height: 1.7;
   }
@@ -341,7 +341,7 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .unknown-price-option { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 18px; }
   .unknown-price-option input { width: 18px; height: 18px; min-height: 0; }
-  .recommendations :global(.retail-source) { display: block; color: #52606f; font-size: 12px; margin-bottom: 18px; text-underline-offset: 3px; }
+  .recommendations :global(.retail-source) { display: block; color: var(--ql-slate); font-size: 12px; margin-bottom: 18px; text-underline-offset: 3px; }
 
   label {
     display: block;
@@ -358,22 +358,22 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
   input,
   button {
     min-height: 50px;
-    border: 1px solid #d9d2c5;
+    border: 1px solid var(--ql-line);
     border-radius: 0;
     font: inherit;
   }
 
   input {
     padding: 0 16px;
-    background: #ffffff;
-    color: #07111f;
+    background: var(--ql-white);
+    color: var(--ql-ink);
   }
 
   button {
     cursor: pointer;
     padding: 0 20px;
-    background: #07111f;
-    color: #ffffff;
+    background: var(--ql-ink);
+    color: var(--ql-white);
     font-weight: 800;
   }
 
@@ -385,8 +385,8 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .presets button {
     min-height: 40px;
-    background: #ffffff;
-    color: #173a5e;
+    background: var(--ql-white);
+    color: var(--ql-navy);
     font-size: 13px;
   }
 
@@ -401,7 +401,7 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
     justify-content: space-between;
     gap: 24px;
     align-items: end;
-    border-bottom: 1px solid #e8e3d8;
+    border-bottom: 1px solid var(--ql-line);
     padding-bottom: 18px;
   }
 
@@ -412,14 +412,14 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .count {
     margin-bottom: 4px;
-    color: #52606f;
+    color: var(--ql-slate);
     font-weight: 800;
   }
 
   .summary-text {
     max-width: 900px;
     margin: 24px 0;
-    color: #38495b;
+    color: var(--ql-ink);
     font-size: 17px;
     line-height: 1.65;
   }
@@ -432,8 +432,8 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .recommendations :global(.recommendation),
   .recommendations :global(.empty) {
-    border: 1px solid #e0d9cc;
-    background: #ffffff;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
     padding: 22px;
   }
 
@@ -446,7 +446,7 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .recommendations :global(.brand) {
     margin-bottom: 5px;
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -460,13 +460,13 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
 
   .recommendations :global(.reference) {
     margin-bottom: 0;
-    color: #66727f;
+    color: var(--ql-slate);
     font-size: 14px;
   }
 
   .recommendations :global(.price) {
     margin-bottom: 0;
-    color: #173a5e;
+    color: var(--ql-navy);
     font-weight: 800;
     white-space: normal;
   }
@@ -479,14 +479,14 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
   }
 
   .recommendations :global(.details span) {
-    border: 1px solid #e1d8c6;
+    border: 1px solid var(--ql-line);
     padding: 7px 9px;
-    color: #52606f;
+    color: var(--ql-slate);
     font-size: 12px;
   }
 
   .recommendations :global(.reference-link) {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-weight: 800;
     text-underline-offset: 4px;
   }
@@ -494,7 +494,7 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
   .disclaimer {
     max-width: 900px;
     margin: 24px 0 0;
-    color: #6d7781;
+    color: var(--ql-slate);
     font-size: 13px;
     line-height: 1.65;
   }
@@ -505,8 +505,8 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
     gap: 36px;
     align-items: center;
     padding: 46px max(28px, calc((100vw - 1124px) / 2));
-    background: #07111f;
-    color: #ffffff;
+    background: var(--ql-ink);
+    color: var(--ql-white);
   }
 
   .private-sourcing h2 {
@@ -517,15 +517,15 @@ const photos = Object.fromEntries(catalog.flatMap(record => {
   .private-sourcing p:not(.eyebrow) {
     max-width: 720px;
     margin-bottom: 0;
-    color: #c5ced7;
+    color: var(--ql-muted-dark);
     line-height: 1.65;
   }
 
   .private-sourcing a {
     flex: 0 0 auto;
     padding: 15px 20px;
-    background: #ffffff;
-    color: #07111f;
+    background: var(--ql-white);
+    color: var(--ql-ink);
     font-weight: 900;
     text-decoration: none;
   }

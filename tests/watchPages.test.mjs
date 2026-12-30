@@ -213,9 +213,10 @@ test("header, footer and guides hub link the sell pages and all nine guides", as
   assert.match(navbar, /href="\/sell-your-watch">Sell</);
   assert.match(navbar, /href="\/guides">Guides</);
   assert.match(navbar, /href="\/collections"/);
-  assert.match(navbar, /href="\/intelligence"/);
-  assert.match(navbar, /href="\/transaction-standards"/);
   assert.match(navbar, /href="\/faq"/);
+  assert.match(navbar, /Begin your quest/);
+  assert.doesNotMatch(navbar, /href="\/intelligence"/);
+  assert.doesNotMatch(navbar, /href="\/transaction-standards"/);
 
   for (const [href, label] of [
     ["/guides", "Guides"],
@@ -224,12 +225,18 @@ test("header, footer and guides hub link the sell pages and all nine guides", as
     ["/trade-up-and-buyback", "Trade Up"],
     ["/watch-consignment", "Consignment"],
     ["/watch-broker-atlanta", "Atlanta Watch Broker"],
+    ["/sell-rolex", "Sell a Rolex"],
+    ["/collections/rolex", "Rolex"],
+    ["/collections/patek-philippe", "Patek Philippe"],
+    ["/collections/audemars-piguet", "Audemars Piguet"],
   ]) {
     assert.match(footer, new RegExp(`href="${href}">${label}<`));
   }
   assert.match(footer, /SERVICE_AREA_LINE/);
-  assert.match(footer, /Private luxury timepiece advisory and discreet global sourcing/);
+  assert.match(footer, /href="\/intelligence">Watch Intelligence</);
+  assert.match(footer, /href="\/transaction-standards">Transaction Standards</);
   assert.match(footer, /mailto:info@questluxo.com/);
+  assert.match(footer, /Quest Luxo Luxury Advisory on LinkedIn/);
 
   assert.equal(watchGuidePages.length, 9);
   assert.match(guidesHub, /watchGuidePages\.map/);

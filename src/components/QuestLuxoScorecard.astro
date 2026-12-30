@@ -90,14 +90,14 @@ const scoreItems = [
   }
 
   h2 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(34px, 5vw, 46px);
     line-height: 1.1;
     margin: 0 0 18px;
   }
 
   .scorecard-header p {
-    color: #4e5661;
+    color: var(--ql-slate);
     line-height: 1.75;
     font-size: 17px;
     margin: 0;
@@ -113,7 +113,7 @@ const scoreItems = [
     background:
       linear-gradient(rgba(23, 58, 94, 0.94), rgba(23, 58, 94, 0.94)),
       radial-gradient(circle at top, rgba(212, 176, 106, 0.35), transparent 45%);
-    color: #ffffff;
+    color: var(--ql-white);
     padding: 42px 32px;
     display: flex;
     flex-direction: column;
@@ -122,7 +122,7 @@ const scoreItems = [
   }
 
   .overall span {
-    color: var(--color-accent-text);
+    color: var(--ql-gold);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2.5px;
@@ -136,7 +136,7 @@ const scoreItems = [
   }
 
   .overall small {
-    color: #f7ecd3;
+    color: var(--ql-gold);
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 1.8px;
@@ -149,8 +149,8 @@ const scoreItems = [
   }
 
   .metrics article {
-    background: #faf9f7;
-    border: 1px solid #e8e3d8;
+    background: var(--ql-paper);
+    border: 1px solid var(--ql-line);
     padding: 24px;
   }
 
@@ -162,7 +162,7 @@ const scoreItems = [
   }
 
   .metric-topline strong {
-    color: #173a5e;
+    color: var(--ql-navy);
   }
 
   .metric-topline span {
@@ -172,24 +172,24 @@ const scoreItems = [
 
   .bar {
     height: 9px;
-    background: #eee8dc;
+    background: var(--ql-line);
     overflow: hidden;
   }
 
   .bar div {
     height: 100%;
-    background: #d4b06a;
+    background: var(--ql-gold);
   }
 
   .strengths {
     margin-top: 24px;
-    background: #ffffff;
-    border: 1px solid #e8e3d8;
+    background: var(--ql-white);
+    border: 1px solid var(--ql-line);
     padding: 30px;
   }
 
   .strengths h3 {
-    color: #173a5e;
+    color: var(--ql-navy);
     margin: 0 0 20px;
     font-size: 26px;
   }
@@ -201,9 +201,9 @@ const scoreItems = [
   }
 
   .strength-grid span {
-    background: #faf9f7;
-    border: 1px solid #e8e3d8;
-    color: #173a5e;
+    background: var(--ql-paper);
+    border: 1px solid var(--ql-line);
+    color: var(--ql-navy);
     padding: 11px 14px;
     border-radius: 999px;
     font-size: 13px;

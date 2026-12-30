@@ -80,7 +80,7 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
 
   assert.match(about, /SERVICE_AREA_LINE/);
   assert.match(footer, /SERVICE_AREA_LINE/);
-  assert.equal(SERVICE_AREA_LINE, "Serving clients in Atlanta and across Georgia, with nationwide remote service.");
+  assert.equal(SERVICE_AREA_LINE, "Based in Georgia, serving clients nationwide, with a few exceptions.");
   assert.doesNotMatch(footer, new RegExp(PUBLIC_STREET_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(faqPage, /titleLevel="h1"/);
   assert.match(faqPage, /clientFaqStructuredData/);
@@ -91,6 +91,6 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /"\/contact"/);
   assert.match(sitemap, /SITEMAP_LASTMOD/);
-  assert.equal(SITEMAP_LASTMOD, "2026-12-15");
+  assert.equal(SITEMAP_LASTMOD, "2026-12-30");
   assert.match(credits, /noindex,follow/);
 });

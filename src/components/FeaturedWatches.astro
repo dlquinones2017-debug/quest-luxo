@@ -25,22 +25,22 @@ import { featuredWatches } from "../data/featuredWatches";
 
 <style>
   .featured {
-    background: #ffffff;
-    color: #173a5e;
+    background: var(--ql-white);
+    color: var(--ql-navy);
     padding: 18px 16px 8px;
-    border: 1px solid #e8e3d8;
+    border: 1px solid var(--ql-line);
   }
 
   .featured-copy h2 {
     margin: 0;
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: 28px;
     line-height: 1.15;
   }
 
   .featured-copy p {
     margin: 8px 0 0;
-    color: #243342;
+    color: var(--ql-ink);
     font-size: 14px;
     line-height: 1.5;
   }
@@ -78,7 +78,7 @@ import { featuredWatches } from "../data/featuredWatches";
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
-    background: #ffffff;
+    background: var(--ql-white);
   }
 
   .caption {
@@ -88,7 +88,7 @@ import { featuredWatches } from "../data/featuredWatches";
   }
 
   .brand {
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -98,14 +98,14 @@ import { featuredWatches } from "../data/featuredWatches";
 
   .name,
   .ref {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: 13px;
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
 
   .ref {
-    color: #243342;
+    color: var(--ql-ink);
   }
 
   @media (max-width: 900px) {

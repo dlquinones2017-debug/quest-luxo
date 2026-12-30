@@ -50,9 +50,9 @@ const renderScore = (score: number) => `${score}/5`;
 
 <style>
   .collection-intelligence {
-    background: #faf9f7;
-    border-top: 1px solid #e8e3d8;
-    border-bottom: 1px solid #e8e3d8;
+    background: var(--ql-paper);
+    border-top: 1px solid var(--ql-line);
+    border-bottom: 1px solid var(--ql-line);
     padding: 90px 30px;
   }
 
@@ -72,14 +72,14 @@ const renderScore = (score: number) => `${score}/5`;
   }
 
   h2 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(34px, 5vw, 46px);
     line-height: 1.1;
     margin: 0 0 18px;
   }
 
   .heading p {
-    color: #4e5661;
+    color: var(--ql-slate);
     line-height: 1.75;
     font-size: 17px;
     margin: 0 auto;
@@ -96,16 +96,16 @@ const renderScore = (score: number) => `${score}/5`;
   .coverage-note {
     max-width: 720px;
     margin: 0 auto;
-    border: 1px solid #e8e3d8;
-    background: #ffffff;
-    color: #4e5661;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
+    color: var(--ql-slate);
     padding: 24px;
     text-align: center;
   }
 
   .signal-grid article {
-    background: #ffffff;
-    border: 1px solid #e8e3d8;
+    background: var(--ql-white);
+    border: 1px solid var(--ql-line);
     padding: 24px;
   }
 
@@ -117,23 +117,23 @@ const renderScore = (score: number) => `${score}/5`;
   }
 
   .signal-topline strong {
-    color: #173a5e;
+    color: var(--ql-navy);
   }
 
   .signal-topline span {
-    color: #76540f;
+    color: var(--ql-bronze);
     font-weight: 800;
   }
 
   .bar {
     height: 8px;
-    background: #eee8dc;
+    background: var(--ql-line);
     overflow: hidden;
   }
 
   .bar div {
     height: 100%;
-    background: #d4b06a;
+    background: var(--ql-gold);
   }
 
   @media (max-width: 900px) {

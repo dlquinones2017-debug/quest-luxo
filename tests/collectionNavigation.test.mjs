@@ -310,7 +310,7 @@ test("production navigation resolves every collection, reference, brand, and lea
     sitemapResponse.headers.get("content-type") ?? "",
     /application\/xml/
   );
-  assert.match(sitemap, /<lastmod>2026-12-15<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2026-12-30<\/lastmod>/);
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /\/contact</);
 
@@ -349,8 +349,8 @@ test("production navigation resolves every collection, reference, brand, and lea
   const aboutHtml = await aboutResponse.text();
   const aboutBody = aboutHtml.split("<body")[1] ?? "";
   const homeBody = homeHtml.split("<body")[1] ?? "";
-  assert.match(aboutBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
-  assert.match(homeBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(aboutBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
+  assert.match(homeBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
   assert.doesNotMatch(aboutBody, /8735 Dunwoody Place/);
   assert.doesNotMatch(homeBody, /8735 Dunwoody Place/);
 

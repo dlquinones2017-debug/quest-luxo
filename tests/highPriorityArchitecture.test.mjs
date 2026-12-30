@@ -82,5 +82,6 @@ test("canonical collection UX includes search, filters, sorting, references, and
   assert.doesNotMatch(hero, /href="\/private-sourcing"/);
   assert.doesNotMatch(hero, /href="\/market-insights"/);
   assert.match(navbar, /aria-label="Primary navigation"/);
-  assert.match(navbar, /href="\/transaction-standards"/);
+  assert.match(navbar, /href="\/faq"/);
+  assert.match(navbar, /Begin your quest/);
 });

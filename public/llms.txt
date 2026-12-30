@@ -23,4 +23,4 @@ Quest Luxo has three divisions: Quest Luxo Luxury Advisory (questluxo.com), Ques
 ## About
 - [About Quest Luxo](https://questluxo.com/about)
 - [FAQ](https://questluxo.com/faq)
-- [Quest Luxo Enterprises](https://questluxo.com/enterprises): the three divisions
+- [Quest Luxo](https://questluxo.com/enterprises): the three divisions
