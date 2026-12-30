@@ -18,7 +18,7 @@ registerHooks({
 const { collectionRegistry } = await import("../src/data/collectionRegistry.ts");
 const { collectionPath, referencePath } = await import("../src/lib/routes/collectionRoutes.ts");
 const { validateStructuredData } = await import("../src/lib/seo/structuredDataContract.ts");
-const { SERVICE_AREA_LINE, SITEMAP_LASTMOD, PUBLIC_STREET_ADDRESS } = await import("../src/data/organizationProfile.ts");
+const { SERVICE_AREA_LINE, SITEMAP_LASTMOD } = await import("../src/data/organizationProfile.ts");
 
 const referenceMeta = (collection, asset) =>
   asset.questLuxoView ??
@@ -81,7 +81,7 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
   assert.match(about, /SERVICE_AREA_LINE/);
   assert.match(footer, /SERVICE_AREA_LINE/);
   assert.equal(SERVICE_AREA_LINE, "Based in Georgia, serving clients nationwide, with a few exceptions.");
-  assert.doesNotMatch(footer, new RegExp(PUBLIC_STREET_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.doesNotMatch(footer, /8735 Dunwoody Place/);
   assert.match(faqPage, /titleLevel="h1"/);
   assert.match(faqPage, /clientFaqStructuredData/);
   assert.match(faqComponent, /clientFaqItems/);

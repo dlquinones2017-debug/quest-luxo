@@ -3,12 +3,7 @@ import {
   FOUNDER_NAME,
   LEGAL_NAME,
   ORGANIZATION_SAME_AS,
-  PUBLIC_ADDRESS_COUNTRY,
-  PUBLIC_ADDRESS_LOCALITY,
-  PUBLIC_ADDRESS_REGION,
   PUBLIC_EMAIL,
-  PUBLIC_POSTAL_CODE,
-  PUBLIC_STREET_ADDRESS,
   institutionalStructuredData,
 } from "../../data/organizationProfile";
 
@@ -77,14 +72,11 @@ export function validateStructuredData(siteUrl = "https://questluxo.com"): Struc
   );
   record(
     "organization-address",
-    organization.address["@type"] === "PostalAddress" &&
-      organization.address.streetAddress === PUBLIC_STREET_ADDRESS &&
-      organization.address.addressLocality === PUBLIC_ADDRESS_LOCALITY &&
-      organization.address.addressRegion === PUBLIC_ADDRESS_REGION &&
-      organization.address.postalCode === PUBLIC_POSTAL_CODE &&
-      organization.address.addressCountry === PUBLIC_ADDRESS_COUNTRY &&
-      !("streetAddress" in organization && organization.streetAddress),
-    `${organization.address.streetAddress}, ${organization.address.addressLocality}, ${organization.address.addressRegion} ${organization.address.postalCode} ${organization.address.addressCountry}`,
+    !("address" in organization) &&
+      !("streetAddress" in organization) &&
+      !JSON.stringify(organization).includes("8735 Dunwoody Place") &&
+      !JSON.stringify(organization).includes("PostalAddress"),
+    "Organization JSON-LD omits the postal address",
   );
   record(
     "organization-contact",

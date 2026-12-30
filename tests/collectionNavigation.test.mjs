@@ -328,11 +328,9 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].acceptedAnswer.text));
   assert.equal(homeOrg.legalName, "QueLux Enterprises LLC");
   assert.equal(homeOrg.founder.name, "Denzel Quinones");
-  assert.equal(homeOrg.address.streetAddress, "8735 Dunwoody Place #13735");
-  assert.equal(homeOrg.address.addressLocality, "Atlanta");
-  assert.equal(homeOrg.address.addressRegion, "GA");
-  assert.equal(homeOrg.address.postalCode, "30350");
-  assert.equal(homeOrg.address.addressCountry, "USA");
+  assert.equal(homeOrg.address, undefined);
+  assert.equal(JSON.stringify(homeOrg).includes("8735 Dunwoody Place"), false);
+  assert.equal(JSON.stringify(homeOrg).includes("PostalAddress"), false);
   assert.equal(homeOrg.email, "info@questluxo.com");
   assert.equal(homeOrg.contactPoint.url.endsWith("/begin-your-quest/"), true);
   assert.ok(homeOrg.sameAs.includes("https://x.com/QuestLuxo"));
