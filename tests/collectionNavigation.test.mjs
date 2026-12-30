@@ -326,7 +326,7 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.equal(homeFaq.mainEntity[0].acceptedAnswer["@type"], "Answer");
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].name));
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].acceptedAnswer.text));
-  assert.equal(homeOrg.legalName, "Quelux Enterprises LLC");
+  assert.equal(homeOrg.legalName, "QueLux Enterprises LLC");
   assert.equal(homeOrg.founder.name, "Denzel Quinones");
   assert.equal(homeOrg.address.streetAddress, "8735 Dunwoody Place #13735");
   assert.equal(homeOrg.address.addressLocality, "Atlanta");

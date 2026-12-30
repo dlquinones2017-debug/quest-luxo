@@ -5,7 +5,7 @@
  * It is structured here for schema.org and is not added to watch-site footers.
  */
 
-export const LEGAL_NAME = "Quelux Enterprises LLC";
+export const LEGAL_NAME = "QueLux Enterprises LLC";
 export const FOUNDER_NAME = "Denzel Quinones";
 export const PUBLIC_EMAIL = "info@questluxo.com";
 export const PUBLIC_CONTACT_PATH = "/begin-your-quest/";
