@@ -93,6 +93,9 @@ test("public colors, focus treatment, and controls meet the launch accessibility
   assert.match(toolbar, /min-height: 50px/);
   assert.ok((toolbar.match(/min-height: 44px/g) ?? []).length >= 2);
   assert.match(footer, /min-height: 44px/);
+  assert.doesNotMatch(toolbar, /outline:\s*none/);
+  assert.doesNotMatch(toolbar, /\.search-input:focus[\s\S]*border-color:\s*var\(--ql-gold\)/);
+  assert.match(toolbar, /\.search-input:focus-visible[\s\S]*outline:\s*3px solid var\(--ql-bronze\)/);
 });
 
 test("the production image contract prevents layout shift and oversized legacy branding", async () => {
