@@ -50,8 +50,10 @@ export function createLuxuryWorkforceEvent(record: Pick<LeadSubmissionRecord, "i
   const payload = record.payload;
   const keys = payload ? Object.keys(payload) : [];
   const extras = keys.filter((key) => !fields.includes(key as (typeof fields)[number]));
-  if (!payload || !fields.every((field) => field in payload) || extras.some((key) => key !== "requestType") ||
-    ("requestType" in payload && !requestTypes.has(String(payload.requestType))) || fields.some(field => {
+  if (!payload || !fields.every((field) => field in payload) || extras.some((key) => key !== "requestType" && key !== "structuredRequest") ||
+    ("requestType" in payload && !requestTypes.has(String(payload.requestType))) ||
+    ("structuredRequest" in payload && (typeof payload.structuredRequest !== "string" || payload.structuredRequest.length > 20000)) ||
+    fields.some(field => {
     const value = payload[field];
     return value !== null && (typeof value !== "string" || value.length > 20000);
   }) || !payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) throw Error("Invalid canonical inquiry payload.");

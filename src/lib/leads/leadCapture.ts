@@ -22,6 +22,8 @@ export interface LeadCapturePayload {
   readonly budget: string | null;
   readonly timeline: string | null;
   readonly message: string | null;
+  /** Present when a guided source request was composed on the server. */
+  readonly structuredRequest?: string;
   readonly source: string;
   readonly createdAt: string;
 }
@@ -39,6 +41,7 @@ export interface LeadCapturePayloadInput {
   readonly budget?: string | null;
   readonly timeline?: string | null;
   readonly message?: string | null;
+  readonly structuredRequest?: string | null;
   readonly source?: string | null;
   readonly createdAt?: string | null;
 }
@@ -59,6 +62,7 @@ export function createLeadCapturePayload(
     reference: input.reference,
   });
   const requestType = normalizeWatchRequestType(input.requestType);
+  const structuredRequest = normalizeText(input.structuredRequest);
 
   return Object.freeze({
     name: normalizeText(input.name),
@@ -73,6 +77,7 @@ export function createLeadCapturePayload(
     budget: normalizeText(input.budget),
     timeline: normalizeText(input.timeline),
     message: normalizeText(input.message),
+    ...(structuredRequest ? { structuredRequest } : {}),
     source: normalizeText(input.source) ?? "begin-your-quest",
     createdAt: normalizeText(input.createdAt) ?? new Date().toISOString(),
   });
