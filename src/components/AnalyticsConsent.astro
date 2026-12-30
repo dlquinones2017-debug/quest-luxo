@@ -100,20 +100,34 @@ const measurementId = "G-PJPDS9FJVT";
       });
     };
 
+    const syncBannerSpace = () => {
+      if (!document.body?.style) return;
+      const visible = !choice.hidden;
+      document.body.classList?.toggle("ql-consent-open", visible);
+      const height = typeof choice.getBoundingClientRect === "function"
+        ? Math.ceil(choice.getBoundingClientRect().height)
+        : 0;
+      document.body.style.paddingBottom = visible && height > 0 ? `${height}px` : "";
+    };
+
     if (read() === "granted") {
       startAnalytics();
     } else if (read() !== "declined") {
       choice.hidden = false;
     }
+    syncBannerSpace();
+    window.addEventListener("resize", syncBannerSpace);
 
     choice.querySelector("[data-ql-analytics-accept]")?.addEventListener("click", () => {
       write("granted");
       choice.hidden = true;
+      syncBannerSpace();
       startAnalytics();
     });
     choice.querySelector("[data-ql-analytics-decline]")?.addEventListener("click", () => {
       write("declined");
       choice.hidden = true;
+      syncBannerSpace();
     });
 
     // An event is dispatched only when the existing lead API reports success.
@@ -145,28 +159,29 @@ const measurementId = "G-PJPDS9FJVT";
   #ql-analytics-choice[hidden] { display: none !important; }
   #ql-analytics-choice {
     position: fixed;
-    bottom: 16px;
-    left: 16px;
-    right: 16px;
+    bottom: 0;
+    left: 0;
+    right: 0;
     z-index: 1500;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    max-width: 860px;
-    margin-inline: auto;
-    padding: 16px 20px;
-    border: 1px solid #d4b06a;
-    border-radius: 8px;
+    gap: 10px 16px;
+    max-width: none;
+    margin: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-top: 1px solid #d4b06a;
+    border-radius: 0;
     background: #ffffff;
     color: #07111f;
-    box-shadow: 0 12px 34px rgba(7, 17, 31, .22);
+    box-shadow: 0 -8px 24px rgba(7, 17, 31, .12);
     font-family: Inter, "Helvetica Neue", Arial, sans-serif;
   }
-  .ql-analytics-choice__copy { flex: 1 1 330px; }
-  .ql-analytics-choice__copy strong { font-size: 14px; }
-  .ql-analytics-choice__copy p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; }
+  .ql-analytics-choice__copy { flex: 1 1 280px; }
+  .ql-analytics-choice__copy strong { font-size: 13px; }
+  .ql-analytics-choice__copy p { margin: 4px 0 0; font-size: 12px; line-height: 1.4; }
   .ql-analytics-choice__copy a { color: #173a5e; text-decoration: underline; }
   .ql-analytics-choice__actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .ql-analytics-choice__actions button {
@@ -183,7 +198,8 @@ const measurementId = "G-PJPDS9FJVT";
   }
   .ql-analytics-choice__actions button:last-child { background: white; color: #173a5e; }
   @media (max-width: 600px) {
-    #ql-analytics-choice { bottom: 8px; left: 8px; right: 8px; padding: 12px 14px; }
+    #ql-analytics-choice { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
     .ql-analytics-choice__actions { width: 100%; }
+    .ql-analytics-choice__actions button { flex: 1 1 auto; }
   }
 </style>

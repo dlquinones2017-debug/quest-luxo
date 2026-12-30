@@ -229,7 +229,7 @@ test("header, footer and guides hub link the sell pages and all nine guides", as
   }
   assert.match(footer, /SERVICE_AREA_LINE/);
   assert.match(footer, /Private luxury timepiece advisory and discreet global sourcing/);
-  assert.match(footer, /mailto:denzel@questluxo.com/);
+  assert.match(footer, /mailto:info@questluxo.com/);
 
   assert.equal(watchGuidePages.length, 9);
   assert.match(guidesHub, /watchGuidePages\.map/);

@@ -13,6 +13,7 @@ import { normalizeWatchRequestType } from "../lib/leads/watchRequestType";
 
 export const prerender = false;
 
+const hasQuery = Astro.url.search.length > 0;
 const selectedType =
   normalizeWatchRequestType(Astro.url.searchParams.get("type")) ??
   (shouldUseSourceStepper({
@@ -31,7 +32,7 @@ const lookCards = [
 ] as const;
 ---
 
-<BaseLayout title="Begin Your Quest | Quest Luxo" description="Request private watch sourcing, a sale, trade or valuation. Share your reference, budget and timing with Quest Luxo Luxury Advisory." canonicalPath="/begin-your-quest">
+<BaseLayout title="Begin Your Quest | Quest Luxo" description="Request private watch sourcing, a sale, trade or valuation. Share your reference, budget and timing with Quest Luxo Luxury Advisory." canonicalPath="/begin-your-quest/" robots={hasQuery ? "noindex, follow" : "index,follow"}>
   <main id="main-content" class="quest-page">
     <section class="hero">
       <p class="eyebrow">Private Sourcing</p>
