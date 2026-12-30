@@ -15,5 +15,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
     response.headers.set("X-Robots-Tag", "noindex, follow");
   }
 
+  if (pathname === "/llms.txt") {
+    response.headers.set("Content-Type", "text/plain; charset=utf-8");
+  }
+
   return response;
 });
