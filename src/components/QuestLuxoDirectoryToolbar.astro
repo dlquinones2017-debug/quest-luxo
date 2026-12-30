@@ -97,13 +97,17 @@ const {
     padding: 16px 18px;
     min-height: 50px;
     font-size: 15px;
-    outline: none;
   }
 
   .search-input:focus {
-    border-color: var(--ql-gold);
+    border-color: var(--ql-navy);
     background: var(--ql-white);
-    box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.18);
+  }
+
+  .search-input:focus-visible {
+    border-color: var(--ql-navy);
+    outline: 3px solid var(--ql-bronze);
+    outline-offset: 3px;
   }
 
   .tool-row {
@@ -141,6 +145,12 @@ const {
     padding: 11px 12px;
     min-height: 44px;
     font-weight: 800;
+  }
+
+  .sort-label select:focus-visible {
+    border-color: var(--ql-navy);
+    outline: 3px solid var(--ql-bronze);
+    outline-offset: 3px;
   }
 
   .filters {
