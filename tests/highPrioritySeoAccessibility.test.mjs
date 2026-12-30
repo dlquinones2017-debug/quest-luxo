@@ -80,8 +80,15 @@ test("public colors, focus treatment, and controls meet the launch accessibility
     source("src", "components", "QuestLuxoDirectoryToolbar.astro"),
     source("src", "components", "Footer.astro"),
   ]);
-  assert.match(layout, /prefers-reduced-motion/);
-  assert.match(layout, /outline: 3px solid #8a682b/);
+  assert.match(layout, /brand\.css/);
+  const brand = await source("src", "styles", "brand.css");
+  assert.match(brand, /prefers-reduced-motion/);
+  assert.match(brand, /outline: 3px solid var\(--ql-bronze\)/);
+  assert.match(brand, /--ql-ink: #07111F/);
+  assert.match(brand, /Libre Caslon Display/);
+  assert.match(brand, /DM Sans/);
+  assert.match(layout, /theme-color" content="#07111F"/);
+  assert.doesNotMatch(layout, /fonts\.googleapis|fonts\.gstatic/);
   assert.match(navbar, /min-height: 44px/);
   assert.match(toolbar, /min-height: 50px/);
   assert.ok((toolbar.match(/min-height: 44px/g) ?? []).length >= 2);

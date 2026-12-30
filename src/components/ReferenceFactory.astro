@@ -227,10 +227,10 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
 </BaseLayout>
 
 <style>
-  .sourcing-link{display:inline-block;background:#d4b06a;color:#07111f;padding:16px 22px;text-decoration:none;font-weight:700}
+  .sourcing-link{display:inline-block;background:var(--ql-gold);color:var(--ql-ink);padding:16px 22px;text-decoration:none;font-weight:700}
   .reference-page {
-    background: #07111f;
-    color: #ffffff;
+    background: var(--ql-ink);
+    color: var(--ql-white);
     min-height: 100vh;
   }
 
@@ -242,14 +242,14 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
 
   .back-link {
     display: inline-block;
-    color: #f0d7a0;
+    color: var(--ql-gold);
     text-decoration: none;
     font-weight: 800;
     margin-bottom: 28px;
   }
 
   .eyebrow {
-    color: #f0d7a0;
+    color: var(--ql-gold);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.18em;
@@ -270,7 +270,7 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
   }
 
   h3 {
-    color: #173a5e;
+    color: var(--ql-navy);
     margin: 0 0 16px;
   }
 
@@ -307,9 +307,9 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
   }
 
   .details-panel {
-    background: #faf9f7;
-    color: #173a5e;
-    border: 1px solid #e8e3d8;
+    background: var(--ql-paper);
+    color: var(--ql-navy);
+    border: 1px solid var(--ql-line);
     padding: 32px;
   }
 
@@ -322,13 +322,13 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    border-bottom: 1px solid #e8e3d8;
+    border-bottom: 1px solid var(--ql-line);
     padding-bottom: 10px;
     margin: 0;
   }
 
   .specs span {
-    color: #4e5661;
+    color: var(--ql-slate);
     text-align: right;
   }
 
@@ -337,8 +337,8 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
   }
 
   .configurations div {
-    border: 1px solid #eee8dc;
-    background: #ffffff;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
     padding: 16px;
     margin-bottom: 10px;
   }
@@ -349,7 +349,7 @@ const pageTitle = seoTitle ?? `${brand} ${displayReference} | Quest Luxo`;
   }
 
   .configurations span {
-    color: #4e5661;
+    color: var(--ql-slate);
   }
 
   @media (max-width: 900px) {

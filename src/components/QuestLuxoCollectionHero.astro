@@ -50,7 +50,7 @@ const { eyebrow, title, description, stats = [] } = Astro.props;
   }
 
   h1 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(48px, 8vw, 76px);
     margin: 0 0 24px;
     line-height: 1;
@@ -61,7 +61,7 @@ const { eyebrow, title, description, stats = [] } = Astro.props;
     margin: auto;
     font-size: 22px;
     line-height: 1.8;
-    color: #1f1f1f;
+    color: var(--ql-ink);
   }
 
   .hero-stats {
@@ -73,20 +73,20 @@ const { eyebrow, title, description, stats = [] } = Astro.props;
   }
 
   .hero-stats article {
-    background: #ffffff;
-    border: 1px solid #e8e3d8;
+    background: var(--ql-white);
+    border: 1px solid var(--ql-line);
     padding: 22px 16px;
   }
 
   .hero-stats strong {
     display: block;
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: 30px;
     margin-bottom: 8px;
   }
 
   .hero-stats span {
-    color: #56616d;
+    color: var(--ql-slate);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;

@@ -84,8 +84,8 @@ if (current.blocks.length > 0) sections.push(current);
 
 <style>
   .watch-reading {
-    background: #faf9f7;
-    color: #243342;
+    background: var(--ql-paper);
+    color: var(--ql-ink);
     padding: 48px 24px 110px;
   }
 
@@ -96,34 +96,34 @@ if (current.blocks.length > 0) sections.push(current);
   }
 
   .breadcrumb {
-    color: #5c6b7a;
+    color: var(--ql-slate);
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 28px;
   }
 
   .breadcrumb a {
-    color: #173a5e;
+    color: var(--ql-navy);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
 
   article :global(h1) {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(40px, 6vw, 64px);
     line-height: 1.05;
     margin: 0 0 18px;
   }
 
   article :global(h2) {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(28px, 4vw, 36px);
     line-height: 1.15;
     margin: 42px 0 14px;
   }
 
   article :global(h3) {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: 24px;
     line-height: 1.25;
     margin: 28px 0 10px;
@@ -140,7 +140,7 @@ if (current.blocks.length > 0) sections.push(current);
   }
 
   article :global(.byline) {
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -148,13 +148,13 @@ if (current.blocks.length > 0) sections.push(current);
   }
 
   article :global(.disclaimer) {
-    color: #5c6b7a;
+    color: var(--ql-slate);
     font-size: 15px;
     margin-top: 28px;
   }
 
   article :global(a) {
-    color: #173a5e;
+    color: var(--ql-navy);
     text-underline-offset: 3px;
   }
 
@@ -164,8 +164,8 @@ if (current.blocks.length > 0) sections.push(current);
 
   article :global(.cta-link) {
     display: inline-block;
-    background: #173a5e;
-    color: #ffffff;
+    background: var(--ql-navy);
+    color: var(--ql-white);
     font-weight: 750;
     letter-spacing: 0.04em;
     padding: 14px 22px;
@@ -173,7 +173,7 @@ if (current.blocks.length > 0) sections.push(current);
   }
 
   article :global(.cta-link:hover) {
-    background: #0e2944;
+    background: var(--ql-ink);
   }
 
   article :global(ul),
@@ -191,7 +191,7 @@ if (current.blocks.length > 0) sections.push(current);
     width: min(100%, 560px);
     height: auto;
     margin: 8px auto 28px;
-    background: #ffffff;
+    background: var(--ql-white);
   }
 
   article :global(.table-scroll) {
@@ -208,14 +208,14 @@ if (current.blocks.length > 0) sections.push(current);
 
   article :global(th),
   article :global(td) {
-    border-bottom: 1px solid #e8e3d8;
+    border-bottom: 1px solid var(--ql-line);
     padding: 12px 14px;
     text-align: left;
     vertical-align: top;
   }
 
   article :global(th) {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-weight: 750;
   }
 

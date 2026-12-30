@@ -146,8 +146,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <style>
   .quest-page {
-    background: #07111f;
-    color: #ffffff;
+    background: var(--ql-ink);
+    color: var(--ql-white);
     min-height: 100vh;
   }
 
@@ -158,7 +158,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .eyebrow {
-    color: #f0d7a0;
+    color: var(--ql-gold);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.18em;
@@ -173,7 +173,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   h2 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(32px, 5vw, 54px);
     line-height: 1;
     margin: 0 0 18px;
@@ -211,9 +211,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .lead-form {
-    background: #faf9f7;
-    color: #173a5e;
-    border: 1px solid #e8e3d8;
+    background: var(--ql-paper);
+    color: var(--ql-navy);
+    border: 1px solid var(--ql-line);
     padding: 36px;
     display: grid;
     gap: 22px;
@@ -224,7 +224,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .form-intro p:not(.eyebrow) {
-    color: #4e5661;
+    color: var(--ql-slate);
     font-size: 18px;
     line-height: 1.7;
     margin: 0;
@@ -249,16 +249,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   label span {
-    color: #b18b3f;
+    color: var(--ql-bronze);
   }
 
   input,
   select,
   textarea {
     width: 100%;
-    border: 1px solid #d8d1c3;
-    background: #ffffff;
-    color: #173a5e;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
+    color: var(--ql-navy);
     padding: 14px;
     font: inherit;
   }
@@ -266,8 +266,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   input:focus,
   select:focus,
   textarea:focus {
-    border-color: #f0d7a0;
-    outline: 3px solid #173a5e;
+    border-color: var(--ql-gold);
+    outline: 3px solid var(--ql-navy);
     outline-offset: 2px;
   }
 
@@ -281,8 +281,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .sourcing-terms {
-    border: 1px solid #d8d1c3;
-    background: #ffffff;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
     padding: 20px;
   }
 
@@ -292,15 +292,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .sourcing-terms p {
-    color: #4e5661;
+    color: var(--ql-slate);
     font-size: 16px;
     line-height: 1.65;
     margin: 0 0 12px;
   }
 
   .sourcing-terms p:last-child { margin-bottom: 0; }
-  .sourcing-terms a { color: #173a5e; text-underline-offset: 3px; }
-  .sourcing-terms a:focus-visible { outline: 3px solid #173a5e; outline-offset: 3px; }
+  .sourcing-terms a { color: var(--ql-navy); text-underline-offset: 3px; }
+  .sourcing-terms a:focus-visible { outline: 3px solid var(--ql-navy); outline-offset: 3px; }
 
   .form-message {
     border: 1px solid;
@@ -326,8 +326,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   button {
-    background: #d4b06a;
-    color: #07111f;
+    background: var(--ql-gold);
+    color: var(--ql-ink);
     border: 0;
     padding: 16px 22px;
     font-weight: 900;
@@ -335,12 +335,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   button:hover {
-    background: #c6a05b;
+    background: var(--ql-gold-hover);
   }
 
   button:focus-visible,
   .form-message:focus-visible {
-    outline: 3px solid #173a5e;
+    outline: 3px solid var(--ql-navy);
     outline-offset: 3px;
   }
 

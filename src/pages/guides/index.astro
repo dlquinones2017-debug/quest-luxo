@@ -54,8 +54,8 @@ const structuredData = guideHubStructuredData(Astro.site ?? Astro.url);
 
 <style>
   .watch-reading {
-    background: #faf9f7;
-    color: #243342;
+    background: var(--ql-paper);
+    color: var(--ql-ink);
     padding: 48px 24px 110px;
   }
 
@@ -66,19 +66,19 @@ const structuredData = guideHubStructuredData(Astro.site ?? Astro.url);
   }
 
   .breadcrumb {
-    color: #5c6b7a;
+    color: var(--ql-slate);
     font-size: 14px;
     margin-bottom: 28px;
   }
 
   .breadcrumb a,
   article a {
-    color: #173a5e;
+    color: var(--ql-navy);
     text-underline-offset: 3px;
   }
 
   .eyebrow {
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.16em;
@@ -87,14 +87,14 @@ const structuredData = guideHubStructuredData(Astro.site ?? Astro.url);
   }
 
   h1 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(40px, 6vw, 64px);
     line-height: 1.05;
     margin: 0 0 18px;
   }
 
   h2 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(26px, 3vw, 32px);
     line-height: 1.2;
     margin: 0 0 8px;
@@ -113,7 +113,7 @@ const structuredData = guideHubStructuredData(Astro.site ?? Astro.url);
   }
 
   .guide-index li {
-    border-top: 1px solid #e8e3d8;
+    border-top: 1px solid var(--ql-line);
     padding: 22px 0;
   }
 
@@ -123,7 +123,7 @@ const structuredData = guideHubStructuredData(Astro.site ?? Astro.url);
 
   .guide-index p {
     margin: 0;
-    color: #3d4c5c;
+    color: var(--ql-slate);
   }
 
   .cta {
@@ -132,15 +132,15 @@ const structuredData = guideHubStructuredData(Astro.site ?? Astro.url);
 
   .cta-link {
     display: inline-block;
-    background: #173a5e;
-    color: #ffffff;
+    background: var(--ql-navy);
+    color: var(--ql-white);
     font-weight: 750;
     padding: 14px 22px;
     text-decoration: none;
   }
 
   .cta-link:hover {
-    background: #0e2944;
+    background: var(--ql-ink);
   }
 
   @media (max-width: 720px) {

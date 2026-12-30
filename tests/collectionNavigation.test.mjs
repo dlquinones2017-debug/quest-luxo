@@ -310,7 +310,7 @@ test("production navigation resolves every collection, reference, brand, and lea
     sitemapResponse.headers.get("content-type") ?? "",
     /application\/xml/
   );
-  assert.match(sitemap, /<lastmod>2026-12-15<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2026-12-30<\/lastmod>/);
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /\/contact</);
 
@@ -326,7 +326,7 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.equal(homeFaq.mainEntity[0].acceptedAnswer["@type"], "Answer");
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].name));
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].acceptedAnswer.text));
-  assert.equal(homeOrg.legalName, "Quelux Enterprises LLC");
+  assert.equal(homeOrg.legalName, "QueLux Enterprises LLC");
   assert.equal(homeOrg.founder.name, "Denzel Quinones");
   assert.equal(homeOrg.address.streetAddress, "8735 Dunwoody Place #13735");
   assert.equal(homeOrg.address.addressLocality, "Atlanta");
@@ -349,8 +349,8 @@ test("production navigation resolves every collection, reference, brand, and lea
   const aboutHtml = await aboutResponse.text();
   const aboutBody = aboutHtml.split("<body")[1] ?? "";
   const homeBody = homeHtml.split("<body")[1] ?? "";
-  assert.match(aboutBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
-  assert.match(homeBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(aboutBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
+  assert.match(homeBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
   assert.doesNotMatch(aboutBody, /8735 Dunwoody Place/);
   assert.doesNotMatch(homeBody, /8735 Dunwoody Place/);
 

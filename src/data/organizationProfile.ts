@@ -5,7 +5,7 @@
  * It is structured here for schema.org and is not added to watch-site footers.
  */
 
-export const LEGAL_NAME = "Quelux Enterprises LLC";
+export const LEGAL_NAME = "QueLux Enterprises LLC";
 export const FOUNDER_NAME = "Denzel Quinones";
 export const PUBLIC_EMAIL = "info@questluxo.com";
 export const PUBLIC_CONTACT_PATH = "/begin-your-quest/";
@@ -18,13 +18,13 @@ export const PUBLIC_ADDRESS_COUNTRY = "USA";
 
 /** Visible service-area sentence. About and the site footer share this string. */
 export const SERVICE_AREA_LINE =
-  "Serving clients in Atlanta and across Georgia, with nationwide remote service.";
+  "Based in Georgia, serving clients nationwide, with a few exceptions.";
 
 /**
  * Date of the latest visible content change reflected in every public URL
  * (the service-area line is in the shared footer). Not a build timestamp.
  */
-export const SITEMAP_LASTMOD = "2026-12-15";
+export const SITEMAP_LASTMOD = "2026-12-30";
 
 /** Organization profiles only. The founder's personal link belongs in the footer. */
 export const ORGANIZATION_SAME_AS = [

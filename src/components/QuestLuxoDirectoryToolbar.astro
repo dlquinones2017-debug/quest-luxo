@@ -91,9 +91,9 @@ const {
   .search-input {
     box-sizing: border-box;
     width: 100%;
-    border: 1px solid #e8e3d8;
-    background: #faf9f7;
-    color: #173a5e;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-paper);
+    color: var(--ql-navy);
     padding: 16px 18px;
     min-height: 50px;
     font-size: 15px;
@@ -101,8 +101,8 @@ const {
   }
 
   .search-input:focus {
-    border-color: #d4b06a;
-    background: #ffffff;
+    border-color: var(--ql-gold);
+    background: var(--ql-white);
     box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.18);
   }
 
@@ -115,7 +115,7 @@ const {
   }
 
   .result-count {
-    color: #56616d;
+    color: var(--ql-slate);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 1.6px;
@@ -127,7 +127,7 @@ const {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 1.4px;
@@ -135,9 +135,9 @@ const {
   }
 
   .sort-label select {
-    border: 1px solid #e8e3d8;
-    background: #faf9f7;
-    color: #173a5e;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-paper);
+    color: var(--ql-navy);
     padding: 11px 12px;
     min-height: 44px;
     font-weight: 800;
@@ -152,9 +152,9 @@ const {
 
   .filter-button {
     cursor: pointer;
-    border: 1px solid #e8e3d8;
-    background: #faf9f7;
-    color: #173a5e;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-paper);
+    color: var(--ql-navy);
     border-radius: 999px;
     padding: 11px 17px;
     min-height: 44px;
@@ -167,9 +167,9 @@ const {
   .filter-button.active,
   .filter-button:hover,
   .filter-button:focus-visible {
-    background: #173a5e;
-    border-color: #173a5e;
-    color: #ffffff;
+    background: var(--ql-navy);
+    border-color: var(--ql-navy);
+    color: var(--ql-white);
   }
 
   @media (max-width: 900px) {
