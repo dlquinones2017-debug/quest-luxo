@@ -26,6 +26,11 @@ const leadNotificationFields = [
   ["Created At", "createdAt"],
 ] as const;
 
+const structuredRequestNotice = (payload: LeadCapturePayload): string | null => {
+  const summary = payload.structuredRequest?.trim();
+  return summary ? summary : null;
+};
+
 type LeadNotificationFieldKey = (typeof leadNotificationFields)[number][1];
 
 const formatValue = (value?: string | null): string => {
@@ -124,6 +129,9 @@ export function createLeadNotificationText(
       ([label, key]) => `${label}: ${getFieldValue(payload, key)}`
     ),
     ...(notice ? [notice] : []),
+    ...(structuredRequestNotice(payload)
+      ? [`Structured Request: ${structuredRequestNotice(payload)}`]
+      : []),
     "", luxurySignatureText,
   ].join("\n");
 }
@@ -134,7 +142,8 @@ export function createLeadNotificationHtml(
 ): string {
   const subject = escapeHtml(createLeadNotificationSubject(payload));
   const notice = requestTypeNotice(payload);
-  const rows = [...getLeadNotificationContextFields(context), ...leadNotificationFields.map(([label, key]) => [label, getFieldValue(payload, key)] as const), ...(notice ? [["Request Type", notice.slice("Request Type: ".length)]] as const : [])]
+  const structured = structuredRequestNotice(payload);
+  const rows = [...getLeadNotificationContextFields(context), ...leadNotificationFields.map(([label, key]) => [label, getFieldValue(payload, key)] as const), ...(notice ? [["Request Type", notice.slice("Request Type: ".length)]] as const : []), ...(structured ? [["Structured Request", structured]] as const : [])]
     .map(([label, value]) => {
       const safeLabel = escapeHtml(label);
       const safeValue = escapeHtmlWithLineBreaks(value);
