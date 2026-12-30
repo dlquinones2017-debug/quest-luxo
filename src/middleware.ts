@@ -1,5 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 
+const queryIndexPaths = new Set(["/begin-your-quest/", "/contact", "/contact/"]);
+
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname, search } = context.url;
 
@@ -7,5 +9,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return context.redirect(`/begin-your-quest/${search}`, 301);
   }
 
-  return next();
+  const response = await next();
+
+  if (search && queryIndexPaths.has(pathname)) {
+    response.headers.set("X-Robots-Tag", "noindex, follow");
+  }
+
+  return response;
 });
