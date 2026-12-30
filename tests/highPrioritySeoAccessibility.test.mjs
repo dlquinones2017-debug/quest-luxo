@@ -103,8 +103,8 @@ test("the production image contract prevents layout shift and oversized legacy b
     stat(join(root, "public", "images", "quest-luxo-logo.webp")),
   ]);
   assert.ok(logo.size < 10_000, `logo is ${logo.size} bytes`);
-  assert.match(navbar, /width="160"/);
-  assert.match(navbar, /height="160"/);
+  assert.match(navbar, /width="285"/);
+  assert.match(navbar, /height="118"/);
   assert.match(navbar, /fetchpriority="high"/);
   assert.match(card, /width="960"/);
   assert.match(card, /height="960"/);

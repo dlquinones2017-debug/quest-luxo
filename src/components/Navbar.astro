@@ -7,12 +7,19 @@ const beginQuestHref = buildBeginYourQuestUrl({ intent: "request" });
 
 <header class="navbar">
   <div class="brand-and-divisions">
-    <a href="/" class="brand-lockup" aria-label="Quest Luxo Luxury Advisory home">
-      <img src="/images/quest-luxo-logo.webp" alt="" class="logo" width="160" height="160" fetchpriority="high" decoding="async" />
-      <span class="wordmark">
-        <span class="wordmark-name">QUEST LUXO</span>
-        <span class="wordmark-division">LUXURY ADVISORY</span>
-      </span>
+    <a href="/" class="brand-lockup">
+      <picture>
+        <source media="(max-width: 480px)" srcset="/images/ql-lockup-master-horizontal-light.svg" />
+        <img
+          src="/images/ql-lockup-luxury-horizontal-light.svg"
+          alt="Quest Luxo Luxury Advisory"
+          class="logo"
+          width="285"
+          height="118"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
     </a>
     <details class="division-menu">
       <summary>Our divisions</summary>
@@ -60,38 +67,16 @@ const beginQuestHref = buildBeginYourQuestUrl({ intent: "request" });
   .brand-lockup {
     display: flex;
     align-items: center;
-    gap: 12px;
     min-height: 48px;
     color: inherit;
     text-decoration: none;
   }
 
   .logo {
-    height: 48px;
-    width: 48px;
     display: block;
-    flex: 0 0 48px;
-  }
-
-  .wordmark {
-    display: grid;
-    gap: 3px;
-    line-height: 1;
-  }
-
-  .wordmark-name {
-    font-family: var(--ql-font-display);
-    font-size: 18px;
-    letter-spacing: 0.12em;
-    color: var(--ql-ink);
-  }
-
-  .wordmark-division {
-    font-family: var(--ql-font-sans);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--ql-navy);
+    width: 285px;
+    height: auto;
+    max-width: none;
   }
 
   .division-menu {
@@ -228,9 +213,9 @@ const beginQuestHref = buildBeginYourQuestUrl({ intent: "request" });
     }
   }
 
-  @media (max-width: 520px) {
-    .wordmark-name {
-      font-size: 15px;
+  @media (max-width: 480px) {
+    .logo {
+      width: 186px;
     }
   }
 </style>
