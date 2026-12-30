@@ -1,20 +1,13 @@
 /**
  * Public entity facts for Organization JSON-LD.
- * The street address is the line published on the Capital Advisory privacy page
- * and footers: "8735 Dunwoody Place #13735" / "Atlanta, GA 30350 USA".
- * It is structured here for schema.org and is not added to watch-site footers.
+ * The street address is intentionally omitted from structured data.
+ * Visible pages use the service-area sentence instead of a postal address.
  */
 
 export const LEGAL_NAME = "QueLux Enterprises LLC";
 export const FOUNDER_NAME = "Denzel Quinones";
 export const PUBLIC_EMAIL = "info@questluxo.com";
 export const PUBLIC_CONTACT_PATH = "/begin-your-quest/";
-
-export const PUBLIC_STREET_ADDRESS = "8735 Dunwoody Place #13735";
-export const PUBLIC_ADDRESS_LOCALITY = "Atlanta";
-export const PUBLIC_ADDRESS_REGION = "GA";
-export const PUBLIC_POSTAL_CODE = "30350";
-export const PUBLIC_ADDRESS_COUNTRY = "USA";
 
 /** Visible service-area sentence. About and the site footer share this string. */
 export const SERVICE_AREA_LINE =
@@ -52,14 +45,6 @@ export function institutionalStructuredData(siteUrl: string | URL) {
     founder: {
       "@type": "Person",
       name: FOUNDER_NAME,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: PUBLIC_STREET_ADDRESS,
-      addressLocality: PUBLIC_ADDRESS_LOCALITY,
-      addressRegion: PUBLIC_ADDRESS_REGION,
-      postalCode: PUBLIC_POSTAL_CODE,
-      addressCountry: PUBLIC_ADDRESS_COUNTRY,
     },
     contactPoint: {
       "@type": "ContactPoint",
