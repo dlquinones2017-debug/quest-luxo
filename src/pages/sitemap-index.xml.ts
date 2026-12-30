@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-export const prerender = true;
+export const prerender = false;
 
 // Search consoles and crawlers still request the Astro sitemap-index URL.
 // This site publishes a single urlset at /sitemap.xml.
