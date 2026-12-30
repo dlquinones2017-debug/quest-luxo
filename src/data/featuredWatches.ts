@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { collectionRegistry } from "./collectionRegistry";
 import { watchPhotographs } from "./watch-photography";
 import type { WatchPhotograph } from "../lib/media/watchPhotography";
@@ -76,6 +78,10 @@ export function buildFeaturedWatches(
     if (!photo) throw new Error(`Featured watch photo missing: ${item.assetId}`);
     if (!featuredWatchQualifies(photo)) {
       throw new Error(`Featured watch failed the manufacturer photo check: ${item.assetId}`);
+    }
+    const imagePath = join(process.cwd(), "public", photo.src.replace(/^\//, ""));
+    if (!existsSync(imagePath)) {
+      throw new Error(`Featured watch image file missing: ${photo.src}`);
     }
     const collection = collectionFor(photo);
     if (!collection) throw new Error(`Featured watch has no collection page: ${photo.reference}`);
