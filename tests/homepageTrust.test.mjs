@@ -116,10 +116,12 @@ test("the organization logo and the default share image are different files", as
     read("src/data/organizationProfile.ts"),
   ]);
   assert.match(profile, /logo = new URL\("\/images\/quest-luxo-logo\.webp"/);
-  assert.match(layout, /socialImagePath = "\/images\/quest-luxo-share\.webp"/);
+  assert.match(layout, /socialImagePath = "\/images\/ql-og-social-1200x630-master-dark-on-ink\.png"/);
   assert.doesNotMatch(layout, /socialImagePath = "\/images\/quest-luxo-logo\.webp"/);
   assert.doesNotMatch(layout, /logo: socialImageUrl/);
 
-  const bytes = await readFile(new URL("../public/images/quest-luxo-share.webp", import.meta.url));
-  assert.deepEqual(webpSize(bytes), { width: 1200, height: 630 });
+  const bytes = await readFile(new URL("../public/images/ql-og-social-1200x630-master-dark-on-ink.png", import.meta.url));
+  assert.equal(bytes.subarray(1, 4).toString(), "PNG");
+  assert.equal(bytes.readUInt32BE(16), 1200);
+  assert.equal(bytes.readUInt32BE(20), 630);
 });

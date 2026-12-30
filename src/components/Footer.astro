@@ -7,12 +7,13 @@ const currentYear = new Date().getUTCFullYear();
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-intro">
-      <a class="footer-brand" href="/" aria-label="Quest Luxo Luxury Advisory home">
-        <img src="/images/quest-luxo-logo.webp" alt="" width="160" height="160" />
-        <span class="wordmark">
-          <span class="wordmark-name">QUEST LUXO</span>
-          <span class="wordmark-division">LUXURY ADVISORY</span>
-        </span>
+      <a class="footer-brand" href="/">
+        <img
+          src="/images/ql-lockup-luxury-horizontal-dark.svg"
+          alt="Quest Luxo Luxury Advisory"
+          width="285"
+          height="118"
+        />
       </a>
       <p>
         Private luxury timepiece advisory and discreet sourcing for clients who want the right watch, with the details checked first.
@@ -91,34 +92,15 @@ const currentYear = new Date().getUTCFullYear();
   .footer-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
     color: var(--ql-paper);
     text-decoration: none;
   }
 
   .footer-brand img {
-    width: 48px;
-    height: 48px;
-  }
-
-  .wordmark {
-    display: grid;
-    gap: 3px;
-    line-height: 1;
-  }
-
-  .wordmark-name {
-    font-family: var(--ql-font-display);
-    font-size: 18px;
-    letter-spacing: 0.12em;
-  }
-
-  .wordmark-division {
-    font-family: var(--ql-font-sans);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--ql-gold);
+    display: block;
+    width: 285px;
+    height: auto;
+    max-width: 100%;
   }
 
   .footer-intro p,
