@@ -1,8 +1,38 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { brands } from "../data/brands";
+import { sourceRequestExampleIndex } from "../lib/leads/sourceRequestExamples";
+import {
+  shouldUseSourceStepper,
+  sourceBudgetLabels,
+  sourceBudgetValues,
+  sourceOccasionLabels,
+  sourceOccasionValues,
+} from "../lib/leads/sourceRequest";
+import { normalizeWatchRequestType } from "../lib/leads/watchRequestType";
+
+export const prerender = false;
+
+const hasQuery = Astro.url.search.length > 0;
+const selectedType =
+  normalizeWatchRequestType(Astro.url.searchParams.get("type")) ??
+  (shouldUseSourceStepper({
+    type: Astro.url.searchParams.get("type"),
+    intent: Astro.url.searchParams.get("intent"),
+  })
+    ? "source"
+    : null);
+const lookCards = [
+  ["dress", "Dress"],
+  ["sport", "Sport / everyday"],
+  ["diver", "Diver"],
+  ["chronograph", "Chronograph"],
+  ["gmt", "GMT / travel"],
+  ["statement", "Statement / gold"],
+] as const;
 ---
 
-<BaseLayout title="Begin Your Quest | Quest Luxo" description="Request private watch sourcing, a sale, trade or valuation. Share your reference, budget and timing with Quest Luxo Luxury Advisory." canonicalPath="/begin-your-quest">
+<BaseLayout title="Begin Your Quest | Quest Luxo" description="Request private watch sourcing, a sale, trade or valuation. Share your reference, budget and timing with Quest Luxo Luxury Advisory." canonicalPath="/begin-your-quest/" robots={hasQuery ? "noindex, follow" : "index,follow"}>
   <main id="main-content" class="quest-page">
     <section class="hero">
       <p class="eyebrow">Private Sourcing</p>
@@ -26,7 +56,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p data-brokerage-message></p>
       </section>
 
-      <form class="lead-form" data-lead-capture-form novalidate>
+      <form class="lead-form" data-lead-capture-form data-selected-type={selectedType ?? ""} novalidate>
         <div class="form-intro">
           <p class="eyebrow">Brokerage Intake</p>
           <h2>Tell us where to begin.</h2>
@@ -41,15 +71,150 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           Request type
           <select name="requestType" data-request-type aria-describedby="request-type-help">
             <option value="">Select a request type</option>
-            <option value="source">Source a Watch</option>
-            <option value="sell">Sell a Watch</option>
-            <option value="trade">Trade Up</option>
-            <option value="consign">Consign a Watch</option>
+            <option value="source" selected={selectedType === "source"}>Source a Watch</option>
+            <option value="sell" selected={selectedType === "sell"}>Sell a Watch</option>
+            <option value="trade" selected={selectedType === "trade"}>Trade Up</option>
+            <option value="consign" selected={selectedType === "consign"}>Consign a Watch</option>
           </select>
           <small id="request-type-help">Optional. Choose whether this inquiry is to source, sell, trade or consign a watch.</small>
         </label>
 
-        <div class="form-grid">
+        <div class="source-stepper" data-source-stepper hidden>
+          <div class="stepper-progress">
+            <p class="stepper-kicker" data-stepper-status aria-live="polite">Step 1 of 5</p>
+            <div
+              class="progress-bar"
+              data-stepper-progress
+              role="progressbar"
+              aria-valuemin="1"
+              aria-valuemax="5"
+              aria-valuenow="1"
+              aria-label="Sourcing request progress"
+            >
+              <span data-stepper-progress-fill></span>
+            </div>
+          </div>
+
+          <section class="stepper-step" data-step="look" aria-labelledby="step-look-title">
+            <h3 id="step-look-title" tabindex="-1">What look are you after?</h3>
+            <p class="step-help">Pick one. You can change it later.</p>
+            <div class="tap-grid" role="radiogroup" aria-labelledby="step-look-title">
+              {lookCards.map(([value, label]) => (
+                <label class="tap-card">
+                  <input type="radio" name="sourceLook" value={value} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+            <label class="tap-card tap-card--wide">
+              <input type="radio" name="sourceLook" value="known-model" />
+              <span>I already know the model or reference</span>
+            </label>
+            <label class="known-model" data-known-model hidden>
+              Model or reference
+              <input type="text" name="sourceKnownModel" maxlength="240" placeholder="Example: Rolex GMT-Master II 126710BLNR" />
+            </label>
+            <div class="example-panel" data-example-panel hidden>
+              <p class="example-label">Examples to react to, not a quote</p>
+              <ul class="example-list" data-example-list></ul>
+            </div>
+          </section>
+
+          <section class="stepper-step" data-step="brands" hidden aria-labelledby="step-brands-title">
+            <h3 id="step-brands-title" tabindex="-1">Which brands should we consider?</h3>
+            <p class="step-help">Select any that fit. Leave this open if you want suggestions.</p>
+            <div class="chip-grid">
+              {brands.map((brand) => (
+                <label class="chip">
+                  <input type="checkbox" name="sourceBrand" value={brand.name} />
+                  <span>{brand.name}</span>
+                </label>
+              ))}
+              <label class="chip">
+                <input type="checkbox" name="sourceOpenToSuggestions" value="true" />
+                <span>Open to suggestions</span>
+              </label>
+            </div>
+            <div class="example-panel" data-example-panel hidden>
+              <p class="example-label">Examples to react to, not a quote</p>
+              <ul class="example-list" data-example-list></ul>
+            </div>
+          </section>
+
+          <section class="stepper-step" data-step="budget" hidden aria-labelledby="step-budget-title">
+            <h3 id="step-budget-title" tabindex="-1">What budget range fits?</h3>
+            <p class="step-help">A range is enough. We confirm price before any commitment.</p>
+            <div class="chip-grid" role="radiogroup" aria-labelledby="step-budget-title">
+              {sourceBudgetValues.map((value) => (
+                <label class="chip">
+                  <input type="radio" name="sourceBudget" value={value} />
+                  <span>{sourceBudgetLabels[value]}</span>
+                </label>
+              ))}
+            </div>
+            <label class="chip chip--inline">
+              <input type="checkbox" name="sourceBudgetFlexible" value="true" />
+              <span>Flexible</span>
+            </label>
+          </section>
+
+          <section class="stepper-step" data-step="timing" hidden aria-labelledby="step-timing-title">
+            <h3 id="step-timing-title" tabindex="-1">When do you need it?</h3>
+            <p class="step-help">Timing is optional. A date helps if this is for an event.</p>
+            <label>
+              Needed-by date
+              <input type="date" name="sourceNeededBy" />
+            </label>
+            <fieldset>
+              <legend>Occasion</legend>
+              <div class="chip-grid">
+                {sourceOccasionValues.map((value) => (
+                  <label class="chip">
+                    <input type="radio" name="sourceOccasion" value={value} />
+                    <span>{sourceOccasionLabels[value]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label>
+              Wrist size
+              <input type="text" name="sourceWristSize" maxlength="40" placeholder="Optional, example: 7 in" />
+            </label>
+            <fieldset>
+              <legend>New or pre-owned</legend>
+              <div class="chip-grid">
+                <label class="chip">
+                  <input type="radio" name="sourceCondition" value="new" />
+                  <span>New</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="sourceCondition" value="pre-owned" />
+                  <span>Pre-owned</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="sourceCondition" value="either" />
+                  <span>Either</span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="stepper-step" data-step="contact" hidden aria-labelledby="step-contact-title">
+            <h3 id="step-contact-title" tabindex="-1">How can a broker reach you?</h3>
+            <p class="step-help">We use this only to follow up on your request.</p>
+            <aside class="summary-card" data-request-summary hidden>
+              <p class="example-label">Your request</p>
+              <p data-request-summary-text></p>
+            </aside>
+          </section>
+
+          <div class="stepper-nav">
+            <button type="button" class="button-secondary" data-stepper-back>Back</button>
+            <button type="button" data-stepper-next>Next</button>
+          </div>
+        </div>
+
+        <div class="form-grid" data-simple-watch-fields>
           <label>
             Full Name <span>*</span>
             <input
@@ -82,7 +247,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             />
           </label>
 
-          <label>
+          <label data-simple-only>
             Desired Watch
             <input
               type="text"
@@ -94,7 +259,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <small id="desired-watch-help">You can change this description to request a different watch.</small>
           </label>
 
-          <label>
+          <label data-simple-only>
             Budget Range
             <select name="budget">
               <option value="">Select a budget range</option>
@@ -107,7 +272,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </select>
           </label>
 
-          <label>
+          <label data-simple-only>
             Timeline
             <select name="timeline">
               <option value="">Select a timeline</option>
@@ -120,7 +285,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </label>
         </div>
 
-        <label>
+        <label data-message-field>
           Message
           <textarea
             name="message"
@@ -140,6 +305,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <button type="submit" data-lead-submit>Begin My Quest</button>
       </form>
+      <script is:inline type="application/json" id="source-request-examples" set:html={JSON.stringify(sourceRequestExampleIndex).replace(/</g, "\\u003c")} />
     </section>
   </main>
 </BaseLayout>
@@ -339,7 +505,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   button:focus-visible,
-  .form-message:focus-visible {
+  .form-message:focus-visible,
+  .stepper-step h3:focus-visible {
     outline: 3px solid var(--ql-navy);
     outline-offset: 3px;
   }
@@ -347,6 +514,189 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   button:disabled {
     cursor: wait;
     opacity: 0.72;
+  }
+
+  .source-stepper[hidden],
+  .stepper-step[hidden],
+  .known-model[hidden],
+  .example-panel[hidden],
+  .summary-card[hidden],
+  .lead-form.is-stepper [data-simple-only],
+  .lead-form.is-stepper .form-intro p:not(.eyebrow):not(.required-note),
+  .lead-form.is-stepper:not(.is-contact-step) [data-simple-watch-fields],
+  .lead-form.is-stepper:not(.is-contact-step) [data-message-field],
+  .lead-form.is-stepper:not(.is-contact-step) [data-lead-submit],
+  .lead-form.is-stepper:not(.is-contact-step) .sourcing-terms,
+  .lead-form.is-stepper .stepper-nav [data-stepper-next][hidden],
+  .lead-form:not(.is-stepper) .source-stepper {
+    display: none;
+  }
+
+  .source-stepper {
+    display: grid;
+    gap: 22px;
+  }
+
+  .stepper-kicker {
+    margin: 0 0 10px;
+    color: var(--ql-slate);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--ql-line);
+  }
+
+  .progress-bar span {
+    display: block;
+    height: 100%;
+    width: 20%;
+    background: var(--ql-gold);
+  }
+
+  .stepper-step h3 {
+    margin: 0 0 8px;
+    color: var(--ql-navy);
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.05;
+  }
+
+  .step-help,
+  .example-label {
+    margin: 0 0 16px;
+    color: var(--ql-slate);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .example-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tap-grid,
+  .chip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tap-card,
+  .chip {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .tap-card--wide,
+  .chip--inline {
+    margin-top: 12px;
+  }
+
+  .tap-card input,
+  .chip input {
+    width: auto;
+    margin: 0 10px 0 0;
+    accent-color: var(--ql-navy);
+  }
+
+  .tap-card span,
+  .chip span {
+    color: var(--ql-navy);
+  }
+
+  .tap-card:has(input:checked),
+  .chip:has(input:checked) {
+    border-color: var(--ql-navy);
+    box-shadow: inset 0 0 0 1px var(--ql-navy);
+    background: var(--ql-paper);
+  }
+
+  .tap-card:focus-within,
+  .chip:focus-within {
+    outline: 3px solid var(--ql-navy);
+    outline-offset: 2px;
+  }
+
+  fieldset {
+    border: 0;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  legend {
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .example-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .example-list li {
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
+    padding: 12px;
+  }
+
+  .example-list img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--ql-white);
+  }
+
+  .example-list p {
+    margin: 10px 0 0;
+    color: var(--ql-navy);
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .summary-card {
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
+    padding: 20px;
+    margin-bottom: 8px;
+  }
+
+  .summary-card p:last-child {
+    margin: 0;
+    color: var(--ql-navy);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .stepper-nav {
+    display: flex;
+    gap: 12px;
+  }
+
+  .button-secondary {
+    background: var(--ql-white);
+    color: var(--ql-navy);
+    border: 1px solid var(--ql-line);
+  }
+
+  .button-secondary:hover {
+    background: var(--ql-paper);
   }
 
   @media (max-width: 760px) {
@@ -358,8 +708,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       padding: 26px;
     }
 
-    .form-grid {
+    .form-grid,
+    .tap-grid,
+    .chip-grid,
+    .example-list {
       grid-template-columns: 1fr;
+    }
+
+    .stepper-nav {
+      flex-direction: column-reverse;
     }
   }
 
@@ -387,6 +744,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   import { bindLeadWatchSelection } from "../lib/leads/leadWatchSelection.ts";
   import { createCampaignLeadSource } from "../lib/leads/campaignAttribution.ts";
   import { normalizeWatchRequestType } from "../lib/leads/watchRequestType.ts";
+  import {
+    buildStructuredSourceRequest,
+    normalizeSourceRequestAnswers,
+    shouldUseSourceStepper,
+    sourceRequestBudgetLabel,
+    sourceRequestDesiredWatch,
+    sourceRequestTimelineLabel,
+  } from "../lib/leads/sourceRequest.ts";
+  import { selectSourceRequestExamples } from "../lib/leads/sourceRequestExampleSelect.ts";
 
   const contextPanel = document.querySelector<HTMLElement>(
     "[data-brokerage-context]"
@@ -417,16 +783,162 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   const requestTypeSelect = form?.querySelector<HTMLSelectElement>(
     'select[name="requestType"]'
   );
+  const stepper = form?.querySelector<HTMLElement>("[data-source-stepper]");
+  const stepperReady = Boolean(stepper && typeof stepper.querySelectorAll === "function");
+  const steps = ["look", "brands", "budget", "timing", "contact"] as const;
+  let stepIndex = 0;
+  let stepperActive = false;
+
+  const exampleIndex = (() => {
+    const node = typeof document.getElementById === "function"
+      ? document.getElementById("source-request-examples")
+      : null;
+    if (!node?.textContent) return [];
+    try {
+      return JSON.parse(node.textContent);
+    } catch {
+      return [];
+    }
+  })();
+
+  const selectedLook = (): string =>
+    form?.querySelector<HTMLInputElement>('input[name="sourceLook"]:checked')?.value ?? "";
+  const selectedBrands = (): string[] =>
+    [...(form?.querySelectorAll<HTMLInputElement>('input[name="sourceBrand"]:checked') ?? [])].map(
+      (input) => input.value
+    );
+
+  const readStepperInput = () => ({
+    requestType: requestTypeSelect?.value ?? "",
+    sourceLook: selectedLook(),
+    sourceKnownModel: form?.querySelector<HTMLInputElement>('input[name="sourceKnownModel"]')?.value ?? "",
+    sourceBrands: selectedBrands(),
+    sourceOpenToSuggestions: form?.querySelector<HTMLInputElement>('input[name="sourceOpenToSuggestions"]')?.checked ?? false,
+    sourceBudget: form?.querySelector<HTMLInputElement>('input[name="sourceBudget"]:checked')?.value ?? "",
+    sourceBudgetFlexible: form?.querySelector<HTMLInputElement>('input[name="sourceBudgetFlexible"]')?.checked ?? false,
+    sourceNeededBy: form?.querySelector<HTMLInputElement>('input[name="sourceNeededBy"]')?.value ?? "",
+    sourceOccasion: form?.querySelector<HTMLInputElement>('input[name="sourceOccasion"]:checked')?.value ?? "",
+    sourceWristSize: form?.querySelector<HTMLInputElement>('input[name="sourceWristSize"]')?.value ?? "",
+    sourceCondition: form?.querySelector<HTMLInputElement>('input[name="sourceCondition"]:checked')?.value ?? "",
+    sourceNotes: form?.querySelector<HTMLTextAreaElement>('textarea[name="message"]')?.value ?? "",
+  });
+
+  const renderExamples = (): void => {
+    if (!stepperReady || !form) return;
+    const look = selectedLook();
+    const brandsSelected = selectedBrands();
+    const examples = selectSourceRequestExamples(exampleIndex, {
+      look: look && look !== "known-model" ? look as "dress" | "sport" | "diver" | "chronograph" | "gmt" | "statement" : null,
+      brands: brandsSelected,
+    });
+      for (const panel of form.querySelectorAll<HTMLElement>("[data-example-panel]")) {
+      const list = panel.querySelector<HTMLElement>("[data-example-list]");
+      if (!list) continue;
+      list.replaceChildren();
+      if (!look || examples.length === 0 || look === "known-model") {
+        panel.hidden = true;
+        continue;
+      }
+      for (const example of examples) {
+        const item = document.createElement("li");
+        const image = document.createElement("img");
+        image.src = example.src;
+        image.alt = example.alt;
+        image.width = 320;
+        image.height = 320;
+        image.loading = "lazy";
+        const caption = document.createElement("p");
+        caption.textContent = `${example.brand} ${example.collection}`;
+        item.append(image, caption);
+        list.append(item);
+      }
+      panel.hidden = false;
+    }
+  };
+
+  const renderSummary = (): void => {
+    const summary = form?.querySelector<HTMLElement>("[data-request-summary]");
+    const text = form?.querySelector<HTMLElement>("[data-request-summary-text]");
+    if (!summary || !text) return;
+    const built = buildStructuredSourceRequest(normalizeSourceRequestAnswers(readStepperInput()));
+    summary.hidden = !built;
+    text.textContent = built ?? "";
+  };
+
+  const showStep = (index: number): void => {
+    if (!stepperReady || !form || !stepper) return;
+    stepIndex = Math.max(0, Math.min(index, steps.length - 1));
+    const current = steps[stepIndex];
+    for (const step of form.querySelectorAll<HTMLElement>("[data-step]")) {
+      step.hidden = step.dataset.step !== current;
+    }
+    const knownModel = form.querySelector<HTMLElement>("[data-known-model]");
+    if (knownModel) knownModel.hidden = selectedLook() !== "known-model";
+    const status = form.querySelector<HTMLElement>("[data-stepper-status]");
+    const progress = form.querySelector<HTMLElement>("[data-stepper-progress]");
+    const fill = form.querySelector<HTMLElement>("[data-stepper-progress-fill]");
+    if (status) status.textContent = `Step ${stepIndex + 1} of ${steps.length}`;
+    if (progress) progress.setAttribute("aria-valuenow", String(stepIndex + 1));
+    if (fill) fill.style.width = `${((stepIndex + 1) / steps.length) * 100}%`;
+    const back = form.querySelector<HTMLButtonElement>("[data-stepper-back]");
+    const next = form.querySelector<HTMLButtonElement>("[data-stepper-next]");
+    if (back) back.hidden = stepIndex === 0;
+    if (next) next.hidden = current === "contact";
+    form.classList.toggle("is-contact-step", current === "contact");
+    renderExamples();
+    renderSummary();
+    form.querySelector<HTMLElement>(`[data-step="${current}"] h3`)?.focus();
+  };
+
+  const setStepperMode = (active: boolean): void => {
+    if (!stepperReady || !form || !stepper) return;
+    stepperActive = active;
+    form.classList.toggle("is-stepper", active);
+    stepper.hidden = !active;
+    if (active) {
+      const known = form.querySelector<HTMLInputElement>('input[name="sourceKnownModel"]');
+      const desired = form.querySelector<HTMLInputElement>('input[name="desiredWatch"]');
+      if (known && desired?.value && !known.value) {
+        known.value = desired.value;
+        const knownLook = form.querySelector<HTMLInputElement>('input[name="sourceLook"][value="known-model"]');
+        if (knownLook && !selectedLook()) knownLook.checked = true;
+      }
+      showStep(stepIndex);
+    } else {
+      form.classList.remove("is-contact-step");
+    }
+  };
+
   const syncRequestType = (): void => {
     if (!requestTypeSelect) return;
-    const selected = normalizeWatchRequestType(
-      new URLSearchParams(window.location.search).get("type")
-    );
-    requestTypeSelect.value = selected ?? "";
+    const params = new URLSearchParams(window.location.search);
+    const selected = normalizeWatchRequestType(params.get("type"));
+    const buyingDefault = shouldUseSourceStepper({
+      type: params.get("type"),
+      intent: params.get("intent"),
+    });
+    requestTypeSelect.value = selected ?? (buyingDefault ? "source" : "");
+    setStepperMode(requestTypeSelect.value === "source");
   };
   syncRequestType();
   window.addEventListener("pageshow", syncRequestType);
   window.addEventListener("popstate", syncRequestType);
+  requestTypeSelect?.addEventListener("change", () => {
+    setStepperMode(requestTypeSelect.value === "source");
+  });
+
+  form?.querySelector("[data-stepper-next]")?.addEventListener("click", () => showStep(stepIndex + 1));
+  form?.querySelector("[data-stepper-back]")?.addEventListener("click", () => showStep(stepIndex - 1));
+  form?.addEventListener("change", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.name === "sourceLook") {
+      const knownModel = form.querySelector<HTMLElement>("[data-known-model]");
+      if (knownModel) knownModel.hidden = target.value !== "known-model";
+    }
+    renderExamples();
+    renderSummary();
+  });
 
   const watchInput = form?.querySelector<HTMLInputElement>('input[name="desiredWatch"]');
   const watchSelection = watchInput && bindLeadWatchSelection(watchInput, readLeadContext, (context) => {
@@ -536,17 +1048,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       const leadContext = watchSelection?.sync() ?? {};
       const formData = new FormData(form);
+      const stepperInput = stepperActive ? readStepperInput() : null;
+      const answers = stepperInput ? normalizeSourceRequestAnswers(stepperInput) : null;
       const payload = createLeadCapturePayload({
         name: getFormValue(formData, "name"),
         email: getFormValue(formData, "email"),
         phone: getFormValue(formData, "phone"),
         intent: leadContext.intent,
-        brand: leadContext.brand,
+        brand: answers?.brands.length === 1 ? answers.brands[0] : leadContext.brand,
         collection: leadContext.collection,
         reference: leadContext.reference,
-        desiredWatch: getFormValue(formData, "desiredWatch"),
-        budget: getFormValue(formData, "budget"),
-        timeline: getFormValue(formData, "timeline"),
+        desiredWatch: answers
+          ? sourceRequestDesiredWatch(answers, getFormValue(formData, "desiredWatch"))
+          : getFormValue(formData, "desiredWatch"),
+        budget: answers
+          ? sourceRequestBudgetLabel(answers) ?? getFormValue(formData, "budget")
+          : getFormValue(formData, "budget"),
+        timeline: answers
+          ? sourceRequestTimelineLabel(answers) ?? getFormValue(formData, "timeline")
+          : getFormValue(formData, "timeline"),
         message: getFormValue(formData, "message"),
         requestType: getFormValue(formData, "requestType"),
         source: createCampaignLeadSource("begin-your-quest", window.location.search),
@@ -569,7 +1089,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({
+            ...payload,
+            ...(stepperInput ?? {}),
+          }),
         });
         const responseBody = await parseJsonResponse(response);
 

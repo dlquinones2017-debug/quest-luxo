@@ -225,6 +225,10 @@ test("header, footer and guides hub link the sell pages and all nine guides", as
     ["/trade-up-and-buyback", "Trade Up"],
     ["/watch-consignment", "Consignment"],
     ["/watch-broker-atlanta", "Atlanta Watch Broker"],
+    ["/sell-rolex", "Sell a Rolex"],
+    ["/collections/rolex", "Rolex"],
+    ["/collections/patek-philippe", "Patek Philippe"],
+    ["/collections/audemars-piguet", "Audemars Piguet"],
   ]) {
     assert.match(footer, new RegExp(`href="${href}">${label}<`));
   }

@@ -100,20 +100,37 @@ const measurementId = "G-PJPDS9FJVT";
       });
     };
 
+    const syncBannerSpace = () => {
+      if (!document.body?.style) return;
+      const visible = !choice.hidden;
+      document.body.classList?.toggle("ql-consent-open", visible);
+      const height = typeof choice.getBoundingClientRect === "function"
+        ? Math.ceil(choice.getBoundingClientRect().height)
+        : 0;
+      document.body.style.paddingBottom = visible && height > 0 ? `${height + 16}px` : "";
+      if (document.documentElement?.style) {
+        document.documentElement.style.scrollPaddingBottom = visible && height > 0 ? `${height + 16}px` : "";
+      }
+    };
+
     if (read() === "granted") {
       startAnalytics();
     } else if (read() !== "declined") {
       choice.hidden = false;
     }
+    syncBannerSpace();
+    window.addEventListener("resize", syncBannerSpace);
 
     choice.querySelector("[data-ql-analytics-accept]")?.addEventListener("click", () => {
       write("granted");
       choice.hidden = true;
+      syncBannerSpace();
       startAnalytics();
     });
     choice.querySelector("[data-ql-analytics-decline]")?.addEventListener("click", () => {
       write("declined");
       choice.hidden = true;
+      syncBannerSpace();
     });
 
     // An event is dispatched only when the existing lead API reports success.
@@ -184,7 +201,13 @@ const measurementId = "G-PJPDS9FJVT";
   }
   .ql-analytics-choice__actions button:last-child { background: var(--ql-white); color: var(--ql-navy); }
   @media (max-width: 600px) {
-    #ql-analytics-choice { bottom: 8px; right: 8px; padding: 12px 14px; }
+    #ql-analytics-choice {
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      right: 8px;
+      width: min(360px, calc(100vw - 16px));
+      padding: 12px 14px;
+    }
     .ql-analytics-choice__actions { width: 100%; }
+    .ql-analytics-choice__actions button { flex: 1 1 auto; }
   }
 </style>

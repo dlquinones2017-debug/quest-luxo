@@ -34,6 +34,18 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
   <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of QueLux Enterprises LLC, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
   <HowItWorks />
   <ServicesPreview />
+  <section class="home-links" aria-labelledby="home-links-heading">
+    <h2 id="home-links-heading">Start with a specific request</h2>
+    <ul>
+      <li><a href="/sell-rolex">Sell a Rolex</a></li>
+      <li><a href="/watch-sourcing">Private watch sourcing</a></li>
+      <li><a href="/watch-broker-atlanta">Atlanta watch broker</a></li>
+      <li><a href="/guides">Watch guides</a></li>
+      <li><a href="/collections/rolex">Rolex collection</a></li>
+      <li><a href="/collections/patek-philippe">Patek Philippe collection</a></li>
+      <li><a href="/collections/audemars-piguet">Audemars Piguet collection</a></li>
+    </ul>
+  </section>
   <FAQ />
   </main>
 </BaseLayout>
@@ -62,4 +74,33 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
   .gift-guide .gift-inquiry { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
   .gift-guide .gift-updates { margin: 0.65rem 0 0; }
   .gift-guide a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  .home-links {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 1rem;
+    color: var(--ql-navy);
+  }
+
+  .home-links h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+  }
+
+  .home-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
 </style>

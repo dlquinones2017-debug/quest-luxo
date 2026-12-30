@@ -13,9 +13,16 @@ import { runLuxuryGenuineInquiryOnce, type GenuineInquiryDependencies, type Genu
 type StorageConfig = QuestLuxoServerConfig["leadStorage"];
 const MAX_BYTES = 8_000_000;
 const payloadFields = ["name", "email", "phone", "intent", "brand", "collection", "reference", "desiredWatch", "budget", "timeline", "message", "source", "createdAt"] as const;
+const optionalPayloadFields = ["requestType", "structuredRequest"] as const;
 const blocked = (reason: string) => ({ status: "HELD", records: [] as readonly LeadSubmissionRecord[], reason });
+const payloadKeysAllowed = (payload: Record<string, unknown>) => {
+  const keys = Object.keys(payload);
+  return payloadFields.every((field) => field in payload) &&
+    keys.every((key) => (payloadFields as readonly string[]).includes(key) || (optionalPayloadFields as readonly string[]).includes(key));
+};
 const samePayload = (a: unknown, b: unknown) => !!a && !!b && typeof a === "object" && typeof b === "object" &&
-  payloadFields.every(k => (a as Record<string, unknown>)[k] === (b as Record<string, unknown>)[k]);
+  payloadFields.every(k => (a as Record<string, unknown>)[k] === (b as Record<string, unknown>)[k]) &&
+  optionalPayloadFields.every(k => (a as Record<string, unknown>)[k] === (b as Record<string, unknown>)[k]);
 
 /** Server-local canonical-source binding, not Gmail authentication or permission.
  * Uses the actual configured JSONL adapter and verifies raw persisted identity
@@ -49,8 +56,8 @@ export function createExistingLuxuryGenuineSource(storage: StorageConfig = getQu
           if (typeof row.id !== "string" || row.id !== row.id.trim() || typeof row.savedAt !== "string" ||
               !row.payload || typeof row.payload !== "object" || Array.isArray(row.payload)) throw Error();
           createLeadNotificationContext({ id: row.id, savedAt: row.savedAt });
-          if (Object.keys(row.payload).sort().join() !== [...payloadFields].sort().join() ||
-              payloadFields.some(k => { const v = (row.payload as Record<string, unknown>)[k]; return v !== null && (typeof v !== "string" || v.length > 20_000); })) throw Error();
+          if (!payloadKeysAllowed(row.payload as Record<string, unknown>) ||
+              [...payloadFields, ...optionalPayloadFields].some(k => { const v = (row.payload as Record<string, unknown>)[k]; return v !== undefined && v !== null && (typeof v !== "string" || v.length > 20_000); })) throw Error();
           records.push(row);
         }
         if (new Set(records.map(r => r.id)).size !== records.length) throw Error();
