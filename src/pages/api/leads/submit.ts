@@ -5,6 +5,7 @@ import {
   type LeadCapturePayloadInput,
 } from "../../../lib/leads/leadCapture.ts";
 import { processLeadSubmission } from "../../../lib/leads/leadSubmission.ts";
+import { composeSourceLeadInput } from "../../../lib/leads/sourceRequest.ts";
 
 export const prerender = false;
 
@@ -79,7 +80,9 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const payload = createLeadCapturePayload(createPayloadInput(body));
+  const payload = createLeadCapturePayload(
+    composeSourceLeadInput(body, createPayloadInput(body))
+  );
 
   if (!hasRequiredLeadContactFields(payload)) {
     return jsonResponse(

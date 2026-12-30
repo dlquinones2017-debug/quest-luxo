@@ -8,6 +8,8 @@ import * as capture from "../src/lib/leads/leadCapture.ts";
 import * as selection from "../src/lib/leads/leadWatchSelection.ts";
 import * as campaign from "../src/lib/leads/campaignAttribution.ts";
 import * as requestType from "../src/lib/leads/watchRequestType.ts";
+import * as sourceRequest from "../src/lib/leads/sourceRequest.ts";
+import * as exampleSelect from "../src/lib/leads/sourceRequestExampleSelect.ts";
 
 const patek = { intent: "request-this-watch", brand: "Patek Philippe", collection: "Nautilus", reference: "5726/1A" };
 const omega = { ...patek, brand: "Omega", collection: "Speedmaster", reference: "310.32.42.50.01.002" };
@@ -60,6 +62,8 @@ async function formHarness(route, context = patek, restoredWatch = "") {
     "../lib/leads/leadWatchSelection.ts": selection,
     "../lib/leads/campaignAttribution.ts": campaign,
     "../lib/leads/watchRequestType.ts": requestType,
+    "../lib/leads/sourceRequest.ts": sourceRequest,
+    "../lib/leads/sourceRequestExampleSelect.ts": exampleSelect,
   };
   const source = await readFile(new URL(`../src/pages/${route}.astro`, import.meta.url), "utf8");
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
@@ -190,6 +194,10 @@ test("begin-your-quest preselects a known request type and submits it", async ()
   assert.equal(omitted.fields.requestType.value, "");
   await omitted.submit();
   assert.equal(omitted.requests[0].requestType, undefined);
+  const buying = await formHarness("begin-your-quest", { intent: "request-this-watch" });
+  assert.equal(buying.fields.requestType.value, "source");
+  await buying.submit();
+  assert.equal(buying.requests[0].requestType, "source");
   const invalid = await formHarness("begin-your-quest", { type: "broker" });
   assert.equal(invalid.fields.requestType.value, "");
   await invalid.submit();
