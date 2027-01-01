@@ -1,8 +1,7 @@
 /**
  * Public entity facts for Organization JSON-LD.
- * The street address is the line published on the Capital Advisory privacy page
- * and footers: "8735 Dunwoody Place #13735" / "Atlanta, GA 30350 USA".
- * It is structured here for schema.org and is not added to watch-site footers.
+ * The street address is intentionally omitted from structured data.
+ * Visible pages use the service-area sentence instead of a postal address.
  */
 
 export const LEGAL_NAME = "QueLux Enterprises LLC";
@@ -11,7 +10,7 @@ export const ORGANIZATION_ALTERNATE_NAME = "Quest Luxo Luxury Advisory";
 export const PUBLIC_EMAIL = "info@questluxo.com";
 export const PUBLIC_CONTACT_PATH = "/begin-your-quest/";
 
-/** schema.org Organization.description. Street address stays out of this sentence. */
+/** schema.org Organization.description. The postal address stays out of this sentence. */
 export const ORGANIZATION_DESCRIPTION =
   `Quest Luxo (${ORGANIZATION_ALTERNATE_NAME}) is a private luxury watch advisory and brokerage operated by ${LEGAL_NAME}, founded by ${FOUNDER_NAME} in Atlanta, Georgia.`;
 
@@ -19,22 +18,16 @@ export const ORGANIZATION_DESCRIPTION =
 export const PUBLIC_ENTITY_SUMMARY =
   `Quest Luxo (${ORGANIZATION_ALTERNATE_NAME}) is a private luxury watch advisory and brokerage operated by ${LEGAL_NAME}. Founded by ${FOUNDER_NAME} in Atlanta, Georgia, Quest Luxo provides luxury watch advisory, sourcing, and brokerage for private clients and serves clients nationwide.`;
 
-export const PUBLIC_STREET_ADDRESS = "8735 Dunwoody Place #13735";
-export const PUBLIC_ADDRESS_LOCALITY = "Atlanta";
-export const PUBLIC_ADDRESS_REGION = "GA";
-export const PUBLIC_POSTAL_CODE = "30350";
-export const PUBLIC_ADDRESS_COUNTRY = "USA";
-
 /** Visible service-area sentence. About and the site footer share this string. */
 export const SERVICE_AREA_LINE =
-  "Serving clients in Atlanta and across Georgia, with nationwide remote service.";
+  "Based in Georgia, serving clients nationwide, with a few exceptions.";
 
 /**
  * Date of the latest visible content change reflected in every public URL
  * (the shared footer includes the service-area line and the public inquiry email).
  * Not a build timestamp.
  */
-export const SITEMAP_LASTMOD = "2026-12-18";
+export const SITEMAP_LASTMOD = "2027-01-01";
 
 /** Organization profiles only. The founder's personal link belongs in the footer. */
 export const ORGANIZATION_SAME_AS = [
@@ -66,14 +59,6 @@ export function institutionalStructuredData(siteUrl: string | URL) {
     founder: {
       "@type": "Person",
       name: FOUNDER_NAME,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: PUBLIC_STREET_ADDRESS,
-      addressLocality: PUBLIC_ADDRESS_LOCALITY,
-      addressRegion: PUBLIC_ADDRESS_REGION,
-      postalCode: PUBLIC_POSTAL_CODE,
-      addressCountry: PUBLIC_ADDRESS_COUNTRY,
     },
     contactPoint: {
       "@type": "ContactPoint",

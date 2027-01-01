@@ -310,7 +310,7 @@ test("production navigation resolves every collection, reference, brand, and lea
     sitemapResponse.headers.get("content-type") ?? "",
     /application\/xml/
   );
-  assert.match(sitemap, /<lastmod>2026-12-18<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2027-01-01<\/lastmod>/);
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /\/contact</);
 
@@ -333,11 +333,9 @@ test("production navigation resolves every collection, reference, brand, and lea
     "Quest Luxo (Quest Luxo Luxury Advisory) is a private luxury watch advisory and brokerage operated by QueLux Enterprises LLC, founded by Denzel Quinones in Atlanta, Georgia."
   );
   assert.equal(homeOrg.founder.name, "Denzel Quinones");
-  assert.equal(homeOrg.address.streetAddress, "8735 Dunwoody Place #13735");
-  assert.equal(homeOrg.address.addressLocality, "Atlanta");
-  assert.equal(homeOrg.address.addressRegion, "GA");
-  assert.equal(homeOrg.address.postalCode, "30350");
-  assert.equal(homeOrg.address.addressCountry, "USA");
+  assert.equal(homeOrg.address, undefined);
+  assert.equal(JSON.stringify(homeOrg).includes("8735 Dunwoody Place"), false);
+  assert.equal(JSON.stringify(homeOrg).includes("PostalAddress"), false);
   assert.equal(homeOrg.email, "info@questluxo.com");
   assert.equal(homeOrg.contactPoint.url.endsWith("/begin-your-quest/"), true);
   for (const profile of [
@@ -383,7 +381,7 @@ test("production navigation resolves every collection, reference, brand, and lea
   const aboutHtml = await aboutResponse.text();
   const aboutBody = aboutHtml.split("<body")[1] ?? "";
   const homeBody = homeHtml.split("<body")[1] ?? "";
-  assert.match(aboutBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(aboutBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
   assert.match(aboutBody, /Quest Luxo \(Quest Luxo Luxury Advisory\)/);
   assert.match(aboutBody, /QueLux Enterprises LLC/);
   assert.match(aboutBody, /Founded by Denzel Quinones in Atlanta, Georgia/);
@@ -401,7 +399,7 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.match(standardsBody, /mailto:info@questluxo.com/);
   assert.doesNotMatch(standardsBody, /denzel@questluxo\.com/);
   assert.doesNotMatch(standardsBody, /8735 Dunwoody Place/);
-  assert.match(homeBody, /Serving clients in Atlanta and across Georgia, with nationwide remote service\./);
+  assert.match(homeBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
   assert.match(
     homeBody,
     /Quest Luxo Luxury Advisory is the luxury advisory initiative of QueLux Enterprises LLC, founded by Denzel Quinones\. From our base in Atlanta, Georgia, we serve clients nationwide\./
@@ -416,6 +414,11 @@ test("production navigation resolves every collection, reference, brand, and lea
   const creditsHtml = await creditsResponse.text();
   assert.equal(creditsResponse.status, 200);
   assert.match(creditsHtml, /name="robots" content="noindex,follow"/);
+  assert.doesNotMatch(creditsHtml, /drive\.google\.com|Preserved RAW|docs\/|Command Center/i);
+  assert.doesNotMatch(sitemap, /drive\.google\.com|Preserved RAW|docs\/|Command Center/i);
+  const creditIds = [...creditsHtml.matchAll(/<article id="([^"]*)"/g)].map((match) => match[1]);
+  assert.ok(creditIds.length > 20, `expected published credits, found ${creditIds.length}`);
+  for (const id of creditIds) assert.match(id, /^credit-[a-z0-9-]+-\d+$/);
 
   const internalLinks = new Set();
   for (const html of renderedPages.values()) {

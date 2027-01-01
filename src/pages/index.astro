@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import FounderNote from "../components/FounderNote.astro";
 import CollectionsDirectory from "../components/CollectionsDirectory.astro";
 import WhyQuestLuxo from "../components/WhyQuestLuxo.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import ServicesPreview from "../components/ServicesPreview.astro";
 import FAQ from "../components/FAQ.astro";
 import { clientFaqStructuredData } from "../data/clientFaq";
-import { LEGAL_NAME } from "../data/organizationProfile";
 
 const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Astro.url).href);
 ---
@@ -19,7 +19,8 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
 >
   <main id="main-content">
     <Hero />
-  <CollectionsDirectory />
+    <FounderNote />
+    <CollectionsDirectory />
   <section id="watch-gifts" class="gift-guide" aria-labelledby="gift-heading">
     <div>
       <h2 id="gift-heading">Choosing a watch as a gift?</h2>
@@ -30,9 +31,21 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
     </div>
   </section>
   <WhyQuestLuxo />
-  <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of {LEGAL_NAME}, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
+  <p class="founder-line">Quest Luxo Luxury Advisory is the luxury advisory initiative of QueLux Enterprises LLC, founded by Denzel Quinones. From our base in Atlanta, Georgia, we serve clients nationwide.</p>
   <HowItWorks />
   <ServicesPreview />
+  <section class="home-links" aria-labelledby="home-links-heading">
+    <h2 id="home-links-heading">Start with a specific request</h2>
+    <ul>
+      <li><a href="/sell-rolex">Sell a Rolex</a></li>
+      <li><a href="/watch-sourcing">Private watch sourcing</a></li>
+      <li><a href="/watch-broker-atlanta">Atlanta watch broker</a></li>
+      <li><a href="/guides">Watch guides</a></li>
+      <li><a href="/collections/rolex">Rolex collection</a></li>
+      <li><a href="/collections/patek-philippe">Patek Philippe collection</a></li>
+      <li><a href="/collections/audemars-piguet">Audemars Piguet collection</a></li>
+    </ul>
+  </section>
   <FAQ />
   </main>
 </BaseLayout>
@@ -42,14 +55,14 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
     max-width: 48rem;
     margin: 0 auto;
     padding: 2rem 1.5rem;
-    color: #173a5e;
-    font: 1.125rem/1.65 Georgia, serif;
+    color: var(--ql-navy);
+    font: 1.125rem/1.65 var(--ql-font-display);
     text-align: center;
   }
 
   .gift-guide {
-    background: #f8f6f1;
-    color: #173a5e;
+    background: var(--ql-paper);
+    color: var(--ql-navy);
     padding: clamp(2rem, 5vw, 4.5rem) max(1.5rem, calc((100% - 72rem) / 2));
     scroll-margin-top: 6rem;
   }
@@ -61,4 +74,33 @@ const faqStructuredData = clientFaqStructuredData(new URL("/", Astro.site ?? Ast
   .gift-guide .gift-inquiry { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
   .gift-guide .gift-updates { margin: 0.65rem 0 0; }
   .gift-guide a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  .home-links {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 1rem;
+    color: var(--ql-navy);
+  }
+
+  .home-links h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+  }
+
+  .home-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
 </style>

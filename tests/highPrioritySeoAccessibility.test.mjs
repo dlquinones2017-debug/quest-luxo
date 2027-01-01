@@ -80,12 +80,22 @@ test("public colors, focus treatment, and controls meet the launch accessibility
     source("src", "components", "QuestLuxoDirectoryToolbar.astro"),
     source("src", "components", "Footer.astro"),
   ]);
-  assert.match(layout, /prefers-reduced-motion/);
-  assert.match(layout, /outline: 3px solid #8a682b/);
+  assert.match(layout, /brand\.css/);
+  const brand = await source("src", "styles", "brand.css");
+  assert.match(brand, /prefers-reduced-motion/);
+  assert.match(brand, /outline: 3px solid var\(--ql-bronze\)/);
+  assert.match(brand, /--ql-ink: #07111F/);
+  assert.match(brand, /Libre Caslon Display/);
+  assert.match(brand, /DM Sans/);
+  assert.match(layout, /theme-color" content="#07111F"/);
+  assert.doesNotMatch(layout, /fonts\.googleapis|fonts\.gstatic/);
   assert.match(navbar, /min-height: 44px/);
   assert.match(toolbar, /min-height: 50px/);
   assert.ok((toolbar.match(/min-height: 44px/g) ?? []).length >= 2);
   assert.match(footer, /min-height: 44px/);
+  assert.doesNotMatch(toolbar, /outline:\s*none/);
+  assert.doesNotMatch(toolbar, /\.search-input:focus[\s\S]*border-color:\s*var\(--ql-gold\)/);
+  assert.match(toolbar, /\.search-input:focus-visible[\s\S]*outline:\s*3px solid var\(--ql-bronze\)/);
 });
 
 test("the production image contract prevents layout shift and oversized legacy branding", async () => {
@@ -96,8 +106,8 @@ test("the production image contract prevents layout shift and oversized legacy b
     stat(join(root, "public", "images", "quest-luxo-logo.webp")),
   ]);
   assert.ok(logo.size < 10_000, `logo is ${logo.size} bytes`);
-  assert.match(navbar, /width="160"/);
-  assert.match(navbar, /height="160"/);
+  assert.match(navbar, /width="285"/);
+  assert.match(navbar, /height="118"/);
   assert.match(navbar, /fetchpriority="high"/);
   assert.match(card, /width="960"/);
   assert.match(card, /height="960"/);

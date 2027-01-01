@@ -21,8 +21,8 @@ const { eyebrow, title, intro } = Astro.props as Props;
 
 <style>
   .institutional-page {
-    color: #243342;
-    background: #faf9f7;
+    color: var(--ql-ink);
+    background: var(--ql-paper);
     min-height: 70vh;
     padding: 92px 30px 110px;
   }
@@ -35,11 +35,11 @@ const { eyebrow, title, intro } = Astro.props as Props;
 
   header {
     padding-bottom: 36px;
-    border-bottom: 1px solid #ded7ca;
+    border-bottom: 1px solid var(--ql-line);
   }
 
   .eyebrow {
-    color: #8a682b;
+    color: var(--ql-bronze);
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.2em;
@@ -47,14 +47,14 @@ const { eyebrow, title, intro } = Astro.props as Props;
   }
 
   h1 {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: clamp(46px, 7vw, 76px);
     line-height: 1;
     margin: 18px 0 24px;
   }
 
   .intro {
-    color: #43515f;
+    color: var(--ql-slate);
     font-size: 19px;
     line-height: 1.75;
   }
@@ -64,7 +64,7 @@ const { eyebrow, title, intro } = Astro.props as Props;
   }
 
   :global(.institutional-page h2) {
-    color: #173a5e;
+    color: var(--ql-navy);
     font-size: 28px;
     margin: 38px 0 12px;
   }
@@ -75,7 +75,7 @@ const { eyebrow, title, intro } = Astro.props as Props;
   }
 
   :global(.institutional-page a) {
-    color: #173a5e;
+    color: var(--ql-navy);
     text-underline-offset: 3px;
   }
 </style>

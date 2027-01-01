@@ -1,0 +1,25 @@
+---
+import type { InlineNode } from "../lib/watchPages/markdown.ts";
+
+interface Props {
+  nodes: readonly InlineNode[];
+}
+
+const { nodes } = Astro.props;
+---
+
+{
+  nodes.map((node) =>
+    node.type === "text" ? (
+      node.text
+    ) : node.type === "bold" ? (
+      <strong>
+        <Astro.self nodes={node.children} />
+      </strong>
+    ) : (
+      <a href={node.href}>
+        <Astro.self nodes={node.children} />
+      </a>
+    )
+  )
+}

@@ -18,7 +18,7 @@ registerHooks({
 const { collectionRegistry } = await import("../src/data/collectionRegistry.ts");
 const { collectionPath, referencePath } = await import("../src/lib/routes/collectionRoutes.ts");
 const { validateStructuredData } = await import("../src/lib/seo/structuredDataContract.ts");
-const { SERVICE_AREA_LINE, SITEMAP_LASTMOD, PUBLIC_STREET_ADDRESS } = await import("../src/data/organizationProfile.ts");
+const { SERVICE_AREA_LINE, SITEMAP_LASTMOD } = await import("../src/data/organizationProfile.ts");
 
 const referenceMeta = (collection, asset) =>
   asset.questLuxoView ??
@@ -82,10 +82,10 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
   assert.match(about, /PUBLIC_ENTITY_SUMMARY/);
   assert.match(about, /aboutPageStructuredData/);
   assert.match(footer, /SERVICE_AREA_LINE/);
-  assert.match(footer, /PUBLIC_EMAIL/);
+  assert.match(footer, /mailto:info@questluxo\.com/);
   assert.doesNotMatch(footer, /denzel@questluxo\.com/);
-  assert.equal(SERVICE_AREA_LINE, "Serving clients in Atlanta and across Georgia, with nationwide remote service.");
-  assert.doesNotMatch(footer, new RegExp(PUBLIC_STREET_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal(SERVICE_AREA_LINE, "Based in Georgia, serving clients nationwide, with a few exceptions.");
+  assert.doesNotMatch(footer, /8735 Dunwoody Place/);
   assert.match(faqPage, /titleLevel="h1"/);
   assert.match(faqPage, /clientFaqStructuredData/);
   assert.match(faqComponent, /clientFaqItems/);
@@ -95,6 +95,6 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /"\/contact"/);
   assert.match(sitemap, /SITEMAP_LASTMOD/);
-  assert.equal(SITEMAP_LASTMOD, "2026-12-18");
+  assert.equal(SITEMAP_LASTMOD, "2027-01-01");
   assert.match(credits, /noindex,follow/);
 });

@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import { institutionalStructuredData as buildInstitutionalStructuredData } from "../data/organizationProfile";
+import "../styles/brand.css";
 
 interface Props {
   title?: string;
@@ -12,6 +13,8 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   robots?: string;
   socialImagePath?: string;
+  /** Public header, footer, consent banner, and organization schema. */
+  siteChrome?: boolean;
 }
 
 const {
@@ -21,7 +24,10 @@ const {
   canonicalPath,
   structuredData,
   robots = "index,follow",
-  socialImagePath = "/images/quest-luxo-logo.webp",
+  // Default 1200×630 share image from the v1.1 vector logo suite.
+  // The Organization logo stays the real mark in organizationProfile.
+  socialImagePath = "/images/ql-og-social-1200x630-master-dark-on-ink.png",
+  siteChrome = true,
 } = Astro.props as Props;
 
 const siteUrl = Astro.site ?? Astro.url.origin;
@@ -31,7 +37,7 @@ const { organization, website } = buildInstitutionalStructuredData(siteUrl);
 const institutionalStructuredData = [organization, website];
 
 const pageStructuredData = [
-  ...institutionalStructuredData,
+  ...(siteChrome ? institutionalStructuredData : []),
   ...(structuredData
     ? Array.isArray(structuredData)
       ? structuredData
@@ -44,10 +50,16 @@ const pageStructuredData = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07111f" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=quest-luxo-20261013" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=quest-luxo-20261013" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#07111F" />
+    <link rel="preload" href="/fonts/libre-caslon-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico?v=quest-luxo-logo-v1.1-20261230" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=quest-luxo-logo-v1.1-20261230" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=quest-luxo-logo-v1.1-20261230" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=quest-luxo-logo-v1.1-20261230" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=quest-luxo-logo-v1.1-20261230" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png?v=quest-luxo-logo-v1.1-20261230" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png?v=quest-luxo-logo-v1.1-20261230" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -58,7 +70,15 @@ const pageStructuredData = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={resolvedCanonicalUrl} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {socialImagePath === "/images/ql-og-social-1200x630-master-dark-on-ink.png" && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Quest Luxo logo" />
+        <meta name="twitter:image:alt" content="Quest Luxo logo" />
+      </>
+    )}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
@@ -69,96 +89,9 @@ const pageStructuredData = [
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <Navbar />
+    {siteChrome && <Navbar />}
     <slot />
-    <Footer />
-    <AnalyticsConsent />
+    {siteChrome && <Footer />}
+    {siteChrome && <AnalyticsConsent />}
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: light;
-    --ql-ink: #07111f;
-    --ql-navy: #173a5e;
-    --ql-gold: #d4b06a;
-    --ql-paper: #faf9f7;
-    --ql-line: #e8e3d8;
-    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    min-width: 320px;
-    margin: 0;
-    background: var(--ql-paper);
-    color: var(--ql-ink);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 500;
-    text-wrap: balance;
-  }
-
-  img {
-    max-width: 100%;
-  }
-
-  a,
-  button,
-  input,
-  select,
-  textarea {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  :focus-visible {
-    outline: 3px solid #8a682b;
-    outline-offset: 4px;
-  }
-
-  .skip-link {
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    z-index: 1000;
-    transform: translateY(-160%);
-    background: #ffffff;
-    color: var(--ql-ink);
-    padding: 12px 16px;
-    text-decoration: none;
-  }
-
-  .skip-link:focus {
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-</style>

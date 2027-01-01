@@ -2,31 +2,42 @@
 import { buildBeginYourQuestUrl } from "../lib/leads/leadIntakeContext";
 
 const privateSourcingHref = buildBeginYourQuestUrl({ intent: "request" });
-const brokerContactHref = buildBeginYourQuestUrl({ intent: "broker" });
+const beginQuestHref = buildBeginYourQuestUrl({ intent: "request" });
 ---
 
 <header class="navbar">
   <div class="brand-and-divisions">
-    <a href="/" class="brand-logo">
-      <img src="/images/quest-luxo-logo.webp" alt="Quest Luxo" class="logo" width="160" height="160" fetchpriority="high" decoding="async" />
+    <a href="/" class="brand-lockup">
+      <picture>
+        <source media="(max-width: 480px)" srcset="/images/ql-lockup-master-horizontal-on-light.svg" />
+        <img
+          src="/images/ql-lockup-luxury-horizontal-on-light.svg"
+          alt="Quest Luxo Luxury Advisory"
+          class="logo"
+          width="285"
+          height="118"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
     </a>
     <details class="division-menu">
       <summary>Our divisions</summary>
       <ul>
-        <li><a href="/begin-your-quest/"><strong>Luxury Advisory</strong><span>Source a watch or discuss a sale or trade.</span></a></li>
-        <li><a href="https://capital.questluxo.com/#contact"><strong>Capital Advisory</strong><span>Discuss business financing or invoice factoring.</span></a></li>
-        <li><a href="https://realty.questluxo.com/#property-form"><strong>Property Acquisitions</strong><span>Tell us about a property or land you want to sell.</span></a></li>
+        <li><a href="/"><strong>Quest Luxo Luxury Advisory</strong><span>Source a watch or discuss a sale or trade.</span></a></li>
+        <li><a href="https://capital.questluxo.com/"><strong>Quest Luxo Capital Advisory</strong><span>Discuss business financing or invoice factoring.</span></a></li>
+        <li><a href="https://realty.questluxo.com/"><strong>Quest Luxo Property Acquisitions</strong><span>Tell us about a property or land you want to sell.</span></a></li>
       </ul>
     </details>
   </div>
 
   <nav aria-label="Primary navigation">
     <a href="/collections">Collections</a>
-    <a href="/intelligence">Watch Intelligence</a>
     <a href={privateSourcingHref}>Private Sourcing</a>
-    <a href="/transaction-standards">Transaction Standards</a>
+    <a href="/sell-your-watch">Sell</a>
+    <a href="/guides">Guides</a>
     <a href="/faq">FAQ</a>
-    <a href={brokerContactHref}>Contact</a>
+    <a href={beginQuestHref} class="header-cta">Begin your quest</a>
   </nav>
 </header>
 
@@ -35,66 +46,103 @@ const brokerContactHref = buildBeginYourQuestUrl({ intent: "broker" });
     position: sticky;
     top: 0;
     z-index: 100;
-    min-height: 88px;
-    padding: 14px clamp(22px, 5vw, 68px);
+    min-height: 72px;
+    padding: 12px clamp(20px, 4vw, 32px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 255, 255, 0.94);
-    border-bottom: 1px solid #e8e3d8;
+    gap: 24px;
+    background: color-mix(in srgb, var(--ql-paper) 94%, transparent);
+    border-bottom: 1px solid var(--ql-line);
     backdrop-filter: blur(14px);
   }
 
   .brand-and-divisions {
     display: flex;
-    gap: 12px;
+    gap: 16px;
     align-items: center;
+    min-width: 0;
   }
 
-  .division-menu { position: relative; color: #173a5e; }
-  .division-menu summary { padding: 12px 4px; cursor: pointer; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .logo {
+    display: block;
+    width: 285px;
+    height: auto;
+    max-width: none;
+  }
+
+  .division-menu {
+    position: relative;
+    color: var(--ql-navy);
+  }
+
+  .division-menu summary {
+    padding: 12px 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    list-style: none;
+  }
+
+  .division-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
   .division-menu ul {
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 1;
-    width: min(18rem, calc(100vw - 36px));
+    width: min(20rem, calc(100vw - 36px));
     box-sizing: border-box;
     padding: 6px;
     margin: 0;
     list-style: none;
-    background: #fff;
-    border: 1px solid #d7dce2;
-    box-shadow: 0 8px 22px rgba(7, 17, 31, 0.14);
-  }
-  .division-menu li + li { border-top: 1px solid #e8e3d8; }
-  .division-menu a { display: grid; gap: 3px; padding: 10px 12px; color: inherit; text-decoration: none; }
-  .division-menu a:hover { background: #f8f6f1; }
-  .division-menu span { color: #495766; font-size: 0.875rem; line-height: 1.4; }
-  .division-menu :is(summary, a):focus-visible { outline: 2px solid #173a5e; outline-offset: 2px; }
-
-  .brand-logo {
-    display: flex;
-    align-items: center;
+    background: var(--ql-white);
+    border: 1px solid var(--ql-line);
   }
 
-  .logo {
-    height: 58px;
-    width: auto;
-    display: block;
+  .division-menu li + li {
+    border-top: 1px solid var(--ql-line);
   }
 
-  .brand {
-    font-family: Georgia, serif;
-    font-size: 28px;
-    color: #173a5e;
-    font-weight: 700;
+  .division-menu a {
+    display: grid;
+    gap: 3px;
+    padding: 10px 12px;
+    color: inherit;
     text-decoration: none;
+  }
+
+  .division-menu a:hover {
+    background: var(--ql-paper);
+  }
+
+  .division-menu span {
+    color: var(--ql-slate);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .division-menu :is(summary, a):focus-visible {
+    outline: 2px solid var(--ql-navy);
+    outline-offset: 2px;
   }
 
   nav {
     display: flex;
-    gap: 28px;
+    gap: 22px;
+    align-items: center;
   }
 
   nav a {
@@ -102,47 +150,72 @@ const brokerContactHref = buildBeginYourQuestUrl({ intent: "broker" });
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    color: #173a5e;
+    color: var(--ql-navy);
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: 0.1em;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   nav a:hover,
   nav a:focus-visible {
-    color: #76540f;
+    color: var(--ql-bronze);
   }
 
-  @media (max-width: 1040px) {
+  .header-cta {
+    padding: 0 18px;
+    background: var(--ql-navy);
+    color: var(--ql-paper) !important;
+    border-radius: var(--ql-radius);
+  }
+
+  .header-cta:hover,
+  .header-cta:focus-visible {
+    background: var(--ql-ink);
+    color: var(--ql-paper) !important;
+  }
+
+  @media (max-width: 1100px) {
     .navbar {
       position: relative;
       min-height: auto;
-      padding: 14px 18px 12px;
+      padding: 14px 20px 12px;
       align-items: flex-start;
       gap: 12px;
       flex-direction: column;
     }
 
-    .brand-and-divisions { width: 100%; justify-content: space-between; }
-    .division-menu ul { left: auto; right: 0; }
+    .brand-and-divisions {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .division-menu ul {
+      left: auto;
+      right: 0;
+    }
 
     nav {
       width: 100%;
-      overflow-x: auto;
+      flex-wrap: wrap;
       justify-content: flex-start;
-      gap: 22px;
+      gap: 10px 16px;
       padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    nav::-webkit-scrollbar {
-      display: none;
     }
 
     nav a {
       flex: 0 0 auto;
+    }
+
+    .header-cta {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo {
+      width: 186px;
     }
   }
 </style>

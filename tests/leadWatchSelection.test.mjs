@@ -7,6 +7,9 @@ import * as intake from "../src/lib/leads/leadIntakeContext.ts";
 import * as capture from "../src/lib/leads/leadCapture.ts";
 import * as selection from "../src/lib/leads/leadWatchSelection.ts";
 import * as campaign from "../src/lib/leads/campaignAttribution.ts";
+import * as requestType from "../src/lib/leads/watchRequestType.ts";
+import * as sourceRequest from "../src/lib/leads/sourceRequest.ts";
+import * as exampleSelect from "../src/lib/leads/sourceRequestExampleSelect.ts";
 
 const patek = { intent: "request-this-watch", brand: "Patek Philippe", collection: "Nautilus", reference: "5726/1A" };
 const omega = { ...patek, brand: "Omega", collection: "Speedmaster", reference: "310.32.42.50.01.002" };
@@ -37,7 +40,7 @@ async function formHarness(route, context = patek, restoredWatch = "") {
     if (!elements.has(selector)) elements.set(selector, new Element());
     return elements.get(selector);
   };
-  const fields = Object.fromEntries(["name", "email", "phone", "desiredWatch", "budget", "timeline", "message", "website", "formStartedAt"].map(key => [key, new Element()]));
+  const fields = Object.fromEntries(["name", "email", "phone", "desiredWatch", "budget", "timeline", "message", "requestType", "website", "formStartedAt"].map(key => [key, new Element()]));
   Object.entries({ name: "Offline fixture", email: "fixture@example.invalid", phone: "fixture-phone", budget: "$20k–50k", timeline: "Within 30 days", message: "Keep these details.", desiredWatch: restoredWatch }).forEach(([key, value]) => { fields[key].value = value; });
   const form = new Element();
   form.querySelector = selector => fields[selector.match(/name="(\w+)"/)?.[1]] ?? null;
@@ -58,6 +61,9 @@ async function formHarness(route, context = patek, restoredWatch = "") {
     "../lib/leads/leadCapture.ts": capture,
     "../lib/leads/leadWatchSelection.ts": selection,
     "../lib/leads/campaignAttribution.ts": campaign,
+    "../lib/leads/watchRequestType.ts": requestType,
+    "../lib/leads/sourceRequest.ts": sourceRequest,
+    "../lib/leads/sourceRequestExampleSelect.ts": exampleSelect,
   };
   const source = await readFile(new URL(`../src/pages/${route}.astro`, import.meta.url), "utf8");
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
@@ -174,6 +180,33 @@ for (const route of ["begin-your-quest"]) {
     assertNoCatalogIdentity(h.requests[0]);
   });
 }
+
+test("begin-your-quest preselects a known request type and submits it", async () => {
+  for (const type of ["source", "sell", "trade", "consign", "SOURCE"]) {
+    const h = await formHarness("begin-your-quest", { type });
+    const expected = type.toLowerCase();
+    assert.equal(h.fields.requestType.value, expected);
+    await h.submit();
+    assert.equal(h.requests[0].requestType, expected);
+    assert.equal(h.requests[0].intent, null);
+  }
+  const omitted = await formHarness("begin-your-quest", {});
+  assert.equal(omitted.fields.requestType.value, "");
+  await omitted.submit();
+  assert.equal(omitted.requests[0].requestType, undefined);
+  const buying = await formHarness("begin-your-quest", { intent: "request-this-watch" });
+  assert.equal(buying.fields.requestType.value, "source");
+  await buying.submit();
+  assert.equal(buying.requests[0].requestType, "source");
+  const invalid = await formHarness("begin-your-quest", { type: "broker" });
+  assert.equal(invalid.fields.requestType.value, "");
+  await invalid.submit();
+  assert.equal(invalid.requests[0].requestType, undefined);
+  const changed = await formHarness("begin-your-quest", { type: "sell" });
+  changed.window.location.search = "?type=consign";
+  await changed.window.fire("popstate");
+  assert.equal(changed.fields.requestType.value, "consign");
+});
 
 test("description formatting does not discard an unchanged selection or mutate source context", () => {
   const result = selection.reconcileLeadWatchContext(patek, " PATEK   PHILIPPE Nautilus Ref. 5726/1A ");

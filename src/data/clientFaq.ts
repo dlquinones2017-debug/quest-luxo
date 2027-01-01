@@ -1,4 +1,4 @@
-import { PUBLIC_ENTITY_SUMMARY } from "./organizationProfile";
+import { PUBLIC_ENTITY_SUMMARY } from "./organizationProfile.ts";
 
 /** Visible client FAQ. The home page, /faq, and FAQPage JSON-LD all read this list. */
 
