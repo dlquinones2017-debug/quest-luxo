@@ -26,7 +26,7 @@ export const SERVICE_AREA_LINE =
  * Date of the latest visible content change reflected in every public URL
  * (the service-area line is in the shared footer). Not a build timestamp.
  */
-export const SITEMAP_LASTMOD = "2026-12-30";
+export const SITEMAP_LASTMOD = "2027-01-02";
 
 /** Organization profiles only. The founder's personal link belongs in the footer. */
 export const ORGANIZATION_SAME_AS = [

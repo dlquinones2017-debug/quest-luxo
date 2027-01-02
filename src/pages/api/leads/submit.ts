@@ -6,6 +6,10 @@ import {
 } from "../../../lib/leads/leadCapture.ts";
 import { processLeadSubmission } from "../../../lib/leads/leadSubmission.ts";
 import { composeSourceLeadInput } from "../../../lib/leads/sourceRequest.ts";
+import {
+  createSmsConsentRecord,
+  isSmsUpdatesSource,
+} from "../../../lib/leads/smsConsent.ts";
 
 export const prerender = false;
 
@@ -80,15 +84,21 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const payload = createLeadCapturePayload(
+  const composed = createLeadCapturePayload(
     composeSourceLeadInput(body, createPayloadInput(body))
   );
+  const payload = Object.freeze({
+    ...composed,
+    ...createSmsConsentRecord(body, composed.phone),
+  });
 
   if (!hasRequiredLeadContactFields(payload)) {
     return jsonResponse(
       {
         success: false,
-        error: "Full name and a valid email are required.",
+        error: isSmsUpdatesSource(payload.source)
+          ? "First name and a mobile phone number are required."
+          : "Full name and a valid email are required.",
       },
       400
     );

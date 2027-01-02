@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SmsConsentCheckbox from "../components/SmsConsentCheckbox.astro";
 import { brands } from "../data/brands";
 import { sourceRequestExampleIndex } from "../lib/leads/sourceRequestExamples";
 import {
@@ -247,6 +248,8 @@ const lookCards = [
             />
           </label>
 
+          <SmsConsentCheckbox id="quest-sms-consent" />
+
           <label data-simple-only>
             Desired Watch
             <input
@@ -421,6 +424,7 @@ const lookCards = [
   input,
   select,
   textarea {
+    box-sizing: border-box;
     width: 100%;
     border: 1px solid var(--ql-line);
     background: var(--ql-white);
@@ -753,6 +757,7 @@ const lookCards = [
     sourceRequestTimelineLabel,
   } from "../lib/leads/sourceRequest.ts";
   import { selectSourceRequestExamples } from "../lib/leads/sourceRequestExampleSelect.ts";
+  import { createSmsConsentSubmission } from "../lib/leads/smsConsent.ts";
 
   const contextPanel = document.querySelector<HTMLElement>(
     "[data-brokerage-context]"
@@ -1084,6 +1089,14 @@ const lookCards = [
       setSubmitting(true);
 
       try {
+        const smsConsentInput = form.querySelector<HTMLInputElement>(
+          'input[name="smsConsent"]'
+        );
+        const smsConsent = createSmsConsentSubmission({
+          phone: payload.phone,
+          checked: Boolean(smsConsentInput?.checked),
+          pageUrl: window.location.href,
+        });
         const response = await fetch("/api/leads/submit", {
           method: "POST",
           headers: {
@@ -1092,6 +1105,7 @@ const lookCards = [
           body: JSON.stringify({
             ...payload,
             ...(stepperInput ?? {}),
+            ...smsConsent,
           }),
         });
         const responseBody = await parseJsonResponse(response);

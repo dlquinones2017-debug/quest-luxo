@@ -132,6 +132,14 @@ export function createLeadNotificationText(
     ...(structuredRequestNotice(payload)
       ? [`Structured Request: ${structuredRequestNotice(payload)}`]
       : []),
+    ...(typeof payload.sms_consent === "boolean"
+      ? [
+          `SMS consent: ${payload.sms_consent ? "true" : "false"}`,
+          `Consent text: ${payload.consent_text ?? "Not provided"}`,
+          `Consent timestamp: ${payload.consent_timestamp ?? "Not provided"}`,
+          `Page URL: ${payload.page_url ?? "Not provided"}`,
+        ]
+      : []),
     "", luxurySignatureText,
   ].join("\n");
 }
@@ -143,7 +151,15 @@ export function createLeadNotificationHtml(
   const subject = escapeHtml(createLeadNotificationSubject(payload));
   const notice = requestTypeNotice(payload);
   const structured = structuredRequestNotice(payload);
-  const rows = [...getLeadNotificationContextFields(context), ...leadNotificationFields.map(([label, key]) => [label, getFieldValue(payload, key)] as const), ...(notice ? [["Request Type", notice.slice("Request Type: ".length)]] as const : []), ...(structured ? [["Structured Request", structured]] as const : [])]
+  const smsConsentRows = typeof payload.sms_consent === "boolean"
+    ? [
+        ["SMS consent", payload.sms_consent ? "true" : "false"],
+        ["Consent text", payload.consent_text ?? FALLBACK_VALUE],
+        ["Consent timestamp", payload.consent_timestamp ?? FALLBACK_VALUE],
+        ["Page URL", payload.page_url ?? FALLBACK_VALUE],
+      ] as const
+    : [];
+  const rows = [...getLeadNotificationContextFields(context), ...leadNotificationFields.map(([label, key]) => [label, getFieldValue(payload, key)] as const), ...(notice ? [["Request Type", notice.slice("Request Type: ".length)]] as const : []), ...(structured ? [["Structured Request", structured]] as const : []), ...smsConsentRows]
     .map(([label, value]) => {
       const safeLabel = escapeHtml(label);
       const safeValue = escapeHtmlWithLineBreaks(value);
