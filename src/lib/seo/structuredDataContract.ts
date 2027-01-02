@@ -2,8 +2,11 @@ import { clientFaqItems, clientFaqStructuredData } from "../../data/clientFaq";
 import {
   FOUNDER_NAME,
   LEGAL_NAME,
+  ORGANIZATION_ALTERNATE_NAME,
+  ORGANIZATION_DESCRIPTION,
   ORGANIZATION_SAME_AS,
   PUBLIC_EMAIL,
+  aboutPageStructuredData,
   institutionalStructuredData,
 } from "../../data/organizationProfile";
 
@@ -30,6 +33,7 @@ export function validateStructuredData(siteUrl = "https://questluxo.com"): Struc
   const faq = clientFaqStructuredData(new URL("/faq", siteUrl).href);
   const homeFaq = clientFaqStructuredData(new URL("/", siteUrl).href);
   const { organization, website } = institutionalStructuredData(siteUrl);
+  const aboutPage = aboutPageStructuredData(siteUrl);
 
   record(
     "faq-type",
@@ -65,10 +69,12 @@ export function validateStructuredData(siteUrl = "https://questluxo.com"): Struc
     organization["@context"] === "https://schema.org" &&
       organization["@type"] === "Organization" &&
       organization.legalName === LEGAL_NAME &&
+      organization.alternateName === ORGANIZATION_ALTERNATE_NAME &&
+      organization.description === ORGANIZATION_DESCRIPTION &&
       organization.founder["@type"] === "Person" &&
       organization.founder.name === FOUNDER_NAME &&
       organization.name === "Quest Luxo",
-    `legalName ${organization.legalName}; founder ${organization.founder.name}`,
+    `legalName ${organization.legalName}; alternateName ${organization.alternateName}; founder ${organization.founder.name}`,
   );
   record(
     "organization-address",
@@ -96,6 +102,19 @@ export function validateStructuredData(siteUrl = "https://questluxo.com"): Struc
       ORGANIZATION_SAME_AS.every((url) => organization.sameAs.includes(url)) &&
       organization.sameAs.every(absoluteUrl),
     organization.sameAs.join(", "),
+  );
+  record(
+    "about-page",
+    aboutPage["@context"] === "https://schema.org" &&
+      aboutPage["@type"] === "AboutPage" &&
+      aboutPage.name === "About Quest Luxo" &&
+      absoluteUrl(aboutPage.url) &&
+      aboutPage.url.endsWith("/about") &&
+      aboutPage["@id"] === `${aboutPage.url}#about` &&
+      aboutPage.mainEntity["@id"] === organization["@id"] &&
+      aboutPage.about["@id"] === organization["@id"] &&
+      absoluteUrl(organization["@id"]),
+    `AboutPage ${aboutPage.url} references ${aboutPage.mainEntity["@id"]}`,
   );
   record(
     "website-publisher",

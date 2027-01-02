@@ -2,13 +2,19 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FounderNote from "../components/FounderNote.astro";
 import InstitutionalPage from "../components/InstitutionalPage.astro";
-import { SERVICE_AREA_LINE } from "../data/organizationProfile";
+import {
+  SERVICE_AREA_LINE,
+  aboutPageStructuredData,
+} from "../data/organizationProfile";
+
+const aboutStructuredData = aboutPageStructuredData(Astro.site ?? Astro.url);
 ---
 
 <BaseLayout
   title="About Quest Luxo | Private Timepiece Advisory"
   description="Quest Luxo is a private timepiece advisory operated by QueLux Enterprises LLC. Denzel Quinones is the founder."
   canonicalPath="/about"
+  structuredData={aboutStructuredData}
 >
   <InstitutionalPage
     eyebrow="Company"
