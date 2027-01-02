@@ -79,6 +79,7 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
   ]);
 
   assert.match(about, /SERVICE_AREA_LINE/);
+  assert.match(about, /aboutPageStructuredData/);
   assert.match(footer, /SERVICE_AREA_LINE/);
   assert.equal(SERVICE_AREA_LINE, "Based in Georgia, serving clients nationwide, with a few exceptions.");
   assert.doesNotMatch(footer, /8735 Dunwoody Place/);

@@ -327,13 +327,27 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].name));
   assert.ok(homeHtml.includes(homeFaq.mainEntity[0].acceptedAnswer.text));
   assert.equal(homeOrg.legalName, "QueLux Enterprises LLC");
+  assert.equal(homeOrg.alternateName, "Quest Luxo Luxury Advisory");
+  assert.equal(
+    homeOrg.description,
+    "Quest Luxo (Quest Luxo Luxury Advisory) is a private luxury watch advisory and brokerage operated by QueLux Enterprises LLC, founded by Denzel Quinones in Atlanta, Georgia."
+  );
   assert.equal(homeOrg.founder.name, "Denzel Quinones");
   assert.equal(homeOrg.address, undefined);
   assert.equal(JSON.stringify(homeOrg).includes("8735 Dunwoody Place"), false);
   assert.equal(JSON.stringify(homeOrg).includes("PostalAddress"), false);
   assert.equal(homeOrg.email, "info@questluxo.com");
   assert.equal(homeOrg.contactPoint.url.endsWith("/begin-your-quest/"), true);
-  assert.ok(homeOrg.sameAs.includes("https://x.com/QuestLuxo"));
+  for (const profile of [
+    "https://www.facebook.com/questluxoluxury/",
+    "https://www.instagram.com/quest_luxo/",
+    "https://www.linkedin.com/showcase/quest-luxo-luxury-advisory/",
+    "https://x.com/QuestLuxo",
+    "https://www.threads.com/@quest_luxo",
+    "https://www.linkedin.com/company/quest-luxo-enterprises/",
+  ]) {
+    assert.ok(homeOrg.sameAs.includes(profile), profile);
+  }
   assert.equal(homeOrg.telephone, undefined);
 
   const faqResponse = await fetch(`${origin}/faq`);
@@ -342,12 +356,24 @@ test("production navigation resolves every collection, reference, brand, and lea
   assert.match(faqHtml, /<h1\b[^>]*\bid="faq-title"[^>]*>Frequently Asked Questions<\/h1>/);
   const faqSchema = jsonLd(faqHtml).find((schema) => schema["@type"] === "FAQPage");
   assert.deepEqual(faqSchema.mainEntity, homeFaq.mainEntity);
+  const entityQuestion = faqSchema.mainEntity.find((entry) => entry.name === "What is Quest Luxo?");
+  assert.ok(entityQuestion);
+  assert.match(faqHtml, /What is Quest Luxo\?/);
+  assert.ok(faqHtml.includes(entityQuestion.acceptedAnswer.text));
+  assert.match(entityQuestion.acceptedAnswer.text, /QueLux Enterprises LLC/);
+  assert.match(entityQuestion.acceptedAnswer.text, /Denzel Quinones/);
+  assert.match(entityQuestion.acceptedAnswer.text, /Atlanta, Georgia/);
+  assert.match(entityQuestion.acceptedAnswer.text, /nationwide/);
 
   const aboutResponse = await fetch(`${origin}/about`);
   const aboutHtml = await aboutResponse.text();
   const aboutBody = aboutHtml.split("<body")[1] ?? "";
   const homeBody = homeHtml.split("<body")[1] ?? "";
   assert.match(aboutBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
+  const aboutPage = jsonLd(aboutHtml).find((schema) => schema["@type"] === "AboutPage");
+  assert.equal(aboutPage.mainEntity["@id"], homeOrg["@id"]);
+  assert.equal(aboutPage.about["@id"], homeOrg["@id"]);
+  assert.ok(aboutPage.url.endsWith("/about"));
   assert.match(homeBody, /Based in Georgia, serving clients nationwide, with a few exceptions\./);
   assert.doesNotMatch(aboutBody, /8735 Dunwoody Place/);
   assert.doesNotMatch(homeBody, /8735 Dunwoody Place/);
