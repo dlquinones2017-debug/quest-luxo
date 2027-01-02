@@ -7,6 +7,7 @@ import {
   normalizeWatchRequestType,
   type WatchRequestType,
 } from "./watchRequestType.ts";
+import { isSmsUpdatesSource } from "./smsConsent.ts";
 
 export interface LeadCapturePayload {
   readonly name: string | null;
@@ -26,6 +27,11 @@ export interface LeadCapturePayload {
   readonly structuredRequest?: string;
   readonly source: string;
   readonly createdAt: string;
+  /** Present when the website recorded an SMS consent decision. */
+  readonly sms_consent?: boolean;
+  readonly consent_text?: string;
+  readonly consent_timestamp?: string;
+  readonly page_url?: string | null;
 }
 
 export interface LeadCapturePayloadInput {
@@ -87,6 +93,10 @@ export function hasRequiredLeadContactFields(
   input: LeadCapturePayloadInput | LeadCapturePayload
 ): boolean {
   const payload = createLeadCapturePayload(input);
+
+  if (isSmsUpdatesSource(payload.source)) {
+    return Boolean(payload.name && payload.phone);
+  }
 
   return Boolean(
     payload.name &&

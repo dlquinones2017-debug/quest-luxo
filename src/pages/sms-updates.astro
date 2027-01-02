@@ -1,0 +1,347 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SmsConsentCheckbox from "../components/SmsConsentCheckbox.astro";
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title="Get text updates from Quest Luxo"
+  description="Opt in to receive text messages from Quest Luxo about your inquiry, appointments and account updates. Signing up is optional."
+  canonicalPath="/sms-updates/"
+  robots="index,follow"
+>
+  <main id="main-content" class="sms-page">
+    <section class="hero">
+      <p class="eyebrow">Text updates</p>
+      <h1>Get text updates from Quest Luxo</h1>
+      <p>
+        Opt in to receive text messages from Quest Luxo about your inquiry, appointments and account updates. Signing up is optional.
+      </p>
+    </section>
+
+    <section class="form-panel">
+      <form class="sms-form" data-sms-updates-form novalidate>
+        <label>
+          First name
+          <input
+            type="text"
+            name="name"
+            autocomplete="given-name"
+            required
+          />
+        </label>
+
+        <label>
+          Mobile phone number
+          <input
+            type="tel"
+            name="phone"
+            autocomplete="tel"
+            required
+          />
+        </label>
+
+        <SmsConsentCheckbox id="sms-updates-consent" />
+
+        <p id="sms-form-error" class="form-message form-message--error" data-sms-error role="alert" aria-atomic="true" tabindex="-1" hidden></p>
+        <p class="form-message form-message--success" data-sms-success role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
+
+        <button type="submit" data-sms-submit>Sign up for texts</button>
+        <p class="operator-note">
+          Quest Luxo is operated by QueLux Enterprises LLC, Atlanta, Georgia. Questions: info@questluxo.com.
+        </p>
+      </form>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .sms-page {
+    background: var(--ql-ink);
+    color: var(--ql-white);
+    min-height: 100vh;
+  }
+
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 110px 24px 48px;
+  }
+
+  .eyebrow {
+    color: var(--ql-gold);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 8vw, 84px);
+    line-height: 0.95;
+    margin: 0 0 28px;
+  }
+
+  .hero p {
+    max-width: 760px;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 20px;
+    line-height: 1.7;
+  }
+
+  .form-panel {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  .sms-form {
+    background: var(--ql-paper);
+    color: var(--ql-navy);
+    border: 1px solid var(--ql-line);
+    padding: 36px;
+    display: grid;
+    gap: 22px;
+    box-sizing: border-box;
+  }
+
+  .sms-form *,
+  .sms-form *::before,
+  .sms-form *::after {
+    box-sizing: border-box;
+  }
+
+  label {
+    display: grid;
+    gap: 8px;
+    font-weight: 800;
+  }
+
+  input[type="text"],
+  input[type="tel"] {
+    width: 100%;
+    border: 1px solid var(--ql-line);
+    background: var(--ql-white);
+    color: var(--ql-navy);
+    padding: 14px;
+    font: inherit;
+  }
+
+  input[type="text"]:focus,
+  input[type="tel"]:focus {
+    border-color: var(--ql-gold);
+    outline: 3px solid var(--ql-navy);
+    outline-offset: 2px;
+  }
+
+  input[aria-invalid="true"] {
+    border-color: #7b2417;
+  }
+
+  .form-message {
+    border: 1px solid;
+    line-height: 1.55;
+    margin: 0;
+    padding: 14px 16px;
+  }
+
+  .form-message[hidden] {
+    display: none;
+  }
+
+  .form-message--error {
+    background: #fff3f0;
+    border-color: #d9a092;
+    color: #7b2417;
+  }
+
+  .form-message--success {
+    background: #f3f8ef;
+    border-color: #a7c58d;
+    color: #31501e;
+  }
+
+  button {
+    background: var(--ql-gold);
+    color: var(--ql-ink);
+    border: 0;
+    padding: 16px 22px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--ql-gold-hover);
+  }
+
+  button:focus-visible,
+  .form-message:focus-visible {
+    outline: 3px solid var(--ql-navy);
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+  }
+
+  .operator-note {
+    margin: 0;
+    color: var(--ql-slate);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      padding-top: 76px;
+    }
+
+    .sms-form {
+      padding: 26px;
+    }
+  }
+</style>
+
+<script>
+  import {
+    createLeadCapturePayload,
+    hasRequiredLeadContactFields,
+  } from "../lib/leads/leadCapture.ts";
+  import { createSmsConsentSubmission, SMS_UPDATES_SOURCE } from "../lib/leads/smsConsent.ts";
+
+  const form = document.querySelector<HTMLFormElement>("[data-sms-updates-form]");
+  const errorTarget = document.querySelector<HTMLElement>("[data-sms-error]");
+  const successTarget = document.querySelector<HTMLElement>("[data-sms-success]");
+  const submitButton = document.querySelector<HTMLButtonElement>("[data-sms-submit]");
+  const defaultSubmitText = submitButton?.textContent || "Sign up for texts";
+  const nameInput = form?.querySelector<HTMLInputElement>('input[name="name"]');
+  const phoneInput = form?.querySelector<HTMLInputElement>('input[name="phone"]');
+  let submitting = false;
+
+  const getFormValue = (formData: FormData, fieldName: string): string => {
+    const value = formData.get(fieldName);
+    return typeof value === "string" ? value : "";
+  };
+
+  const setSubmitting = (isSubmitting: boolean): void => {
+    submitting = isSubmitting;
+    form?.setAttribute("aria-busy", String(isSubmitting));
+    if (!submitButton) return;
+    submitButton.disabled = isSubmitting;
+    submitButton.textContent = isSubmitting ? "Submitting..." : defaultSubmitText;
+  };
+
+  const showError = (message: string, invalidField?: HTMLInputElement): void => {
+    if (successTarget) successTarget.hidden = true;
+    if (!errorTarget) return;
+    errorTarget.textContent = message;
+    errorTarget.hidden = false;
+    if (invalidField) {
+      invalidField.setAttribute("aria-invalid", "true");
+      invalidField.setAttribute("aria-describedby", errorTarget.id);
+      invalidField.focus();
+    } else {
+      errorTarget.focus();
+    }
+  };
+
+  const showSuccess = (message: string): void => {
+    if (errorTarget) errorTarget.hidden = true;
+    if (!successTarget) return;
+    successTarget.textContent = message;
+    successTarget.hidden = false;
+    successTarget.focus();
+  };
+
+  if (form) {
+    for (const input of [nameInput, phoneInput]) {
+      input?.addEventListener("input", () => {
+        if (input.getAttribute("aria-invalid") !== "true") return;
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+        if (errorTarget) errorTarget.hidden = true;
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitting) return;
+      if (errorTarget) errorTarget.hidden = true;
+      if (successTarget) successTarget.hidden = true;
+      for (const input of [nameInput, phoneInput]) {
+        input?.removeAttribute("aria-invalid");
+        input?.removeAttribute("aria-describedby");
+      }
+
+      const formData = new FormData(form);
+      const smsConsentInput = form.querySelector<HTMLInputElement>('input[name="smsConsent"]');
+      const payload = createLeadCapturePayload({
+        name: getFormValue(formData, "name"),
+        phone: getFormValue(formData, "phone"),
+        source: SMS_UPDATES_SOURCE,
+      });
+
+      if (!hasRequiredLeadContactFields(payload)) {
+        showError(
+          !payload.name ? "Please enter your first name." : "Please enter your mobile phone number.",
+          (!payload.name ? nameInput : phoneInput) ?? undefined
+        );
+        return;
+      }
+
+      const smsConsent = createSmsConsentSubmission({
+        phone: payload.phone,
+        checked: Boolean(smsConsentInput?.checked),
+        pageUrl: window.location.href,
+      });
+
+      setSubmitting(true);
+
+      try {
+        const response = await fetch("/api/leads/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...payload,
+            ...smsConsent,
+          }),
+        });
+        const responseBody = await response.json().catch(() => ({}));
+        const succeeded =
+          response.ok &&
+          typeof responseBody === "object" &&
+          responseBody !== null &&
+          "success" in responseBody &&
+          responseBody.success === true;
+
+        if (!succeeded) {
+          const error =
+            typeof responseBody === "object" &&
+            responseBody !== null &&
+            "error" in responseBody &&
+            typeof responseBody.error === "string"
+              ? responseBody.error
+              : "We could not submit your request. Please try again.";
+          throw new Error(error);
+        }
+
+        showSuccess(
+          smsConsent.sms_consent
+            ? "Your text update request has been received."
+            : "Your details have been received. You did not opt in to text messages."
+        );
+      } catch (error) {
+        showError(
+          error instanceof Error
+            ? error.message
+            : "We could not submit your request. Please try again."
+        );
+      } finally {
+        setSubmitting(false);
+      }
+    });
+  }
+</script>

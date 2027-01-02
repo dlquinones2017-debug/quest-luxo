@@ -34,6 +34,7 @@ const staticPaths = [
   "/sell-patek-philippe",
   "/sell-rolex",
   "/sell-your-watch",
+  "/sms-updates/",
   "/terms",
   "/trade-up-and-buyback",
   "/transaction-standards",

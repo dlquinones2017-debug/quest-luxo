@@ -310,7 +310,7 @@ test("production navigation resolves every collection, reference, brand, and lea
     sitemapResponse.headers.get("content-type") ?? "",
     /application\/xml/
   );
-  assert.match(sitemap, /<lastmod>2026-12-30<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2027-01-02<\/lastmod>/);
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /\/contact</);
 

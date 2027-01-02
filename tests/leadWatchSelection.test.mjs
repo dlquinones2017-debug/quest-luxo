@@ -10,6 +10,7 @@ import * as campaign from "../src/lib/leads/campaignAttribution.ts";
 import * as requestType from "../src/lib/leads/watchRequestType.ts";
 import * as sourceRequest from "../src/lib/leads/sourceRequest.ts";
 import * as exampleSelect from "../src/lib/leads/sourceRequestExampleSelect.ts";
+import * as smsConsent from "../src/lib/leads/smsConsent.ts";
 
 const patek = { intent: "request-this-watch", brand: "Patek Philippe", collection: "Nautilus", reference: "5726/1A" };
 const omega = { ...patek, brand: "Omega", collection: "Speedmaster", reference: "310.32.42.50.01.002" };
@@ -50,7 +51,7 @@ async function formHarness(route, context = patek, restoredWatch = "") {
   elements.set(route === "begin-your-quest" ? "[data-lead-capture-form]" : "[data-lead-form]", form);
   elements.set("[data-form-started]", fields.formStartedAt);
   const window = new Element();
-  window.location = { search: query(context) };
+  window.location = { search: query(context), href: `https://questluxo.com/begin-your-quest/${query(context)}` };
   const events = [];
   window.dispatchEvent = event => { events.push(event.type); return true; };
   const requests = [];
@@ -64,6 +65,7 @@ async function formHarness(route, context = patek, restoredWatch = "") {
     "../lib/leads/watchRequestType.ts": requestType,
     "../lib/leads/sourceRequest.ts": sourceRequest,
     "../lib/leads/sourceRequestExampleSelect.ts": exampleSelect,
+    "../lib/leads/smsConsent.ts": smsConsent,
   };
   const source = await readFile(new URL(`../src/pages/${route}.astro`, import.meta.url), "utf8");
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];

@@ -1,0 +1,65 @@
+---
+import { SMS_CONSENT_LABEL } from "../lib/leads/smsConsent";
+
+interface Props {
+  id?: string;
+}
+
+const { id = "sms-consent" } = Astro.props as Props;
+const privacyMarker = "Privacy Policy";
+const termsMarker = "Terms of Use";
+const privacyIndex = SMS_CONSENT_LABEL.indexOf(privacyMarker);
+const termsIndex = SMS_CONSENT_LABEL.indexOf(termsMarker);
+const beforePrivacy = SMS_CONSENT_LABEL.slice(0, privacyIndex);
+const betweenLinks = SMS_CONSENT_LABEL.slice(privacyIndex + privacyMarker.length, termsIndex);
+const afterTerms = SMS_CONSENT_LABEL.slice(termsIndex + termsMarker.length);
+---
+
+<label class="sms-consent" for={id}>
+  <input
+    id={id}
+    type="checkbox"
+    name="smsConsent"
+    value="true"
+  />
+  <span>
+    {beforePrivacy}<a href="/privacy">{privacyMarker}</a>{betweenLinks}<a href="/terms">{termsMarker}</a>{afterTerms}
+  </span>
+</label>
+
+<style>
+  .sms-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    grid-column: 1 / -1;
+    font-weight: 500;
+    color: var(--ql-navy);
+    line-height: 1.55;
+  }
+
+  .sms-consent input {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 4px 0 0;
+    accent-color: var(--ql-navy);
+    flex: 0 0 auto;
+  }
+
+  .sms-consent span {
+    color: var(--ql-navy);
+    font-weight: 500;
+  }
+
+  .sms-consent a {
+    color: var(--ql-navy);
+    text-underline-offset: 3px;
+  }
+
+  .sms-consent input:focus-visible,
+  .sms-consent a:focus-visible {
+    outline: 3px solid var(--ql-navy);
+    outline-offset: 2px;
+  }
+</style>

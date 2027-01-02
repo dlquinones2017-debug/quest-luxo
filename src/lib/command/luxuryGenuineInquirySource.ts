@@ -13,7 +13,8 @@ import { runLuxuryGenuineInquiryOnce, type GenuineInquiryDependencies, type Genu
 type StorageConfig = QuestLuxoServerConfig["leadStorage"];
 const MAX_BYTES = 8_000_000;
 const payloadFields = ["name", "email", "phone", "intent", "brand", "collection", "reference", "desiredWatch", "budget", "timeline", "message", "source", "createdAt"] as const;
-const optionalPayloadFields = ["requestType", "structuredRequest"] as const;
+const optionalPayloadFields = ["requestType", "structuredRequest", "sms_consent", "consent_text", "consent_timestamp", "page_url"] as const;
+const optionalStringPayloadFields = ["requestType", "structuredRequest", "consent_text", "consent_timestamp", "page_url"] as const;
 const blocked = (reason: string) => ({ status: "HELD", records: [] as readonly LeadSubmissionRecord[], reason });
 const payloadKeysAllowed = (payload: Record<string, unknown>) => {
   const keys = Object.keys(payload);
@@ -57,7 +58,8 @@ export function createExistingLuxuryGenuineSource(storage: StorageConfig = getQu
               !row.payload || typeof row.payload !== "object" || Array.isArray(row.payload)) throw Error();
           createLeadNotificationContext({ id: row.id, savedAt: row.savedAt });
           if (!payloadKeysAllowed(row.payload as Record<string, unknown>) ||
-              [...payloadFields, ...optionalPayloadFields].some(k => { const v = (row.payload as Record<string, unknown>)[k]; return v !== undefined && v !== null && (typeof v !== "string" || v.length > 20_000); })) throw Error();
+              [...payloadFields, ...optionalStringPayloadFields].some(k => { const v = (row.payload as Record<string, unknown>)[k]; return v !== undefined && v !== null && (typeof v !== "string" || v.length > 20_000); }) ||
+              ((row.payload as Record<string, unknown>).sms_consent !== undefined && typeof (row.payload as Record<string, unknown>).sms_consent !== "boolean")) throw Error();
           records.push(row);
         }
         if (new Set(records.map(r => r.id)).size !== records.length) throw Error();

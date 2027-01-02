@@ -92,6 +92,6 @@ test("service area, sitemap, contact redirect, and photography credits stay in s
   assert.doesNotMatch(sitemap, /photography-credits/);
   assert.doesNotMatch(sitemap, /"\/contact"/);
   assert.match(sitemap, /SITEMAP_LASTMOD/);
-  assert.equal(SITEMAP_LASTMOD, "2026-12-30");
+  assert.equal(SITEMAP_LASTMOD, "2027-01-02");
   assert.match(credits, /noindex,follow/);
 });

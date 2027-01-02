@@ -50,9 +50,13 @@ export function createLuxuryWorkforceEvent(record: Pick<LeadSubmissionRecord, "i
   const payload = record.payload;
   const keys = payload ? Object.keys(payload) : [];
   const extras = keys.filter((key) => !fields.includes(key as (typeof fields)[number]));
-  if (!payload || !fields.every((field) => field in payload) || extras.some((key) => key !== "requestType" && key !== "structuredRequest") ||
+  if (!payload || !fields.every((field) => field in payload) || extras.some((key) => key !== "requestType" && key !== "structuredRequest" && key !== "sms_consent" && key !== "consent_text" && key !== "consent_timestamp" && key !== "page_url") ||
     ("requestType" in payload && !requestTypes.has(String(payload.requestType))) ||
     ("structuredRequest" in payload && (typeof payload.structuredRequest !== "string" || payload.structuredRequest.length > 20000)) ||
+    ("sms_consent" in payload && typeof payload.sms_consent !== "boolean") ||
+    ("consent_text" in payload && (typeof payload.consent_text !== "string" || payload.consent_text.length > 20000)) ||
+    ("consent_timestamp" in payload && (typeof payload.consent_timestamp !== "string" || payload.consent_timestamp.length > 20000)) ||
+    ("page_url" in payload && payload.page_url !== null && (typeof payload.page_url !== "string" || payload.page_url.length > 20000)) ||
     fields.some(field => {
     const value = payload[field];
     return value !== null && (typeof value !== "string" || value.length > 20000);
