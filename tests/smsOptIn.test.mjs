@@ -41,6 +41,11 @@ test("sms-updates page is public, indexable, and keeps the consent box unchecked
   assert.match(page, /Mobile phone number/);
   assert.match(page, /type="tel"/);
   assert.match(page, /Sign up for texts/);
+  assert.match(page, /You must be 18 or older to sign up for texts\./);
+  const submitIndex = page.indexOf('data-sms-submit');
+  const eligibilityNoteIndex = page.indexOf("You must be 18 or older to sign up for texts.");
+  const operatorNoteIndex = page.indexOf("Quest Luxo is operated by QueLux Enterprises LLC");
+  assert.ok(submitIndex > 0 && eligibilityNoteIndex > submitIndex && operatorNoteIndex > eligibilityNoteIndex);
   assert.match(
     page,
     /Quest Luxo is operated by QueLux Enterprises LLC, Atlanta, Georgia\. Questions: info@questluxo\.com\./
@@ -104,6 +109,7 @@ test("footer, sitemap, privacy, and terms publish the SMS opt-in disclosures", a
   for (const line of [
     "Program name: Quest Luxo Text Updates.",
     "Program description: By opting in, you agree to receive text messages from Quest Luxo (QueLux Enterprises LLC) about your inquiry, appointment and consultation scheduling, and updates about your request.",
+    "Eligibility: You must be 18 or older to opt in to Quest Luxo text messages.",
     "How to opt in: Check the optional, unchecked text message consent box on",
     "https://questluxo.com/sms-updates/",
     "https://questluxo.com/begin-your-quest/",
@@ -121,6 +127,14 @@ test("footer, sitemap, privacy, and terms publish the SMS opt-in disclosures", a
   ]) {
     assert.equal(terms.includes(line), true, line);
   }
+  const programDescriptionIndex = terms.indexOf("Program description:");
+  const eligibilityIndex = terms.indexOf("Eligibility: You must be 18 or older to opt in to Quest Luxo text messages.");
+  const howToOptInIndex = terms.indexOf("How to opt in:");
+  assert.ok(
+    programDescriptionIndex > 0 &&
+      eligibilityIndex > programDescriptionIndex &&
+      howToOptInIndex > eligibilityIndex
+  );
   assert.doesNotMatch(robots, /sms-updates/);
   assert.match(robots, /Allow: \//);
 });
