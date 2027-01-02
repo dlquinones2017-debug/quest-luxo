@@ -78,7 +78,7 @@ test("footer, sitemap, privacy, and terms publish the SMS opt-in disclosures", a
     readRepositoryFile("src/pages/privacy.astro"),
     readRepositoryFile("src/pages/terms.astro"),
     readRepositoryFile("public/robots.txt"),
-    readRepositoryFile("public/updates.html"),
+    readRepositoryFile("src/markup/updates.html"),
   ]);
 
   assert.match(footer, /href="\/sms-updates\/">Text updates</);
